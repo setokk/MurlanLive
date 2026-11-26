@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="2_hv8y0"]
 [ext_resource type="Texture2D" uid="uid://ckq2laot3qq0f" path="res://assets/images/polka-dots-no-bg.png" id="2_loyew"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="2_xplp8"]
+[ext_resource type="Theme" uid="uid://j6i7clea5rc4" path="res://themes/MainVScrollBarTheme.tres" id="3_hxmbp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ud1i"]
 
@@ -84,12 +85,11 @@ vertical_alignment = 1
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1253022401]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.1
+anchor_top = 0.08
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1152159968]
@@ -98,10 +98,14 @@ theme_override_constants/separation = 10
 
 [node name="ChatMessagesContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1729284205]
 propagate_maximum_size = true
-clip_contents = false
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("3_hxmbp")
+theme_override_constants/scrollbar_h_separation = 5
+follow_focus = true
+draw_focus_border = true
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
 
 [node name="Messages" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ChatMessagesContainer" unique_id=286181773]
 layout_mode = 2
@@ -118,7 +122,9 @@ theme_override_constants/separation = 10
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/caret_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_loyew")
+caret_blink = true
 
 [node name="SendButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2097755732]
 layout_mode = 2
@@ -128,3 +134,7 @@ text = "CHAT_SEND_BUTTON"
 script = ExtResource("2_hv8y0")
 hue = 0
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1993338001]
+layout_mode = 2
+theme_override_constants/margin_right = 8

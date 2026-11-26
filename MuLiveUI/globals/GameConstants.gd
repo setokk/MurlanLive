@@ -6,6 +6,14 @@ const SCORE_PENALTY_LEAVE_ROOM: int = -10
 const SCORE_REMAINING_PLAYERS_AFTER_LEAVE_ROOM: int = 1
 const SCORE_PENALTY_LOST_CONNECTION: int = 0
 const SCORE_REMAINING_PLAYERS_AFTER_LOST_CONNECTION: int = 0
+const ROOM_HISTORY_PAGE_SIZE : int = 10
+
+enum GameStateEnum {
+	WAITING,
+	GIVING_CARDS,
+	PLAYING,
+	FINISHED
+}
 
 const ICONS_DIRECTORY: String = "res://assets/images/profile_icons/"
 
@@ -33,3 +41,15 @@ const TURN_DURATION_SECONDS: Dictionary = {
 }
 
 const CHAT_CHARACTER_LIMIT: int = 256
+
+enum PlayerRank {
+	BRONZE,
+	SILVER,
+	GOLD,
+	PLATINUM,
+	DIAMOND,
+	MASTER
+}
+
+static func get_display_rank(rank: PlayerRank) -> String:
+	return PlayerRank.keys()[rank].capitalize()

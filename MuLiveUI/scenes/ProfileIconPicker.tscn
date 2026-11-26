@@ -1,72 +1,87 @@
 [gd_scene format=3 uid="uid://vt2qhvorrvf"]
 
-[ext_resource type="Script" uid="uid://b1xs48utoc7vm" path="res://ProfileIconPicker.gd" id="1_pfic0"]
-[ext_resource type="Texture2D" uid="uid://bnkjq5vo2180i" path="res://assets/images/polka-dot-bg.png" id="2_5mu11"]
+[ext_resource type="Script" uid="uid://dpaaig34t8jjm" path="res://ProfileIconPicker.gd" id="1_pfic0"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="2_pfic0"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="3_pfic0"]
-[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="4_pfic0"]
+[ext_resource type="Texture2D" uid="uid://cg1o8k7xy2gmx" path="res://assets/images/lines-texture-no-bg.png" id="3_ru8mj"]
+[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="4_pfic0"]
+[ext_resource type="Texture2D" uid="uid://ovimrk3nmtqy" path="res://assets/images/clear-icon.svg" id="5_tvrwd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m00gr"]
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_detail = 3
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
 
 [node name="ProfileIconPicker" type="Popup" unique_id=992175981]
 oversampling_override = 1.0
 initial_position = 2
-size = Vector2i(275, 327)
+size = Vector2i(300, 366)
 visible = true
 script = ExtResource("1_pfic0")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=809980635]
+[node name="ContentPanel" type="PanelContainer" parent="." unique_id=887659183]
+custom_minimum_size = Vector2(300, 340)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -25.0
-offset_top = -32.0
-offset_right = 25.0
-offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ContentPanel" type="PanelContainer" parent="CenterContainer" unique_id=887659183]
-custom_minimum_size = Vector2(300, 340)
-layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme = ExtResource("2_pfic0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m00gr")
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/ContentPanel" unique_id=150258154]
+[node name="TextureRect" type="TextureRect" parent="ContentPanel" unique_id=150258154]
 layout_mode = 2
-texture = ExtResource("2_5mu11")
+texture = ExtResource("3_ru8mj")
 expand_mode = 1
 
-[node name="Margin" type="MarginContainer" parent="CenterContainer/ContentPanel" unique_id=2057792852]
+[node name="Margin" type="MarginContainer" parent="ContentPanel" unique_id=2057792852]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/ContentPanel/Margin" unique_id=1069324837]
+[node name="VBox" type="VBoxContainer" parent="ContentPanel/Margin" unique_id=1069324837]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="CenterContainer/ContentPanel/Margin/VBox" unique_id=-1017257195]
+[node name="Header" type="HBoxContainer" parent="ContentPanel/Margin/VBox" unique_id=-1017257195]
 layout_mode = 2
 
-[node name="CloseButton" type="Button" parent="CenterContainer/ContentPanel/Margin/VBox/Header" unique_id=-1017257194]
+[node name="CloseButton" type="Button" parent="ContentPanel/Margin/VBox/Header" unique_id=216117774]
 layout_mode = 2
-size_flags_horizontal = 3
-text = "x"
+size_flags_horizontal = 10
+theme = ExtResource("3_pfic0")
+icon = ExtResource("5_tvrwd")
 alignment = 2
+script = ExtResource("4_pfic0")
+hue = 7
+normal_shade = 1
+metadata/_custom_type_script = "uid://1fdacoak2q7y"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/ContentPanel/Margin/VBox" unique_id=1965423593]
+[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/Margin/VBox" unique_id=1965423593]
 custom_minimum_size = Vector2(260, 240)
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="IconsGrid" type="GridContainer" parent="CenterContainer/ContentPanel/Margin/VBox/ScrollContainer" unique_id=1970872943]
+[node name="IconsGrid" type="GridContainer" parent="ContentPanel/Margin/VBox/ScrollContainer" unique_id=1970872943]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="SaveButton" type="Button" parent="CenterContainer/ContentPanel/Margin/VBox" unique_id=1225152935]
+[node name="SaveButton" type="Button" parent="ContentPanel/Margin/VBox" unique_id=277351235]
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -75,4 +90,4 @@ disabled = true
 text = "SAVE_BUTTON"
 script = ExtResource("4_pfic0")
 hue = 0
-normal_shade = 4
+metadata/_custom_type_script = "uid://1fdacoak2q7y"

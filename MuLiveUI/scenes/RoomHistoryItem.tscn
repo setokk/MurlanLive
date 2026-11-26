@@ -112,6 +112,7 @@ anchor_bottom = 0.15
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
+focus_mode = 2
 theme = ExtResource("1_3qcha")
 theme_override_styles/panel = SubResource("StyleBoxFlat_2ep3f")
 script = ExtResource("2_y5ruh")

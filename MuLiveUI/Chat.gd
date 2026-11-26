@@ -7,6 +7,7 @@ const CHAT_ITEM_SCENE: PackedScene = preload("res://scenes/ChatItem.tscn")
 @onready var message_input: LineEdit = $MarginContainer/VBoxContainer/HBoxContainer/MessageInput
 @onready var send_button: Button = $MarginContainer/VBoxContainer/HBoxContainer/SendButton
 @onready var messages: VBoxContainer = $MarginContainer/VBoxContainer/ChatMessagesContainer/Messages
+@onready var chat_scroll_container = $MarginContainer/VBoxContainer/ChatMessagesContainer
 var message: String
 
 func _ready() -> void:
@@ -30,6 +31,9 @@ func add_message(username: String, show_username: bool, mess: String, is_own: bo
 		chat_item.set_username(username)
 	chat_item.set_message(mess)
 	messages.add_child(chat_item)
+	await get_tree().process_frame
+	chat_item.grab_focus.call_deferred()
+	
 
 ## Adds a system line ("X joined the room", ...) from a translation key. The key and its
 ## format args are kept on the item so it re-translates if the language changes.
@@ -38,6 +42,8 @@ func add_system_message(message_key: String, args: Array = []) -> void:
 	chat_item.set_type(ChatItem.Type.SYSTEM)
 	chat_item.set_translatable_message(message_key, args)
 	messages.add_child(chat_item)
+	await get_tree().process_frame
+	chat_item.grab_focus()
 	
 func _on_message_requested() -> void:
 	message = message_input.text.strip_edges()

@@ -100,7 +100,8 @@ func connect_to_ws(jwt: String) -> bool:
 	if connected:
 		return false
 
-	var wss_url: String = "ws://%s:%d/game-lobby" % [config.protocol_host, config.protocol_port]
+	var scheme: String = "wss" if config.protocol_use_tls else "ws"
+	var wss_url: String = "%s://%s:%d/game-lobby" % [scheme, config.protocol_host, config.protocol_port]
 	var url: String = "%s?jwt=%s&v=%s" % [wss_url, jwt, config.protocol_version]
 	
 	var err: int = socket.connect_to_url(url)
