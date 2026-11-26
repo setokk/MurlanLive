@@ -9,9 +9,9 @@ class_name ProfileIconPicker
 
 signal save_requested(icon_id: int)
 
-@onready var icons_grid: GridContainer = $CenterContainer/ContentPanel/Margin/VBox/ScrollContainer/IconsGrid
-@onready var save_button: MainButton = $CenterContainer/ContentPanel/Margin/VBox/SaveButton
-@onready var close_button: Button = $CenterContainer/ContentPanel/Margin/VBox/Header/CloseButton
+@onready var icons_grid: GridContainer = $ContentPanel/Margin/VBox/ScrollContainer/IconsGrid
+@onready var save_button: MainButton = $ContentPanel/Margin/VBox/SaveButton
+@onready var close_button: Button = $ContentPanel/Margin/VBox/Header/CloseButton
 
 var _button_group: ButtonGroup = ButtonGroup.new()
 var _normal_cell_style: StyleBox = StyleBoxEmpty.new()
@@ -22,8 +22,8 @@ var selected_icon_id: int = -1
 var selected_icon_path: String = ""
 
 func _ready() -> void:
-	_hover_cell_style = _make_cell_style(MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 2))
-	_selected_cell_style = _make_cell_style(MainPalette.get_color(MainPalette.Hue.ORANGE, 2))
+	_hover_cell_style = _make_cell_style(MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 4))
+	_selected_cell_style = _make_cell_style(MainPalette.get_color(MainPalette.Hue.ORANGE, 4))
 
 	icons_grid.columns = grid_columns
 	save_button.pressed.connect(_on_save_pressed)
@@ -66,6 +66,11 @@ func _make_cell_style(color: Color) -> StyleBoxFlat:
 	style.content_margin_top = cell_content_margin
 	style.content_margin_right = cell_content_margin
 	style.content_margin_bottom = cell_content_margin
+	style.border_color = MainPalette.get_color(MainPalette.Hue.INK, 9)
+	style.border_width_bottom = 2
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_width_top = 2
 	return style
 
 ## Parses the int id from a file name's stem (before the extension).
