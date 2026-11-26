@@ -8,8 +8,10 @@ signal block_button_pressed(player_id: int, is_blocked: bool)
 signal kick_button_pressed(player_id: int)
 
 @onready var username: Label = $TextureRect/Panel/VBoxContainer/TextureRect/Username
-@onready var rank: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/Rank
-@onready var points: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/Points
+@onready var rank: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/RankLabel
+@onready var rating_label: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/RatingLabel
+@onready var date_label: Label = $TextureRect/Panel/VBoxContainer/JoinedInfo/HBoxContainer2/DateLabel
+@onready var win_rate_percentage_label: Label = $TextureRect/Panel/VBoxContainer/WinRateInfo/HBoxContainer2/PercentageLabel
 @onready var mute_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/MuteButton
 @onready var block_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/BlockButton
 @onready var kick_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/KickButton
@@ -63,8 +65,12 @@ func set_mute_and_block_buttons_tooltip_text():
 func _on_close_requested() -> void:
 	visible = false
 	
-func set_player_profile_info(player: Dictionary) -> void:
-	username.text = player["username"]
-	print(player)
-	#rank.text = some_how_get_text
-	#points.text = str(player["displayRating"]) + "pts"
+func set_player_profile_info(player_details: PlayerDetailsDto) -> void:
+	username.text = player_details.username
+	rank.text = ("Unranked" if player_details.rank == null else GameConstants.get_display_rank(int(player_details.rank)))
+	if player_details.rating == null:
+		rating_label.text = "N/A"
+	else:
+		rating_label.text = str(int(player_details.rating)) + " " + tr("PTS_TEXT")
+	win_rate_percentage_label.text = str(MathUtils.percentage(player_details.total_wins, player_details.total_rooms_played)) + "%"
+	date_label.text = TimeUtils.format_date(player_details.creation_date)

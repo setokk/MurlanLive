@@ -14,6 +14,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -36,7 +37,8 @@ public class RoomEntity {
     private String name;
 
     @Column(name = "is_public", updatable = false, nullable = false)
-    private Boolean isPublic;
+    @Accessors(fluent = true)
+    private boolean isPublic;
 
     @Column(name = "total_score_to_win", updatable = false, nullable = false)
     private Short totalScoreToWin;

@@ -1,7 +1,7 @@
 extends PanelContainer
 class_name ChatItem
 
-const ROW_OVERHEAD := 6.0  #HBox gap + margins + borders etc. roughly
+const ROW_OVERHEAD := 16.0  #HBox gap + margins + borders etc. roughly
 
 enum Type {OTHER, OWN, SYSTEM}
 
@@ -18,6 +18,8 @@ var message_key: String = ""
 var message_args: Array = []
 
 @onready var username_label: Label = $MarginContainer/HBoxContainer/Username
+@onready var colon_label: Label = $MarginContainer/HBoxContainer/Colon
+@onready var margin_container: MarginContainer = $MarginContainer/HBoxContainer/MarginContainer
 @onready var message_label: Label = $MarginContainer/HBoxContainer/Message
 
 func _ready() -> void:
@@ -33,7 +35,7 @@ func _refresh_texts() -> void:
 		username_label.visible = false
 	else:
 		username_label.visible = true
-		username_label.text = display_username + ":"
+		username_label.text = display_username
 
 	if not message_key.is_empty():
 		message = tr(message_key) if message_args.is_empty() else tr(message_key) % message_args
@@ -65,11 +67,18 @@ func set_type(type: Type):
 func _apply_type() -> void:
 	match type:
 		Type.OTHER:
+			username_label.add_theme_color_override("font_color", OWN_TINT)
+			colon_label.visible = true
+			margin_container.visible = true
 			size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		Type.OWN:
+			colon_label.visible = true
+			margin_container.visible = true
 			size_flags_horizontal = Control.SIZE_SHRINK_END
 			self_modulate = OWN_TINT
 		Type.SYSTEM:
+			colon_label.visible = false
+			margin_container.visible = false
 			size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 			message_label.add_theme_color_override("font_color", SYSTEM_FONT_COLOR)

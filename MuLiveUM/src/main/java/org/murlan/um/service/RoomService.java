@@ -35,7 +35,9 @@ public class RoomService {
         room.setRoomPlayers(roomMapper.toRoomPlayerEntities(room, param.totalScores()));
 
         Short winnerScore = param.totalScores().values().iterator().next();
-        Map<Long, RankRatingDto> playerRankings = playerRatingService.updatePlayerRatings(param.totalScores(), winnerScore);
+        Map<Long, RankRatingDto> playerRankings = room.isPublic()
+                ? playerRatingService.updatePlayerRatings(param.totalScores(), winnerScore)
+                : null;
         return roomMapper.toDto(room, playerRankings);
     }
 

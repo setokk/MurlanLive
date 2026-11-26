@@ -20,13 +20,6 @@ var is_local_player_loser: bool
 
 var turn_time : float
 
-enum GameStateEnum {
-	WAITING,
-	GIVING_CARDS,
-	PLAYING,
-	FINISHED
-}
-
 @onready var hand_placeholder: Panel = $BottomArea/MarginContainer/HandPlaceholder
 @onready var play_button: Button = $BottomArea/ButtonsContainer/PlayButton
 @onready var pass_button: Button = $BottomArea/ButtonsContainer/PassButton
@@ -125,7 +118,7 @@ func init_active_game(game_state: Dictionary) -> void:
 	)
 		
 	match game_state_status:
-		GameStateEnum.GIVING_CARDS:
+		GameConstants.GameStateEnum.GIVING_CARDS:
 			previous_winner = game_state["prevWinner"]
 			previous_loser = game_state["prevLoser"]
 			if PlayerSession.player.id == previous_winner["id"]:
@@ -135,7 +128,7 @@ func init_active_game(game_state: Dictionary) -> void:
 				is_local_player_loser = true
 				give_card_button.visible = true
 				
-		GameStateEnum.PLAYING:
+		GameConstants.GameStateEnum.PLAYING:
 			current_player = game_state["currTurnPlayer"]
 			current_player_seat_index = find_player_seat_index(current_player["id"])
 			seats[current_player_seat_index].start_turn(float(game_state["turnDurationInSeconds"]))
@@ -197,11 +190,11 @@ func _on_game_state(resp: GameStateResp) -> void:
 	game_state_status = int(game_state["state"])
 	
 	match game_state_status:
-		GameStateEnum.WAITING:
+		GameConstants.GameStateEnum.WAITING:
 			assign_and_display_players(game_state)
-		GameStateEnum.GIVING_CARDS:
+		GameConstants.GameStateEnum.GIVING_CARDS:
 			pass
-		GameStateEnum.PLAYING:
+		GameConstants.GameStateEnum.PLAYING:
 			if str(game_state["currCardCombination"]).is_empty():
 				played_cards.clear_cards()
 			current_player = game_state["currTurnPlayer"]
@@ -220,7 +213,7 @@ func _on_game_state(resp: GameStateResp) -> void:
 			else:
 				play_button.disabled = false
 				pass_button.disabled = false
-		GameStateEnum.FINISHED:
+		GameConstants.GameStateEnum.FINISHED:
 				play_button.disabled = false
 				pass_button.disabled = false
 				
@@ -340,7 +333,7 @@ func _on_opponent_ready(resp: InformPlayerReadyResp) -> void:
 func _on_opponent_leave(resp: InformPlayerLeaveRoomResp) -> void:	
 	handle_player_not_in_room(resp.response_status, true, func(): return resp.player_id)
 	
-	if not (GameStateEnum.WAITING == game_state_status):
+	if not (GameConstants.GameStateEnum.WAITING == game_state_status):
 		ready_players.clear()
 		current_player_seat_index = find_player_seat_index(current_player["id"])
 		seats[current_player_seat_index].stop_turn()
@@ -531,7 +524,10 @@ func is_owner(player: Player) -> bool:
 		return players[0].id == player.id
 
 func _on_player_context_menu_requested(seat: Seat) -> void:
-	player_profile_dialog.set_player_profile_info(seat.get_player())
+	PlayerRESTClient.get_player_details(PlayerSession.jwt, seat.get_player().get("id", -1))
+	var player_details_res: ApiResponse = await PlayerRESTClient.get_player_details_completed
+	
+	player_profile_dialog.set_player_profile_info(PlayerDetailsDto.from_dict(player_details_res.data))
 	player_profile_dialog.open_for_seat(seat)
 
 func update_room_details(room_details: Dictionary) -> void:

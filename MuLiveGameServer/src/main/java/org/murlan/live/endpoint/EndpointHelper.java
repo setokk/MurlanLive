@@ -6,7 +6,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.murlan.live.endpoint.session.PlayerSession;
 import org.murlan.live.game.deck.CardCombination;
-import org.murlan.live.protocol.ResponseStatus;
 import org.murlan.live.protocol.api.InformGameFinishResp;
 import org.murlan.live.protocol.api.InformGameStartResp;
 import org.murlan.live.protocol.api.InformGiveCardResp;
@@ -122,20 +121,6 @@ public class EndpointHelper {
                     send(informGameStartResp, playerSession);
                 }
                 case InformGameFinishResp informGameFinishResp -> send(resp, playerSession);
-                case InformGiveCardResp informGiveCardResp -> {
-                    if (informGiveCardResp.getTargetPlayerId() == playerSession.getPlayer().getId()) {
-                        send(resp, playerSession);
-                    } else if (!playerSession.equals(originPlayer)) {
-                        Resp hiddenInformGiveCardResp = new InformGiveCardResp(
-                                ResponseStatus.OK,
-                                informGiveCardResp.getOriginPlayerId(),
-                                informGiveCardResp.getTargetPlayerId(),
-                                null,
-                                informGiveCardResp.haveBothPlayersGivenCards()
-                        );
-                        send(hiddenInformGiveCardResp, playerSession);
-                    }
-                }
                 case InformPlayerLostConnectionResp informPlayerLostConnectionResp -> send(resp, playerSession);
                 case InformPlayerChatResp informPlayerChatResp -> {
                     if (!playerSession.equals(originPlayer)) {

@@ -20,6 +20,7 @@ const other_button_normal_shade: int = 2
 @onready var loading_room_scroll_container: ScrollContainer = $LoadingRoomScrollContainer
 
 @onready var refresh_button: TextureButton = find_parent("Lobby").get_node("LobbyPanel/Panel/MarginContainer/HBoxContainer/RefreshRoomsButton")
+
 var is_first_time_loading: bool = true
 var all_rooms: Array = []
 
@@ -119,4 +120,3 @@ func format_pressed_button(pressed_button: Button, other_button: Button) -> void
 	other_button.normal_shade = other_button_normal_shade
 	pressed_button.apply_colors()
 	other_button.apply_colors()
-	

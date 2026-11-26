@@ -1,22 +1,47 @@
 [gd_scene format=3 uid="uid://cwuah0vga1gfn"]
 
-[ext_resource type="Script" uid="uid://dwk500x56gv8t" path="res://PopupBase.gd" id="1_w68m2"]
+[ext_resource type="Script" uid="uid://l0s6yfdlsbf7" path="res://PopupBase.gd" id="1_w68m2"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="2_ir5qc"]
+[ext_resource type="Texture2D" uid="uid://m4o3m877n0nb" path="res://assets/images/checkbox-checked.svg" id="3_4nt0q"]
+[ext_resource type="Texture2D" uid="uid://gkig57tyr62y" path="res://assets/images/checkbox-unchecked.svg" id="4_pudfy"]
+[ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="5_guswp"]
+[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="6_7nnx2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfs5k"]
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
 
 [node name="PopupBase" type="PopupPanel" unique_id=1882400134]
 oversampling_override = 1.0
-position = Vector2i(526, 274)
+initial_position = 1
+size = Vector2i(160, 140)
 visible = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_qfs5k")
 script = ExtResource("1_w68m2")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=2112275258]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 96.0
-offset_bottom = 96.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
 
 [node name="VBox" type="VBoxContainer" parent="Margin" unique_id=894146658]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="Header" type="HBoxContainer" parent="Margin/VBox" unique_id=1307434474]
 layout_mode = 2
@@ -27,24 +52,49 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Margin/VBox/Header" unique_id=1111539886]
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
+theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "Title"
 
 [node name="Message" type="Label" parent="Margin/VBox" unique_id=677748956]
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
-theme_override_colors/font_color = Color(1, 0.9411765, 0.92941177, 1)
+theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_font_sizes/font_size = 14
+text = "This is the message"
 
 [node name="Checkbox" type="CheckBox" parent="Margin/VBox" unique_id=1356792468]
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
+theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_icons/checked = ExtResource("3_4nt0q")
+theme_override_icons/unchecked = ExtResource("4_pudfy")
+text = "Checkbox text"
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox" unique_id=1288540919]
 layout_mode = 2
+size_flags_vertical = 10
+theme = ExtResource("5_guswp")
+theme_override_constants/separation = 8
 alignment = 2
 
-[node name="OkButton" type="Button" parent="Margin/VBox/Buttons" unique_id=1449718044]
+[node name="OkButton" type="Button" parent="Margin/VBox/Buttons" unique_id=394061508]
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
+text = "Ok"
+script = ExtResource("6_7nnx2")
+hue = 5
+normal_shade = 4
+metadata/_custom_type_script = "uid://1fdacoak2q7y"
 
-[node name="CancelButton" type="Button" parent="Margin/VBox/Buttons" unique_id=2128364851]
+[node name="CancelButton" type="Button" parent="Margin/VBox/Buttons" unique_id=94350861]
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
+text = "Cancel"
+script = ExtResource("6_7nnx2")
+hue = 3
+normal_shade = 4
+metadata/_custom_type_script = "uid://1fdacoak2q7y"
