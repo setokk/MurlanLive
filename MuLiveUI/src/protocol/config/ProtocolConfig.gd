@@ -12,6 +12,7 @@ var protocol_port: int
 var protocol_delimiter: String
 var protocol_list_delimiter: String
 var protocol_um_server_host: String
+var protocol_use_tls: bool
 
 func _init(
 	protocol_version: String,
@@ -20,7 +21,8 @@ func _init(
 	protocol_port: int,
 	protocol_delimiter: String,
 	protocol_list_delimiter: String,
-	protocol_um_server_host: String
+	protocol_um_server_host: String,
+	protocol_use_tls: bool = false
 ) -> void:
 	self.protocol_version = protocol_version
 	self.protocol_name = protocol_name
@@ -29,3 +31,4 @@ func _init(
 	self.protocol_delimiter = protocol_delimiter
 	self.protocol_list_delimiter = protocol_list_delimiter
 	self.protocol_um_server_host = protocol_um_server_host
+	self.protocol_use_tls = protocol_use_tls

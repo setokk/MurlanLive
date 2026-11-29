@@ -61,13 +61,13 @@ public final class OnGameFinish implements Runnable {
                                     Map.Entry::getValue)
                             )
                     )
-                    .finalWinner(isFinalWinner ? optionalFinalWinner.get() : null)
                     .roomId(room.getId().toString())
                     .build();
 
             if (isFinalWinner) {
                 RoomDto copyRoomDto = roomHandler.copyRoom(room.getId());
                 gameFinishDto.setRoomId(copyRoomDto.id());
+                gameFinishDto.setFinalWinner(optionalFinalWinner.get());
 
                 executor.execute(() -> {
                     try {
@@ -80,6 +80,7 @@ public final class OnGameFinish implements Runnable {
                             UMRoomDto umRoomDto = optionalUmRoomDto.get();
                             gameFinishDto.setRankRatingsByPlayerId(umRoomDto.getRankRatingsByPlayerId());
                         }
+
                         endpointHelper.informPlayers(
                                 new InformGameFinishResp(
                                         responseStatus, gameFinishDto

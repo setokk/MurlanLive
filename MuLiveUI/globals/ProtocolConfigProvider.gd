@@ -22,6 +22,7 @@ func load_config(path_to_config: String):
 		data.protocol_port,
 		data.protocol_delimiter,
 		data.protocol_list_delimiter,
-		data.protocol_um_server_host
+		data.protocol_um_server_host,
+		data.get("protocol_use_tls", false)
 	)
 	
