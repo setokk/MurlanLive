@@ -31,8 +31,8 @@ func _on_login_completed(res: ApiResponse, jwt: String):
 			PlayerSession.save_session()
 	
 		PlayerRESTClient.get_blocked_players(jwt)
-		var blockedPlayersRes: ApiResponse = await PlayerRESTClient.get_blocked_players_completed
-		_on_get_blocked_players_completed(blockedPlayersRes)
+		var blocked_players_res: ApiResponse = await PlayerRESTClient.get_blocked_players_completed
+		_on_get_blocked_players_completed(blocked_players_res)
 		
 		var layouts_json: String = JSON.stringify(
 			HandLayoutDto.array_to_dicts(HandLayoutConfig.layouts),
@@ -40,8 +40,12 @@ func _on_login_completed(res: ApiResponse, jwt: String):
 			false
 		)
 		HandLayoutRESTClient.check(FileUtils.sha256_file(layouts_json), jwt)
-		var handLayoutCheckRes: ApiResponse = await HandLayoutRESTClient.check_completed
-		_on_hand_layout_check_completed(handLayoutCheckRes)
+		var hand_layout_check_res: ApiResponse = await HandLayoutRESTClient.check_completed
+		_on_hand_layout_check_completed(hand_layout_check_res)
+		
+		PlayerRESTClient.get_local_player_details(jwt)
+		var player_details_res: ApiResponse = await PlayerRESTClient.get_player_details_completed
+		_on_get_player_details_completed(player_details_res)
 		
 		WebSocketClient.connect_to_ws(PlayerSession.jwt)
 		await WebSocketClient.connection_established
@@ -88,3 +92,12 @@ func _on_hand_layout_check_completed(res: ApiResponse) -> void:
 		HandLayoutConfig.save_layouts()
 	elif res.status_code == 204:
 		print("_on_hand_layout_check_completed -> 204 No Content")
+		
+func _on_get_player_details_completed(res: ApiResponse) -> void:
+	if res.success:
+		PlayerSession.player.rank_ordinal = res.data["rank"]
+		PlayerSession.player.display_rating = res.data["rating"]
+		PlayerSession.player.total_rooms_played = res.data["totalRoomsPlayed"]
+		PlayerSession.player.total_wins = res.data["totalWins"]
+	else:
+		PopupFactory.error(tr("ERRORS_LIST_TEXT") % res.error_message())

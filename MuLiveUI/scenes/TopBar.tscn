@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://ckj8ax6i6654n" path="res://LoginRedirection.gd" id="1_nf15x"]
 [ext_resource type="Texture2D" uid="uid://bmdq8lj6s7iwe" path="res://assets/images/subtle-noise-no-bg.png" id="3_xslny"]
 [ext_resource type="Texture2D" uid="uid://dabkblyx3wpt1" path="res://assets/images/language.svg" id="4_6q1hj"]
-[ext_resource type="Script" uid="uid://oaes34tr2tti" path="res://LanguageDropDown.gd" id="4_f573w"]
+[ext_resource type="Script" uid="uid://chlapdfvl4ylp" path="res://LanguageDropDown.gd" id="4_f573w"]
 [ext_resource type="Texture2D" uid="uid://cwphjklugjlik" path="res://assets/images/Logo2.png" id="4_i2wps"]
-[ext_resource type="Script" uid="uid://dh4jlin702dy" path="res://LogoutRedirection.gd" id="4_wjcpy"]
+[ext_resource type="Script" uid="uid://jbns8goi7txj" path="res://LogoutRedirection.gd" id="4_wjcpy"]
 [ext_resource type="Texture2D" uid="uid://ca4lafe626upe" path="res://assets/images/user-icon.png" id="6_44j3a"]
-[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="9_8onit"]
+[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="9_8onit"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="11_8onit"]
-[ext_resource type="Script" uid="uid://bxoyeimrv1kos" path="res://UserOptionsPopup.gd" id="11_44j3a"]
+[ext_resource type="Script" uid="uid://bly3c1743kq4u" path="res://UserOptionsPopup.gd" id="11_44j3a"]
 [ext_resource type="Texture2D" uid="uid://1dew80hfdhcj" path="res://assets/images/edit-profile-icon.svg" id="12_8onit"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm0pq"]
@@ -152,12 +152,11 @@ expand_icon = true
 script = ExtResource("9_8onit")
 hue = 7
 normal_shade = 1
-metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
 [node name="UserOptionsPopup" type="Popup" parent="." unique_id=436642583 node_paths=PackedStringArray("user_profile_button")]
 oversampling_override = 1.0
 position = Vector2i(467, 50)
-size = Vector2i(243, 265)
+size = Vector2i(262, 315)
 visible = true
 unresizable = false
 always_on_top = true
@@ -218,21 +217,29 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_743nf")
 icon_alignment = 1
 expand_icon = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1532215637]
+[node name="UserDetails" type="VBoxContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1532215637]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label3" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=1873167276]
+[node name="UsernameLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1873167276]
 layout_mode = 2
-text = "Username"
+text = "Username: player_ 1 "
 
-[node name="Label" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=240870739]
+[node name="RankLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=240870739]
 layout_mode = 2
 text = "Rank: Noobas"
 
-[node name="Label2" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=361101908]
+[node name="RatingLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=361101908]
 layout_mode = 2
 text = "Points: 420"
+
+[node name="TotalRoomsPlayedLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1460651691]
+layout_mode = 2
+text = "Rooms Played: 50 "
+
+[node name="WinRateLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1101086725]
+layout_mode = 2
+text = "Win Rate: 55%"
 
 [node name="Settings" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=592855561]
 layout_mode = 2

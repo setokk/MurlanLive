@@ -524,7 +524,10 @@ func is_owner(player: Player) -> bool:
 		return players[0].id == player.id
 
 func _on_player_context_menu_requested(seat: Seat) -> void:
-	player_profile_dialog.set_player_profile_info(seat.get_player())
+	PlayerRESTClient.get_player_details(PlayerSession.jwt, seat.get_player().get("id", -1))
+	var player_details_res: ApiResponse = await PlayerRESTClient.get_player_details_completed
+	
+	player_profile_dialog.set_player_profile_info(PlayerDetailsDto.from_dict(player_details_res.data))
 	player_profile_dialog.open_for_seat(seat)
 
 func update_room_details(room_details: Dictionary) -> void:

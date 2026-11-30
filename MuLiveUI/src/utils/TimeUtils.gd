@@ -19,6 +19,12 @@ static func format_date_time(date_time: String) -> String:
 		formatted_date, formatted_time
 	]
 
+static func format_date(date_time: String) -> String:
+	var date_parts: PackedStringArray = date_time.substr(0, 10).split("-")
+	return "%s/%s/%s" % [
+		date_parts[2], date_parts[1], date_parts[0].substr(2)
+	]
+
 static func get_duration(start_date: String, end_date: String) -> String:
 	var start_time: int = Time.get_unix_time_from_datetime_string(start_date)
 	var end_time: int = Time.get_unix_time_from_datetime_string(end_date)

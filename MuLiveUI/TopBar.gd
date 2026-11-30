@@ -51,6 +51,7 @@ func _show_user_options() -> void:
 		user_options_popup.hide()
 		is_user_options_popup_open = false
 	else:
+		user_options_popup.set_player_details()
 		var popup_size: Vector2i = Vector2i(user_options_popup.get_contents_minimum_size())
 		var bar_bottom: int = int(get_global_rect().end.y)
 		var right_edge: int = int(get_viewport_rect().size.x)

@@ -90,6 +90,14 @@ public final class OnGameFinish implements Runnable {
                     }
                 });
             } else {
+                try {
+                    endpointHelper.informPlayers(
+                            new InformGameFinishResp(
+                                    ResponseStatus.OK, gameFinishDto
+                            ), null, roomHandler.getPlayersInRoom(room.getId()));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
                 room.startNewGameFromPreviousGame(winner, loser);
             }
         }

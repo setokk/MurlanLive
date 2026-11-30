@@ -97,7 +97,7 @@ USERNAME_PLACEHOLDER,Username,Emri i përdoruesit
 EMAIL_PLACEHOLDER,Email,Email
 SHOW_MORE_BUTTON,Show More,Shfaq më shumë
 HOME_TITLE_TEXT,Play Murlan Live!,Luaj Murlan Live!
-ROOM_ITEM_JOIN_BUTTON,JOIN ROOM,BASHKOHU NË DHOMË
+ROOM_ITEM_JOIN_BUTTON,JOIN ROOM,HYR NË DHOMË
 PLAY_HAND_TOOLTIP,Play Hand,Luaj dorën
 PASS_TOOLTIP,Pass,Kaloj
 HAND_LAYOUT_MORE_TOOLTIP,"More card combination placements (triple cards, kolor, bomb, etc.) will be configurable here.","Vendosje të tjera të kombinimeve të letrave (treshe, kolor, bombë etj.) do të mund të konfigurohen këtu."
