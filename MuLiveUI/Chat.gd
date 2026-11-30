@@ -8,12 +8,9 @@ const CHAT_ITEM_SCENE: PackedScene = preload("res://scenes/ChatItem.tscn")
 @onready var send_button: Button = $MarginContainer/VBoxContainer/HBoxContainer/SendButton
 @onready var messages: VBoxContainer = $MarginContainer/VBoxContainer/ChatMessagesContainer/Messages
 @onready var chat_scroll_container = $MarginContainer/VBoxContainer/ChatMessagesContainer
-var v_scroll_bar : VScrollBar
 var message: String
 
 func _ready() -> void:
-	v_scroll_bar = chat_scroll_container.get_v_scroll_bar()
-	setup_scrollbar()
 	message_input.keep_editing_on_text_submit = true
 	send_button.pressed.connect(_on_message_requested)
 	message_input.text_submitted.connect(func(_text: String) -> void:
@@ -68,28 +65,3 @@ func _on_opponent_message(resp: InformPlayerChatResp) -> void:
 	if resp.response_status == 200:
 		var username: String = resp.player["username"]
 		add_message(username, true, resp.message)
-
-func setup_scrollbar() -> void:
-	var track := StyleBoxFlat.new()
-	track.bg_color = MainPalette.get_color(MainPalette.Hue.INK, 9)
-	track.set_border_width(SIDE_LEFT, 4)
-	track.set_border_width(SIDE_RIGHT, 4)
-	track.border_color = track.bg_color
-	
-
-	var grabber := StyleBoxFlat.new()
-	grabber.bg_color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 4)
-	grabber.set_border_width_all(1)
-	grabber.border_color = track.border_color
-	
-	var grabber_hover := StyleBoxFlat.new()
-	grabber_hover.bg_color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 3)
-	grabber_hover.set_border_width_all(1)
-	grabber_hover.border_color = track.border_color
-
-	v_scroll_bar.add_theme_stylebox_override("scroll", track)
-	v_scroll_bar.add_theme_stylebox_override("grabber", grabber)
-	v_scroll_bar.add_theme_stylebox_override("grabber_highlight", grabber_hover)
-	v_scroll_bar.add_theme_stylebox_override("grabber_pressed", grabber_hover)
-
-	#v_scroll_bar.add_theme_constant_override("scrollbar_width", 12)

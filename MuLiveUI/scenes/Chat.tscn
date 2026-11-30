@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="2_hv8y0"]
 [ext_resource type="Texture2D" uid="uid://ckq2laot3qq0f" path="res://assets/images/polka-dots-no-bg.png" id="2_loyew"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="2_xplp8"]
+[ext_resource type="Theme" uid="uid://j6i7clea5rc4" path="res://themes/MainVScrollBarTheme.tres" id="3_hxmbp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ud1i"]
 
@@ -99,6 +100,7 @@ theme_override_constants/separation = 10
 propagate_maximum_size = true
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("3_hxmbp")
 theme_override_constants/scrollbar_h_separation = 5
 follow_focus = true
 draw_focus_border = true
@@ -120,7 +122,9 @@ theme_override_constants/separation = 10
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/caret_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_loyew")
+caret_blink = true
 
 [node name="SendButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2097755732]
 layout_mode = 2
