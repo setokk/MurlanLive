@@ -10,6 +10,12 @@ const SHOW_MORE_BUTTON_SCENE: PackedScene = preload("res://scenes/ShowMoreButton
 @onready var room_history_list: VBoxContainer = $RoomHistoryScrollContainer/MarginContainer/RoomHistoryList
 @onready var loading_room_history_scroll_container: ScrollContainer = $LoadingRoomHistoryScrollContainer
 
+const ROOM_ITEM_SKELETON: PackedScene = preload("res://scenes/RoomItemSkeleton.tscn")
+const LIST_SIZE = 4
+const MIN_LOADING_MSEC := 1000
+
+var _pulse: Tween
+var _loading_started_msec := 0
 var history_page_number: int
 
 func _ready() -> void:
@@ -31,9 +37,18 @@ func _on_get_rooms_completed(res: ApiResponse) -> void:
 	history_page_number = history_page_number + 1	
 		
 	var rooms: Array[RoomItemDto] = res.data
-	for room in rooms:
+	if rooms.size() < 1:
+		return
+	var first_room_item: RoomHistoryItem = ROOM_HISTORY_ITEM_SCENE.instantiate()
+	first_room_item.room = rooms[0]
+	room_history_list.add_child(first_room_item)
+	await get_tree().process_frame
+	first_room_item.grab_focus()
+	if rooms.size() < 2:
+		return
+	for i in range(1, rooms.size()):
 		var room_history_item: RoomHistoryItem = ROOM_HISTORY_ITEM_SCENE.instantiate()
-		room_history_item.room = room
+		room_history_item.room = rooms[i]
 		room_history_list.add_child(room_history_item)
 	
 	prepare_room_history()

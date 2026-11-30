@@ -18,6 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 10
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rd5a2")
 script = ExtResource("1_rd5a2")
 
@@ -30,15 +31,28 @@ theme_override_constants/margin_bottom = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=123949795]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 0
 
 [node name="Username" type="Label" parent="MarginContainer/HBoxContainer" unique_id=670265521]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+text = "username"
+horizontal_alignment = 1
+
+[node name="Colon" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2012717370]
+layout_mode = 2
+size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 theme_override_font_sizes/font_size = 12
-text = "username:"
-horizontal_alignment = 1
+text = ":"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1397539167]
+layout_mode = 2
+theme_override_constants/margin_right = 4
 
 [node name="Message" type="Label" parent="MarginContainer/HBoxContainer" unique_id=973842492]
 layout_mode = 2
