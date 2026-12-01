@@ -107,6 +107,7 @@ theme_override_constants/margin_right = 10
 [node name="JoinRoomWithIdInput" type="LineEdit" parent="RoomOptionsPanel/MarginContainer/RoomButtonsContainer" unique_id=540660116]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 theme_override_colors/font_placeholder_color = Color(0.27058825, 0.2784314, 0.30980393, 1)
 theme_override_colors/caret_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -118,6 +119,7 @@ emoji_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 right_icon = ExtResource("6_6wx5g")
+icon_expand_mode = 1
 
 [node name="JoinRoomWithIdButton" type="Button" parent="RoomOptionsPanel/MarginContainer/RoomButtonsContainer" unique_id=227958787]
 layout_mode = 2

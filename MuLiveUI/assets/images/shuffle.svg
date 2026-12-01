@@ -1,0 +1,8 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <path d="M1 4 H3 L10 12 H12 M1 12 H3 L10 4 H12"
+        fill="none" stroke="#0F1012" stroke-width="1.2"
+        stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M10 2 L13 4 L10 6 M10 10 L13 12 L10 14"
+        fill="none" stroke="#0F1012" stroke-width="1.2"
+        stroke-linecap="butt" stroke-linejoin="miter"/>
+</svg>

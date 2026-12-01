@@ -1,34 +1,8 @@
 [
   {
-	"name": "Default (Random)",
-	"isActive": false,
-	"cardCombinationPlacements": [
-	  {
-		"cardCombinationPlacementType": "DEFAULT",
-		"sortMode": "RANDOM"
-	  }
-	]
-  },
-  {
-    "name": "Bomb Kolor Mania",
+    "name": "Default (Random)",
     "isActive": true,
     "cardCombinationPlacements": [
-      {
-        "cardCombinationPlacementType": "BOMB_KOLOR",
-        "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "KOLOR",
-        "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "TRIPLE_CARDS",
-        "sortMode": "ASC"
-      },
-      {
-        "cardCombinationPlacementType": "DOUBLE_CARDS",
-        "sortMode": "ASC"
-      },
       {
         "cardCombinationPlacementType": "DEFAULT",
         "sortMode": "ASC"
@@ -36,23 +10,49 @@
     ]
   },
   {
-	"name": "Default (Ascending)",
-	"isActive": false,
-	"cardCombinationPlacements": [
-	  {
-		"cardCombinationPlacementType": "DEFAULT",
-		"sortMode": "ASC"
-	  }
-	]
+    "name": "Bomb Kolor Mania",
+    "isActive": false,
+    "cardCombinationPlacements": [
+      {
+        "cardCombinationPlacementType": "BOMB_KOLOR",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "TRIPLE_CARDS",
+        "sortMode": "RANDOM"
+      },
+      {
+        "cardCombinationPlacementType": "DOUBLE_CARDS",
+        "sortMode": "RANDOM"
+      },
+      {
+        "cardCombinationPlacementType": "DEFAULT",
+        "sortMode": "RANDOM"
+      },
+      {
+        "cardCombinationPlacementType": "KOLOR",
+        "sortMode": "RANDOM"
+      }
+    ]
   },
   {
-	"name": "Default (Descending)",
-	"isActive": false,
-	"cardCombinationPlacements": [
-	  {
-		"cardCombinationPlacementType": "DEFAULT",
-		"sortMode": "DESC"
-	  }
-	]
+    "name": "Default (Ascending)",
+    "isActive": false,
+    "cardCombinationPlacements": [
+      {
+        "cardCombinationPlacementType": "DEFAULT",
+        "sortMode": "ASC"
+      }
+    ]
+  },
+  {
+    "name": "Default (Descending)",
+    "isActive": false,
+    "cardCombinationPlacements": [
+      {
+        "cardCombinationPlacementType": "DEFAULT",
+        "sortMode": "RANDOM"
+      }
+    ]
   }
 ]
