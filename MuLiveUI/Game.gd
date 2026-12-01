@@ -17,6 +17,7 @@ var local_player: Dictionary
 var previous_winner: Dictionary
 var previous_loser: Dictionary
 var is_local_player_loser: bool
+var total_score_per_player_id : Dictionary
 
 var turn_time : float
 
@@ -44,6 +45,7 @@ var turn_time : float
 
 func _ready() -> void:
 	players.assign(room["players"])
+	room_info.game = self
 	room_info.set_room_id(room["id"])
 	room_info.set_room_name(room["name"])
 	room_info.set_slider_value(int(room["totalScoreToWin"]))
@@ -91,14 +93,16 @@ func _ready() -> void:
 func init_active_game(game_state: Dictionary) -> void:
 	game_state_status = int(game_state["state"])
 	
+	ready_players.clear()
 	played_cards.clear_cards()
 	hand_placeholder.clear_hand()
 	for opponent in opponent_hands:
 		opponent.clear_hand()
 		
 	if int(game_state["totalGamesPlayed"]) < 1:
-		for player in players:
-			seats[find_player_seat_index(player["id"])].remove_ready()
+		for seat in seats:
+			seat.remove_ready()
+			seat.remove_score()
 	
 	var my_hand: Array[_Card] = []
 	var card_enum := CardEnum.new()
@@ -149,14 +153,34 @@ func _on_game_finish(resp: InformGameFinishResp) -> void:
 		for player_id in score_per_player_id:
 			var id: int = int(player_id)
 			var score: int = int(score_per_player_id[str(id)])
-			seats[find_player_seat_index(id)].set_score(score)
-			if resp.game_finish["finalWinner"]:
-				print("Winner is: " + resp.game_finish["finalWinner"]["username"])
-				
-		room_info.set_room_id(resp.game_finish["roomId"])
-		is_ready_button.disabled = false
-		if is_owner(PlayerSession.player):
-			room_info.set_room_info_editable(true)
+			total_score_per_player_id[id] = (
+				total_score_per_player_id.get_or_add(id, 0) + score
+			)
+			seats[find_player_seat_index(id)].set_score(total_score_per_player_id[id])
+		
+		for seat in seats:
+			seat.stop_turn()
+			
+		for opponent in opponent_hands:
+			opponent.clear_hand()
+		
+		played_cards.clear_cards()
+		hand_placeholder.clear_hand()
+		
+		play_button.disabled = true
+		pass_button.disabled = true
+		
+		if resp.game_finish["finalWinner"]:
+			total_score_per_player_id.clear()
+			game_state_status = GameConstants.GameStateEnum.WAITING
+			print("Winner is: " + resp.game_finish["finalWinner"]["username"])
+			is_ready_button.disabled = false
+			display_players()
+			if is_owner(PlayerSession.player):
+				room_info.set_room_info_editable(true)
+			
+			room_info.set_room_id(resp.game_finish["roomId"])
+
 	else:
 		print("error bruh: ", resp)
 
@@ -192,6 +216,9 @@ func _on_game_state(resp: GameStateResp) -> void:
 	match game_state_status:
 		GameConstants.GameStateEnum.WAITING:
 			assign_and_display_players(game_state)
+			if is_owner(PlayerSession.player):
+				room_info.set_room_info_editable(true)
+				player_profile_dialog.kick_button.visible = true
 		GameConstants.GameStateEnum.GIVING_CARDS:
 			pass
 		GameConstants.GameStateEnum.PLAYING:
@@ -214,12 +241,7 @@ func _on_game_state(resp: GameStateResp) -> void:
 				play_button.disabled = false
 				pass_button.disabled = false
 		GameConstants.GameStateEnum.FINISHED:
-				play_button.disabled = false
-				pass_button.disabled = false
-				
-	if is_owner(PlayerSession.player):
-		room_info.set_room_info_editable(true)
-		player_profile_dialog.kick_button.visible = true
+				pass
 
 # Local user actions functions:
 func _on_play_requested() -> void:
@@ -289,7 +311,6 @@ func _on_give_card_completed(resp: GiveCardResp) -> void:
 		else:
 			opponent_hand_index = find_player_seat_index(int(previous_loser["id"])) - 1
 		
-		var starting_point: Vector2 = opponent_hands[opponent_hand_index].global_position
 		opponent_hands[opponent_hand_index].receive_card(card_to_give, 0.025)
 		if bool(resp.have_both_players_given_cards):
 			WebSocketClient.send_message(GameStateReq.new())
@@ -349,7 +370,6 @@ func _on_opponent_reconnected(resp: InformPlayerReconnectedResp) -> void:
 func _on_opponent_give_card(resp: InformGiveCardResp) -> void:
 	if resp.response_status == 200:
 		var opponent_hand_index = find_player_seat_index(int(resp.origin_player_id)) - 1
-		var starting_point: Vector2 = opponent_hands[opponent_hand_index].global_position
 		var card: Card = opponent_hands[opponent_hand_index].give_card()
 		if int(local_player["id"]) == int(resp.target_player_id):
 			card.value = resp.card

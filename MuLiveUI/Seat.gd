@@ -112,6 +112,9 @@ func set_score(value) -> void:
 	score.visible = true
 	score.text = str(value)
 
+func remove_score() -> void:
+	score.visible = false
+
 func _on_seat_pressed() -> void:
 	if is_seat_taken:
 		on_taken_seat_pressed.emit(self)
