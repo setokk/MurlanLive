@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cwuah0vga1gfn"]
 
-[ext_resource type="Script" uid="uid://l0s6yfdlsbf7" path="res://PopupBase.gd" id="1_w68m2"]
+[ext_resource type="Script" uid="uid://dwk500x56gv8t" path="res://PopupBase.gd" id="1_w68m2"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="2_ir5qc"]
 [ext_resource type="Texture2D" uid="uid://m4o3m877n0nb" path="res://assets/images/checkbox-checked.svg" id="3_4nt0q"]
 [ext_resource type="Texture2D" uid="uid://gkig57tyr62y" path="res://assets/images/checkbox-unchecked.svg" id="4_pudfy"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="5_guswp"]
-[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="6_7nnx2"]
+[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="6_7nnx2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfs5k"]
 bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
@@ -69,6 +69,10 @@ text = "This is the message"
 layout_mode = 2
 theme = ExtResource("2_ir5qc")
 theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_icons/checked = ExtResource("3_4nt0q")
 theme_override_icons/unchecked = ExtResource("4_pudfy")
@@ -88,7 +92,6 @@ text = "Ok"
 script = ExtResource("6_7nnx2")
 hue = 5
 normal_shade = 4
-metadata/_custom_type_script = "uid://1fdacoak2q7y"
 
 [node name="CancelButton" type="Button" parent="Margin/VBox/Buttons" unique_id=94350861]
 layout_mode = 2
@@ -97,4 +100,3 @@ text = "Cancel"
 script = ExtResource("6_7nnx2")
 hue = 3
 normal_shade = 4
-metadata/_custom_type_script = "uid://1fdacoak2q7y"

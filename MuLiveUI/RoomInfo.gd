@@ -11,6 +11,8 @@ const copy_icon: CompressedTexture2D = preload("res://assets/images/copy-icon.sv
 @onready var copy_room_id_button: TextureButton = $MarginContainer/VBoxContainer/HBoxContainer2/CopyRoomIdButton
 @onready var leave_room_button: MainButton = $MarginContainer/VBoxContainer/VBoxContainer2/LeaveButton
 
+var game: Game
+
 func _ready() -> void:
 	leave_room_button.pressed.connect(_on_leave_requested)
 	WebSocketClient.leave_room_resp.connect(_on_leave_completed)
@@ -78,11 +80,19 @@ func _on_copy_room_id_requested() -> void:
 	copy_room_id_button.disabled = false
 	
 func _on_leave_requested() -> void:
-	PopupFactory.confirmation(
-		tr("LEAVE_ROOM_CONFIRMATION"),
-		func(): WebSocketClient.send_message(LeaveRoomReq.new())
-	)
-	
+	# TODO: Check if case  where the game has ended is handled
+	if game.game_state_status != GameConstants.GameStateEnum.WAITING:
+		PopupFactory.confirmation(
+			tr("LEAVE_ROOM_CONFIRMATION"),
+			func(): WebSocketClient.send_message(LeaveRoomReq.new())
+		)
+	else:
+		# TODO: Add translations
+		PopupFactory.confirmation(
+			"Are you sure you want to leave?",
+			func(): WebSocketClient.send_message(LeaveRoomReq.new())
+		)
+		
 func _on_leave_completed(resp: LeaveRoomResp) -> void:
 	if resp.response_status == 200:
 		SceneManager.show_lobby()
