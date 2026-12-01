@@ -93,6 +93,7 @@ func _ready() -> void:
 func init_active_game(game_state: Dictionary) -> void:
 	game_state_status = int(game_state["state"])
 	
+	ready_players.clear()
 	played_cards.clear_cards()
 	hand_placeholder.clear_hand()
 	for opponent in opponent_hands:
@@ -166,6 +167,9 @@ func _on_game_finish(resp: InformGameFinishResp) -> void:
 		played_cards.clear_cards()
 		hand_placeholder.clear_hand()
 		
+		play_button.disabled = true
+		pass_button.disabled = true
+		
 		if resp.game_finish["finalWinner"]:
 			total_score_per_player_id.clear()
 			game_state_status = GameConstants.GameStateEnum.WAITING
@@ -175,8 +179,7 @@ func _on_game_finish(resp: InformGameFinishResp) -> void:
 			if is_owner(PlayerSession.player):
 				room_info.set_room_info_editable(true)
 			
-		# TODO: Why we do this???
-		room_info.set_room_id(resp.game_finish["roomId"])
+			room_info.set_room_id(resp.game_finish["roomId"])
 
 	else:
 		print("error bruh: ", resp)
@@ -213,6 +216,9 @@ func _on_game_state(resp: GameStateResp) -> void:
 	match game_state_status:
 		GameConstants.GameStateEnum.WAITING:
 			assign_and_display_players(game_state)
+			if is_owner(PlayerSession.player):
+				room_info.set_room_info_editable(true)
+				player_profile_dialog.kick_button.visible = true
 		GameConstants.GameStateEnum.GIVING_CARDS:
 			pass
 		GameConstants.GameStateEnum.PLAYING:
@@ -236,10 +242,6 @@ func _on_game_state(resp: GameStateResp) -> void:
 				pass_button.disabled = false
 		GameConstants.GameStateEnum.FINISHED:
 				pass
-				
-	if is_owner(PlayerSession.player):
-		room_info.set_room_info_editable(true)
-		player_profile_dialog.kick_button.visible = true
 
 # Local user actions functions:
 func _on_play_requested() -> void:
