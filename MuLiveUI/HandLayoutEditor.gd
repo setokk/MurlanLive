@@ -8,12 +8,12 @@ class_name HandLayoutEditor
 ## (HandLayoutConfig.apply_edit).
 signal save_requested(original: HandLayoutDto, edited: HandLayoutDto)
 
-@onready var title_label: Label = $CenterContainer/ContentPanel/Margin/VBox/Header/TitleLabel
-@onready var close_button: Button = $CenterContainer/ContentPanel/Margin/VBox/Header/CloseButton
-@onready var name_input: LineEdit = $CenterContainer/ContentPanel/Margin/VBox/NameRow/NameInput
-@onready var add_placement_button: Button = $CenterContainer/ContentPanel/Margin/VBox/PlacementsHeaderRow/AddPlacementButton
-@onready var placements_list: VBoxContainer = $CenterContainer/ContentPanel/Margin/VBox/PlacementsScrollContainer/PlacementsList
-@onready var save_button: Button = $CenterContainer/ContentPanel/Margin/VBox/SaveButton
+@onready var title_label: Label = $ContentPanel/Margin/VBox/Header/TitleLabel
+@onready var close_button: Button = $ContentPanel/Margin/VBox/Header/CloseButton
+@onready var name_input: LineEdit = $ContentPanel/Margin/VBox/NameRow/NameInput
+@onready var add_placement_button: Button = $ContentPanel/Margin/VBox/PlacementsHeaderRow/AddPlacementButton
+@onready var placements_list: VBoxContainer = $ContentPanel/Margin/VBox/PlacementsScrollContainer/PlacementsList
+@onready var save_button: Button = $ContentPanel/Margin/VBox/SaveButton
 
 ## The layout being edited, or null when creating a brand new one.
 var original_layout: HandLayoutDto = null

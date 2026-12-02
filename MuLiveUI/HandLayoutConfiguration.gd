@@ -4,10 +4,10 @@ class_name HandLayoutConfiguration
 const HAND_LAYOUT_ITEM_SCENE: PackedScene = preload("res://scenes/HandLayoutItem.tscn")
 const HAND_LAYOUT_EDITOR_SCENE: PackedScene = preload("res://scenes/HandLayoutEditor.tscn")
 
-@onready var close_button: Button = $MainPanel/MarginContainer/Content/Header/CloseButton
-@onready var create_new_button: MainButton = $MainPanel/MarginContainer/Content/Header/CreateNewButton
-@onready var save_button: MainButton = $MainPanel/MarginContainer/Content/Header/SaveButton
-@onready var hand_layout_list: VBoxContainer = $MainPanel/MarginContainer/Content/HandLayoutScrollContainer/MarginContainer/HandLayoutList
+@onready var close_button: Button = $MainPanel/Content/Header/MarginContainer/HBoxContainer/CloseButton
+@onready var create_new_button: MainButton = $MainPanel/Content/Header/MarginContainer/HBoxContainer/HBoxContainer/CreateNewButton
+@onready var save_button: MainButton = $MainPanel/Content/Header/MarginContainer/HBoxContainer/HBoxContainer/SaveButton
+@onready var hand_layout_list: VBoxContainer = $MainPanel/Content/HandLayoutScrollContainer/MarginContainer/HandLayoutList
 
 ## This is the same Array instance as HandLayoutConfig.layouts (Godot arrays
 ## are reference types), not a copy - every add/remove/edit/activate below
@@ -20,12 +20,6 @@ var hand_layouts: Array[HandLayoutDto] = []
 ## button, so _on_update_completed knows whether it should also navigate
 ## away once the sync finishes.
 var _pending_exit: bool = false
-
-var preview_card_ordinals_by_layout_name: Dictionary = {
-	"Default (Random)": [27, 4, 49, 14, 3, 33],
-	"Default (Ascending)": [8, 21, 34, 47, 0, 5],
-	"Default (Descending)": [5, 0, 47, 34, 21, 8],
-}
 
 func _ready() -> void:
 	close_button.pressed.connect(_on_close_requested)
@@ -44,7 +38,6 @@ func _refresh_list() -> void:
 		var item: HandLayoutItem = HAND_LAYOUT_ITEM_SCENE.instantiate()
 		hand_layout_list.add_child(item)
 		item.layout = layout
-		item.preview_card_ordinals.assign(preview_card_ordinals_by_layout_name.get(layout.name, []))
 		item.active_requested.connect(_on_item_active_requested)
 		item.edit_requested.connect(_on_item_edit_requested)
 		item.delete_requested.connect(_on_item_delete_requested)
