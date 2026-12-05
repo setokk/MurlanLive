@@ -12,7 +12,6 @@ signal delete_requested(item: HandLayoutItem)
 @onready var edit_button: TextureButton = $PanelContainer/MarginContainer/VBoxContainer/Header/ActionsContainer/EditButton
 @onready var delete_button: TextureButton = $PanelContainer/MarginContainer/VBoxContainer/Header/ActionsContainer/DeleteButton
 
-const CARD_TEXTURE_PATH_FORMAT: String = "res://assets/images/decks/0/%d.png"
 const CARD_SIZE: Vector2 = Vector2(46, 64)
 const CARD_OVERLAP: int = -24
 const GROUP_MIN_WIDTH: float = 96.0
@@ -83,7 +82,7 @@ func _build_group_column(group: HandLayoutPreview.Group) -> Control:
 
 	var line := ColorRect.new()
 	line.custom_minimum_size = Vector2(0, 4)
-	line.color = group.info["color"]
+	line.color = group.color
 	column.add_child(line)
 
 	var type_label := Label.new()
@@ -123,24 +122,24 @@ func _build_sort_buttons(group: HandLayoutPreview.Group, cards_row: HBoxContaine
 	return row
 
 func _on_sort_pressed(group: HandLayoutPreview.Group, mode: int, cards_row: HBoxContainer) -> void:
-	var is_random: bool = HandLayoutDto.SortMode.keys()[mode] == "RANDOM"
+	var is_random: bool = mode == HandLayoutDto.SortMode.RANDOM
 	if group.placement.sort_mode == mode and not is_random:
 		return   # tapping RANDOM again re-rolls the preview, anything else is a no-op
 	group.placement.sort_mode = mode
 	_shuffle_nonce += 1
 	group.cards = HandLayoutPreview.arranged_cards(group, _shuffle_nonce)
-	_fill_cards_row(cards_row, group.cards)   # only this column changes
+	_fill_cards_row(cards_row, group.cards)
 
-	HandLayoutConfig.is_dirty = true          # the server still needs to hear about it
+	HandLayoutConfig.is_dirty = true
 	HandLayoutConfig.save_layouts()
 
-func _fill_cards_row(row: HBoxContainer, ordinals: Array[int]) -> void:
+func _fill_cards_row(row: HBoxContainer, cards: Array[_Card]) -> void:
 	for child in row.get_children():
 		row.remove_child(child)
 		child.queue_free()
-	for ordinal in ordinals:
+	for card_data in cards:
 		var card := TextureRect.new()
-		card.texture = load(CARD_TEXTURE_PATH_FORMAT % ordinal)
+		card.texture = CardTextureLoader.CARD_TEXTURES[card_data.ordinal()]
 		card.custom_minimum_size = CARD_SIZE
 		card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

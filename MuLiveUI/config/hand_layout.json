@@ -23,7 +23,7 @@
       },
       {
         "cardCombinationPlacementType": "DOUBLE_CARDS",
-        "sortMode": "ASC"
+        "sortMode": "RANDOM"
       },
       {
         "cardCombinationPlacementType": "DEFAULT",
@@ -31,7 +31,7 @@
       },
       {
         "cardCombinationPlacementType": "KOLOR",
-        "sortMode": "ASC"
+        "sortMode": "RANDOM"
       }
     ]
   },
@@ -51,25 +51,7 @@
     "cardCombinationPlacements": [
       {
         "cardCombinationPlacementType": "DEFAULT",
-        "sortMode": "DESC"
-      }
-    ]
-  },
-  {
-    "name": "yo",
-    "isActive": false,
-    "cardCombinationPlacements": [
-      {
-        "cardCombinationPlacementType": "BOMB_KOLOR",
-        "sortMode": "DESC"
-      },
-      {
-        "cardCombinationPlacementType": "TRIPLE_CARDS",
         "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "DEFAULT",
-        "sortMode": "DESC"
       }
     ]
   }
