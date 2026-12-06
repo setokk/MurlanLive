@@ -1,26 +1,54 @@
-version: "3.8"
 services:
-  db:
-    container_name: "mulive-db"
-    image: postgres:17.0
+  nginx:
+    image: nginxproxy/nginx-proxy:1.11-alpine
+    container_name: mulive-nginx
+    restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - nginx_certs:/etc/nginx/certs:ro
+      - nginx_html:/usr/share/nginx/html
+    networks:
+      - proxy_network
+
+  acme:
+    image: nginxproxy/acme-companion:2.8.3
+    container_name: mulive-acme
+    restart: unless-stopped
+    environment:
+      NGINX_PROXY_CONTAINER: mulive-nginx
+      DEFAULT_EMAIL: "${MULIVE_ACME_EMAIL}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - nginx_certs:/etc/nginx/certs
+      - nginx_html:/usr/share/nginx/html
+      - acme_data:/etc/acme.sh
+    depends_on:
+      - nginx
+
+  db:
+    container_name: mulive-db
+    restart: unless-stopped
+    image: postgres:17.0
     volumes:
       - pg_um_data:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: "${POSTGRES_DB}"
       POSTGRES_USER: "${POSTGRES_USER}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    networks:
+      - database_network
 
-  # User Management Service:
-  # Responsible for persistent features of the game (ex. players' user profiles, progress, history, score)
   umserver:
-    container_name: "mulive-umserver"
+    container_name: mulive-umserver
+    restart: unless-stopped
     build:
       context: ./MuLiveUM
       dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
+    expose:
+      - "${MULIVE_UM_PORT}"
     environment:
       SPRING_PROFILES_ACTIVE: "${MULIVE_ENV_PROFILE}"
       JDBC_DATASOURCE_URL: "${JDBC_DATASOURCE_URL}"
@@ -30,20 +58,54 @@ services:
       MULIVE_GAMESERVER_SECRET_HEADER_VAL: "${MULIVE_GAMESERVER_SECRET_HEADER_VAL}"
       MULIVE_UM_EMAIL_APP_PASSWORD: "${MULIVE_UM_EMAIL_APP_PASSWORD}"
 
-  # Game Server Service:
-  # Responsible for handling real-time communication with clients based on game logic
+      # TLS related
+      HTTPS_METHOD: "${MULIVE_HTTPS_METHOD:-noredirect}"
+      VIRTUAL_HOST: "${MULIVE_DOMAIN}"
+      VIRTUAL_PATH: "/"
+      VIRTUAL_PORT: "${MULIVE_UM_PORT:-8080}"
+      ACME_HOST: "${ACME_HOST:-}"
+    networks:
+      - proxy_network
+      - database_network
+
   gameserver:
-    container_name: "mulive-gameserver"
+    container_name: mulive-gameserver
+    restart: unless-stopped
     build:
       context: ./MuLiveGameServer
       dockerfile: Dockerfile
-    ports:
-      - "45600:45600"
+    expose:
+      - "${MULIVE_GAMESERVER_PORT}"
     environment:
       PROFILE: "${MULIVE_ENV_PROFILE}"
+      MULIVE_DOMAIN: "${MULIVE_DOMAIN}"
+      MULIVE_GAMESERVER_PORT: ${MULIVE_GAMESERVER_PORT}
+      MULIVE_PROTOCOL_UM_SERVER_HOST: "http://umserver:${MULIVE_UM_PORT}"
       MULIVE_GAMESERVER_SECRET_HEADER: "${MULIVE_GAMESERVER_SECRET_HEADER}"
       MULIVE_GAMESERVER_SECRET_HEADER_VAL: "${MULIVE_GAMESERVER_SECRET_HEADER_VAL}"
 
+      # TLS related
+      HTTPS_METHOD: "${MULIVE_HTTPS_METHOD:-noredirect}"
+      VIRTUAL_HOST: "${MULIVE_DOMAIN}"
+      VIRTUAL_PATH: "/ws/"
+      VIRTUAL_PORT: "${MULIVE_GAMESERVER_PORT:-45600}"
+      ACME_HOST: "${ACME_HOST:-}"
+    networks:
+      - proxy_network
+
 volumes:
   pg_um_data:
-    name: "pg_um_data"
+    name: pg_um_data
+  nginx_certs:
+  nginx_html:
+  acme_data:
+
+networks:
+  proxy_network:
+    name: mulive-proxy
+    driver: bridge
+
+  database_network:
+    name: mulive-database
+    driver: bridge
+    internal: true

@@ -18,14 +18,14 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-        log.info("=== Incoming Request ===");
-        log.info("{} {}", request.getMethod(), request.getRequestURI());
+        log.debug("=== Incoming Request ===");
+        log.debug("{} {}", request.getMethod(), request.getRequestURI());
 
         Collections.list(request.getHeaderNames())
-                .forEach(name -> log.info("{}: {}", name, request.getHeader(name)));
+                .forEach(name -> log.debug("{}: {}", name, request.getHeader(name)));
 
         chain.doFilter(request, response);
 
-        log.info("Response status: {}", response.getStatus());
+        log.debug("Response status: {}", response.getStatus());
     }
 }

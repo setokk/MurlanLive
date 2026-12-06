@@ -15,4 +15,4 @@ EXPOSE 45600
 
 COPY ../wait-for-it.sh .
 RUN chmod +x ./wait-for-it.sh
-ENTRYPOINT ["./wait-for-it.sh", "umserver:8080", "--", "java", "-jar", "mulive-game-server.jar"]
+ENTRYPOINT ["./wait-for-it.sh", "umserver:8080", "--", "sh", "-c", "java -Dlog4j.configurationFile=log4j2-${PROFILE}.xml -jar mulive-game-server.jar"]

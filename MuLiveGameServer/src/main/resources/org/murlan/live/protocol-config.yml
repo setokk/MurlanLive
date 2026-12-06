@@ -1,9 +1,9 @@
 protocol_version: "1.0"
 protocol_name: "MuLive"
-protocol_host: "localhost"
-protocol_port: 45600
+protocol_host: ${MULIVE_DOMAIN}
+protocol_port: ${MULIVE_GAMESERVER_PORT}
 protocol_delimiter: "$"
 protocol_list_delimiter: "_"
-protocol_um_server_host: "http://umserver:8080"
+protocol_um_server_host: ${MULIVE_PROTOCOL_UM_SERVER_HOST}
 mulive_gameserver_secret_header: ${MULIVE_GAMESERVER_SECRET_HEADER}
 mulive_gameserver_secret_header_val: ${MULIVE_GAMESERVER_SECRET_HEADER_VAL}

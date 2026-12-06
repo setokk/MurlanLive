@@ -40,7 +40,7 @@ public class WebSocketApplication {
             log.info("* UM Host -> {}\n", protocolConfig.getProtocol_um_server_host());
 
             gameServer.start();
-            log.info("WebSocket server started at ws://{}:{}/game-lobby", protocolConfig.getProtocol_host(), protocolConfig.getProtocol_port());
+            log.info("WebSocket server started at ws://{}:{}/ws/game-lobby", protocolConfig.getProtocol_host(), protocolConfig.getProtocol_port());
 
             Thread.currentThread().join();
         } catch (DeploymentException|InterruptedException e) {

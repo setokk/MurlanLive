@@ -155,7 +155,6 @@ normal_shade = 1
 
 [node name="UserOptionsPopup" type="Popup" parent="." unique_id=436642583 node_paths=PackedStringArray("user_profile_button")]
 oversampling_override = 1.0
-position = Vector2i(467, 50)
 size = Vector2i(262, 315)
 visible = true
 unresizable = false
