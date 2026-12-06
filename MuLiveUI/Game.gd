@@ -173,13 +173,17 @@ func _on_game_finish(resp: InformGameFinishResp) -> void:
 		if resp.game_finish["finalWinner"]:
 			total_score_per_player_id.clear()
 			game_state_status = GameConstants.GameStateEnum.WAITING
-			print("Winner is: " + resp.game_finish["finalWinner"]["username"])
+			
 			is_ready_button.disabled = false
 			display_players()
 			if is_owner(PlayerSession.player):
 				room_info.set_room_info_editable(true)
 			
 			room_info.set_room_id(resp.game_finish["roomId"])
+			
+			PlayerSession.player.total_rooms_played += 1
+			if PlayerSession.player.id == int(resp.game_finish["finalWinner"]["id"]):
+				PlayerSession.player.total_wins += 1
 
 	else:
 		print("error bruh: ", resp)

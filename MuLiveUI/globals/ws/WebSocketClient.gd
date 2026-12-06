@@ -82,6 +82,7 @@ var resp_signal_handlers: Dictionary[String, Callable] = {
 }
 
 func send_message(req: Req) -> bool:
+	print("Sending Req: ", req.get_script().get_global_name())
 	socket.send_text(generator.generate_message(req))
 	return true
 
@@ -101,7 +102,7 @@ func connect_to_ws(jwt: String) -> bool:
 		return false
 
 	var scheme: String = "wss" if config.protocol_use_tls else "ws"
-	var wss_url: String = "%s://%s:%d/game-lobby" % [scheme, config.protocol_host, config.protocol_port]
+	var wss_url: String = "%s://%s:%d/ws/game-lobby" % [scheme, config.protocol_host, config.protocol_port]
 	var url: String = "%s?jwt=%s&v=%s" % [wss_url, jwt, config.protocol_version]
 	
 	var err: int = socket.connect_to_url(url)

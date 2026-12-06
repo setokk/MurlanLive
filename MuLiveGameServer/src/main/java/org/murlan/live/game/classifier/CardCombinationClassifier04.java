@@ -68,11 +68,9 @@ public class CardCombinationClassifier04 implements ICardCombinationClassifier {
             return false;
         }
         if (card.rank().equals(Rank.ACE)) {
-            return cardCombination.containsRank(Rank.THREE)
-                    && cardCombination.containsRank(Rank.TWO)
-                    && !cardCombination.containsRank(Rank.KING);
+            return cardCombination.startsFromAce();
         } else if (card.rank().equals(Rank.TWO)) {
-            return cardCombination.containsRank(Rank.THREE);
+            return cardCombination.startsFromTwo();
         }
         return false;
     }

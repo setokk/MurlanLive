@@ -66,7 +66,6 @@ public class EndpointHelper {
         capturing.set(false);
     }
 
-    /** Sends everything queued since beginDelayedInforms(), in the order it was queued. */
     public void flushDelayedInforms() throws IOException {
         List<DelayedInform> queue = delayedQueue.get();
         capturing.remove();
@@ -100,7 +99,7 @@ public class EndpointHelper {
      * </br>
      * </br>
      * If any server event needs <b>special handling</b> and does not follow this rule
-     * (see {@link InformGameStartResp}, {@link InformGameFinishResp}, {@link InformGameFinishResp}, {@link InformGiveCardResp} etc.),
+     * (see {@link InformGameStartResp}, {@link InformGameFinishResp}, {@link InformGameFinishResp} etc.),
      * it can be specified inside the <b>switch</b> for special handling.
      * @param resp the server event
      * @param originPlayer the origin player (the one that made the initial request)

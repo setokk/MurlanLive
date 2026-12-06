@@ -72,5 +72,5 @@ func set_player_profile_info(player_details: PlayerDetailsDto) -> void:
 		rating_label.text = "N/A"
 	else:
 		rating_label.text = str(int(player_details.rating)) + " " + tr("PTS_TEXT")
-	win_rate_percentage_label.text = str(MathUtils.percentage(player_details.total_wins, player_details.total_rooms_played)) + "%"
+	win_rate_percentage_label.text = "%.1f" % MathUtils.percentage(player_details.total_wins, player_details.total_rooms_played) + "%"
 	date_label.text = TimeUtils.format_date(player_details.creation_date)

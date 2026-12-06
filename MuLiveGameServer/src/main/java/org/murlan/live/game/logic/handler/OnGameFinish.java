@@ -9,6 +9,7 @@ import org.murlan.live.protocol.ResponseStatus;
 import org.murlan.live.protocol.api.InformGameFinishResp;
 import org.murlan.live.protocol.dto.GameFinishDto;
 import org.murlan.live.protocol.dto.Player;
+import org.murlan.live.protocol.dto.PlayerMinimizedDto;
 import org.murlan.live.protocol.dto.RoomDto;
 import org.murlan.live.protocol.dto.um.UMRoomDto;
 import org.murlan.live.protocol.rest.RoomRESTClient;
@@ -67,7 +68,7 @@ public final class OnGameFinish implements Runnable {
             if (isFinalWinner) {
                 RoomDto copyRoomDto = roomHandler.copyRoom(room.getId());
                 gameFinishDto.setRoomId(copyRoomDto.id());
-                gameFinishDto.setFinalWinner(optionalFinalWinner.get());
+                gameFinishDto.setFinalWinner(PlayerMinimizedDto.fromPlayer(optionalFinalWinner.get()));
 
                 executor.execute(() -> {
                     try {
@@ -120,7 +121,7 @@ public final class OnGameFinish implements Runnable {
             room.getTotalScores().entrySet().stream()
                     .max(Map.Entry.comparingByValue())
                     .map(Map.Entry::getKey)
-                    .ifPresent(dtoBuilder::finalWinner);
+                    .ifPresent(p -> dtoBuilder.finalWinner(PlayerMinimizedDto.fromPlayer(p)));
 
             GameFinishDto gameFinishDto = dtoBuilder.build();
 

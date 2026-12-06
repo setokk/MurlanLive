@@ -58,39 +58,29 @@ public class CardCombination {
         return cards.stream().anyMatch(card -> card.rank().equals(rank));
     }
 
-    public Card getLowestCardOfKolor() {
-        boolean isNotKolor = !this.getType().equals(KOLOR) && !this.getType().equals(BOMB_KOLOR);
-        if (isNotKolor) {
-            throw new IllegalStateException("Card combination is not of type Kolor");
-        }
-        if (kolorSortCards == null || kolorSortCards.isEmpty()) {
-            throw new IllegalStateException("kolorSortCards is not properly initialized");
-        }
-        return kolorSortCards.getFirst();
-    }
-
     public boolean isWeakerThan(CardCombination other) {
-        if (this.getCards().isEmpty() && !other.getCards().isEmpty()) {
+        if (this.getCards().isEmpty()) {
             return true;
         }
+        if (other.getCards().isEmpty()) {
+            return false;
+        }
 
+        boolean strongerByBombs = other.getType().equals(BOMB) || other.getType().equals(BOMB_KOLOR);
         return switch (this.type) {
             case SINGLE_CARD -> {
                 boolean strongerBySingleCard = other.getType().equals(SINGLE_CARD)
                         && other.getCards().getFirst().hasBiggerRankThan(this.getCards().getFirst());
-                boolean strongerByBombs = other.getType().equals(BOMB) || other.getType().equals(BOMB_KOLOR);
                 yield strongerBySingleCard || strongerByBombs;
             }
             case DOUBLE_CARDS -> {
                 boolean strongerByDoubleCards = other.getType().equals(DOUBLE_CARDS)
                         && other.getCards().getFirst().hasBiggerRankThan(this.getCards().getFirst());
-                boolean strongerByBombs = other.getType().equals(BOMB) || other.getType().equals(BOMB_KOLOR);
                 yield strongerByDoubleCards || strongerByBombs;
             }
             case TRIPLE_CARDS -> {
                 boolean strongerTripleCards = other.getType().equals(TRIPLE_CARDS)
                         && other.getCards().getFirst().hasBiggerRankThan(this.getCards().getFirst());
-                boolean strongerByBombs = other.getType().equals(BOMB) || other.getType().equals(BOMB_KOLOR);
                 yield strongerTripleCards || strongerByBombs;
             }
             case BOMB -> {
@@ -101,18 +91,17 @@ public class CardCombination {
             case KOLOR -> {
                 boolean strongerByKolor = other.getType().equals(KOLOR)
                         && other.getCards().size() == this.getCards().size()
-                        && other.getLowestCardOfKolor().hasBiggerRankForKolorThan(this.getLowestCardOfKolor());
-                boolean strongerByBombs = other.getType().equals(BOMB) || other.getType().equals(BOMB_KOLOR);
+                        && other.kolorRankValue() > this.kolorRankValue();
                 yield strongerByKolor || strongerByBombs;
             }
             case BOMB_KOLOR -> other.getType().equals(BOMB_KOLOR)
                     && other.getCards().size() == this.getCards().size()
-                    && other.getLowestCardOfKolor().hasBiggerRankForKolorThan(this.getLowestCardOfKolor());
+                    && other.kolorRankValue() > this.kolorRankValue();
         };
     }
 
     public boolean isStrongerThan(CardCombination other) {
-        return !isWeakerThan(other);
+        return other.isWeakerThan(this);
     }
 
     public boolean isEqualStrength(CardCombination other) {
@@ -130,6 +119,29 @@ public class CardCombination {
             otherFirstCard = other.getKolorSortCards().getFirst();
         }
         return firstCard.hasSameRankAs(otherFirstCard);
+    }
+
+    public boolean startsFromAce() {
+        return containsRank(Rank.ACE) && containsRank(Rank.TWO) && containsRank(Rank.THREE) && !containsRank(Rank.KING);
+    }
+
+    public boolean startsFromTwo() {
+        return !startsFromAce() && containsRank(Rank.TWO) && containsRank(Rank.THREE) && !containsRank(Rank.ACE);
+    }
+
+    public int kolorRankValue() {
+        boolean isNotKolor = !this.type.equals(KOLOR) && !this.type.equals(BOMB_KOLOR);
+        if (isNotKolor) {
+            throw new IllegalStateException("Card combination is not of type Kolor");
+        }
+        if (startsFromAce()) {
+            return -2;
+        }
+        if (startsFromTwo()) {
+            return -1;
+        }
+
+        return cards.stream().mapToInt(c -> c.rank().ordinal()).min().orElseThrow();
     }
 
     public String toMessage(String protocolListDelimiter) {

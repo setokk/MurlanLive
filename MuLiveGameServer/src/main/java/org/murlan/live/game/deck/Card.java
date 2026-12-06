@@ -80,25 +80,12 @@ public enum Card {
         return this.rank.ordinal() > card.rank.ordinal();
     }
 
-    public boolean hasRank(Rank rank) {
-        return this.rank.ordinal() == rank.ordinal();
-    }
-
     public boolean hasBiggerRank(Rank rank) {
         return this.rank.ordinal() > rank.ordinal();
     }
 
     public boolean hasSmallerOrEqualRank(Rank rank) {
         return this.rank.ordinal() <= rank.ordinal();
-    }
-
-    public boolean hasBiggerRankForKolorThan(Card card) {
-        boolean isBiggerThanOrEqualToThree = this.hasRank(Rank.THREE) || this.hasBiggerRank(Rank.THREE);
-        return switch (card.rank()) {
-            case ACE -> hasRank(Rank.TWO) || isBiggerThanOrEqualToThree;
-            case TWO -> isBiggerThanOrEqualToThree;
-            default -> this.hasBiggerRankThan(card);
-        };
     }
 
     public static Card fromOrdinal(int ordinal) {

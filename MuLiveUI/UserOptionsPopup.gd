@@ -26,7 +26,7 @@ func set_player_details() -> void:
 		PlayerSession.player.total_wins,
 		PlayerSession.player.total_rooms_played
 	)
-	win_rate_label.text = "Win Rate: " + str(win_rate_percentage) + "%"
+	win_rate_label.text = "Win Rate: " + "%.1f" % win_rate_percentage + "%"
 
 func _on_profile_icon_pressed() -> void:
 	var profile_icon_picker: ProfileIconPicker = PROFILE_ICON_PICKER_SCENE.instantiate()

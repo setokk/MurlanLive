@@ -16,7 +16,7 @@ public class GameFinishDto {
     private Map<Long, Short> scorePerPlayerId;
     private Long winnerPlayerId;
     private Long loserPlayerId;
-    private Player finalWinner;
+    private PlayerMinimizedDto finalWinner;
     private String roomId;
     private Map<Long, UMRankRatingDto> rankRatingsByPlayerId;
 }

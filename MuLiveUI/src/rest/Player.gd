@@ -18,8 +18,8 @@ func _init(
 	profile_icon_id: int,
 	rank_ordinal: Variant,
 	display_rating: Variant,
-	total_rooms_played: int = -1,
-	total_wins: int = -1
+	total_rooms_played: int = 0,
+	total_wins: int = 0
 ) -> void:
 	self.id = id
 	self.username = username

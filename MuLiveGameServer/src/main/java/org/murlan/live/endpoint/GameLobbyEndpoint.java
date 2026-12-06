@@ -60,7 +60,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.BiConsumer;
 
-@ServerEndpoint(value = "/game-lobby")
+@ServerEndpoint(value = "/ws/game-lobby")
 public class GameLobbyEndpoint {
     private static final Logger log = LogManager.getLogger(GameLobbyEndpoint.class);
 
@@ -166,7 +166,7 @@ public class GameLobbyEndpoint {
         Player player = playerSession.getPlayer();
         Room room = roomHandler.getPlayerRoom(playerSession);
 
-        log.info(
+        log.debug(
                 "[IN] Processing valid event...\n-> event={}\n\t- playerId={}\n\t- payload={}\n\t- sessionId={}\n",
                 req.getClass().getSimpleName(),
                 player.getId(),
