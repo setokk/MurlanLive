@@ -9,12 +9,14 @@ enum TopBarMode {
 
 @onready var login_button: Button = $Panel/MarginContainer/HBoxContainer/LoginRedirection
 @onready var language_dropdown_button: TextureButton = $Panel/MarginContainer/HBoxContainer/LanguageDropDown
-@onready var user_profile_button: Button = $Panel/MarginContainer/HBoxContainer/UserProfileButton
-
+@onready var user_profile_button: Button = $Panel/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer/UserProfileButton
 @onready var user_options_popup: Popup = $UserOptionsPopup
+# TODO: fix bug where you have to click the user profile twice to open the popup
 var is_user_options_popup_open: bool = false
+
 func _ready() -> void:
 	user_profile_button.pressed.connect(_show_user_options)
+	login_button.pressed.connect(_on_login_requested)
 	
 func set_mode(mode: TopBarMode) -> void:
 	match mode:
@@ -48,7 +50,6 @@ func set_game_bar() -> void:
 	
 func _show_user_options() -> void:
 	if is_user_options_popup_open: 
-		user_options_popup.hide()
 		is_user_options_popup_open = false
 	else:
 		user_options_popup.set_player_details()
@@ -60,3 +61,6 @@ func _show_user_options() -> void:
 			popup_size
 		))
 		is_user_options_popup_open = true
+
+func _on_login_requested() -> void:
+	SceneManager.show_login()

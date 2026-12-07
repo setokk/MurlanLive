@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="5_hled"]
 [ext_resource type="Texture2D" uid="uid://dkt4rbxlikmv8" path="res://assets/images/plus-icon.svg" id="6_hled"]
 [ext_resource type="Texture2D" uid="uid://blhllhluypvco" path="res://assets/images/save.svg" id="7_hled"]
+[ext_resource type="Theme" uid="uid://j6i7clea5rc4" path="res://themes/MainVScrollBarTheme.tres" id="8_lhyoy"]
+[ext_resource type="Script" uid="uid://clpopy0u2wgk4" path="res://HandLayoutPreviewView.gd" id="9_7ov4g"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bss3t"]
 bg_color = Color(1, 0.9607843, 0.87058824, 1)
@@ -22,16 +24,36 @@ shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ud1i"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lhyoy"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
+bg_color = Color(0.18039216, 0.18431373, 0.20784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+
 [node name="HandLayoutEditor" type="Popup" unique_id=1046838900]
 oversampling_override = 1.0
 initial_position = 2
-size = Vector2i(467, 480)
+size = Vector2i(560, 641)
 visible = true
 theme = ExtResource("2_hled")
 script = ExtResource("1_hled")
 
 [node name="ContentPanel" type="PanelContainer" parent="." unique_id=1046838902]
-custom_minimum_size = Vector2(420, 480)
+custom_minimum_size = Vector2(560, 480)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -91,8 +113,13 @@ text = "HAND_LAYOUT_NAME_LABEL"
 [node name="NameInput" type="LineEdit" parent="ContentPanel/Margin/VBox/NameRow" unique_id=1046838911]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_colors/font_placeholder_color = Color(0.05882353, 0.0627451, 0.07058824, 0.48235294)
+theme_override_colors/caret_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lhyoy")
 placeholder_text = "HAND_LAYOUT_NAME_PLACEHOLDER"
 max_length = 40
+caret_blink = true
 
 [node name="PlacementsHeaderRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox" unique_id=1046838912]
 layout_mode = 2
@@ -105,29 +132,69 @@ text = "CARD_PLACEMENTS_LABEL"
 vertical_alignment = 1
 
 [node name="AddPlacementButton" type="Button" parent="ContentPanel/Margin/VBox/PlacementsHeaderRow" unique_id=431249678]
-custom_minimum_size = Vector2(130, 32)
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 8
 theme = ExtResource("4_hled")
 theme_override_font_sizes/font_size = 13
 text = "ADD_PLACEMENT_BUTTON"
 icon = ExtResource("6_hled")
-alignment = 2
-expand_icon = true
 script = ExtResource("5_hled")
-normal_shade = 4
+hue = 0
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
 [node name="PlacementsScrollContainer" type="ScrollContainer" parent="ContentPanel/Margin/VBox" unique_id=1046838915]
-custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("8_lhyoy")
 horizontal_scroll_mode = 0
 
 [node name="PlacementsList" type="VBoxContainer" parent="ContentPanel/Margin/VBox/PlacementsScrollContainer" unique_id=1046838916]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
+
+[node name="PreviewSection" type="VBoxContainer" parent="ContentPanel/Margin/VBox" unique_id=907765244]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="PreviewHeaderRow" type="HBoxContainer" parent="ContentPanel/Margin/VBox/PreviewSection" unique_id=702138735]
+layout_mode = 2
+
+[node name="PreviewLabel" type="Label" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewHeaderRow" unique_id=406672654]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hand Layout Preview"
+
+[node name="MissingDefaultLabel" type="Label" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewHeaderRow" unique_id=296842323]
+layout_mode = 2
+
+[node name="PreviewPanel" type="PanelContainer" parent="ContentPanel/Margin/VBox/PreviewSection" unique_id=1460902355]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ud1i")
+
+[node name="TextureRect" type="TextureRect" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewPanel" unique_id=2080018289]
+layout_mode = 2
+texture = ExtResource("3_81hxn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PreviewScroll" type="ScrollContainer" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewPanel" unique_id=977974180]
+layout_mode = 2
+
+[node name="PreviewMargin" type="MarginContainer" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewPanel/PreviewScroll" unique_id=488198456]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PreviewView" type="HFlowContainer" parent="ContentPanel/Margin/VBox/PreviewSection/PreviewPanel/PreviewScroll/PreviewMargin" unique_id=69528702]
+layout_mode = 2
+script = ExtResource("9_7ov4g")
 
 [node name="SaveButton" type="Button" parent="ContentPanel/Margin/VBox" unique_id=1009422669]
 custom_minimum_size = Vector2(0, 44)

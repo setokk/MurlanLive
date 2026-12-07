@@ -1,4 +1,4 @@
-extends TextureButton
+extends HBoxContainer
 
 const LANGUAGES := [
 	{"code": "en", "name": "English"},
@@ -6,31 +6,36 @@ const LANGUAGES := [
 ]
 const SETTINGS_PATH := "user://settings.cfg"
 
-var popup: PopupMenu
+@onready var english_button: Button = $English
+@onready var albanian_button: Button = $Albanian
+
+var language_buttons: Array[Button]
 
 func _ready() -> void:
-	popup = PopupMenu.new()
-	add_child(popup)
-	for i in LANGUAGES.size():
-		popup.add_radio_check_item(LANGUAGES[i].name, i)
-	popup.id_pressed.connect(_on_language_selected)
-	pressed.connect(_on_button_pressed)
+	language_buttons.append(english_button)
+	language_buttons.append(albanian_button)
+	for i in language_buttons.size():
+		language_buttons[i].text = str(LANGUAGES[i].code).to_upper()
+		language_buttons[i].toggled.connect(_on_language_toggled.bind(i))
 
 	_apply_locale(_load_saved_locale())
+	
 
-func _on_button_pressed() -> void:
-	var pos := Vector2i(global_position + Vector2(0, size.y))
-	popup.popup_on_parent(Rect2i(pos, Vector2i.ZERO))
 
-func _on_language_selected(id: int) -> void:
+func _on_language_toggled(toggled_on: bool, id: int) -> void:
+	if not toggled_on:
+		return
+		
 	var code: String = LANGUAGES[id].code
 	_apply_locale(code)
 	_save_locale(code)
 
 func _apply_locale(code: String) -> void:
 	TranslationServer.set_locale(code)
-	for i in LANGUAGES.size():
-		popup.set_item_checked(i, LANGUAGES[i].code == code)
+	for i in language_buttons.size():
+		if LANGUAGES[i].code == code:
+			language_buttons[i].set_pressed_no_signal(true)
+			break
 
 func _save_locale(code: String) -> void:
 	var cfg := ConfigFile.new()

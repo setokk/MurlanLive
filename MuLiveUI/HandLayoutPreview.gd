@@ -1,5 +1,6 @@
 class_name HandLayoutPreview
 extends RefCounted
+# TODO: Fix the card bugs
 
 ## Builds the example cards shown in a hand layout item. Pure data, no UI.
 ## Cards are real _Card objects (CardEnum), so ranks, suits and ordinals match the game.

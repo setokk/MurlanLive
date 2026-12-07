@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://vt2qhvorrvf"]
 
-[ext_resource type="Script" uid="uid://dpaaig34t8jjm" path="res://ProfileIconPicker.gd" id="1_pfic0"]
+[ext_resource type="Script" uid="uid://b1xs48utoc7vm" path="res://ProfileIconPicker.gd" id="1_pfic0"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="2_pfic0"]
 [ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="3_pfic0"]
 [ext_resource type="Texture2D" uid="uid://cg1o8k7xy2gmx" path="res://assets/images/lines-texture-no-bg.png" id="3_ru8mj"]
-[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="4_pfic0"]
+[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="4_pfic0"]
 [ext_resource type="Texture2D" uid="uid://ovimrk3nmtqy" path="res://assets/images/clear-icon.svg" id="5_tvrwd"]
+[ext_resource type="Texture2D" uid="uid://ca4lafe626upe" path="res://assets/images/user-icon.png" id="6_tl8bf"]
+[ext_resource type="Theme" uid="uid://bjbqmb1d0bpbd" path="res://themes/SecondaryButtonTheme.tres" id="7_t4vcc"]
+[ext_resource type="Texture2D" uid="uid://blhllhluypvco" path="res://assets/images/save.svg" id="8_56cwv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m00gr"]
 bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
@@ -19,10 +22,27 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_offset = Vector2(3, 3)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
+bg_color = Color(0.85490197, 0.64705884, 0.18431373, 1)
+border_width_bottom = 3
+border_color = Color(0.18039216, 0.18431373, 0.20784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl8bf"]
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
 [node name="ProfileIconPicker" type="Popup" unique_id=992175981]
 oversampling_override = 1.0
 initial_position = 2
-size = Vector2i(300, 366)
+size = Vector2i(300, 395)
 visible = true
 script = ExtResource("1_pfic0")
 
@@ -42,52 +62,75 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_m00gr")
 layout_mode = 2
 texture = ExtResource("3_ru8mj")
 expand_mode = 1
+stretch_mode = 6
 
-[node name="Margin" type="MarginContainer" parent="ContentPanel" unique_id=2057792852]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="VBox" type="VBoxContainer" parent="ContentPanel/Margin" unique_id=1069324837]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Header" type="HBoxContainer" parent="ContentPanel/Margin/VBox" unique_id=-1017257195]
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentPanel" unique_id=426986169]
 layout_mode = 2
 
-[node name="CloseButton" type="Button" parent="ContentPanel/Margin/VBox/Header" unique_id=216117774]
+[node name="PanelContainer" type="PanelContainer" parent="ContentPanel/VBoxContainer" unique_id=755713726]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ud1i")
+
+[node name="Header" type="HBoxContainer" parent="ContentPanel/VBoxContainer/PanelContainer" unique_id=-1017257195]
+layout_mode = 2
+
+[node name="CloseButton" type="TextureButton" parent="ContentPanel/VBoxContainer/PanelContainer/Header" unique_id=678794167]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = ExtResource("3_pfic0")
-icon = ExtResource("5_tvrwd")
-alignment = 2
-script = ExtResource("4_pfic0")
-hue = 7
-normal_shade = 1
-metadata/_custom_type_script = "uid://1fdacoak2q7y"
+texture_normal = ExtResource("5_tvrwd")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/Margin/VBox" unique_id=1965423593]
-custom_minimum_size = Vector2(260, 240)
+[node name="Margin" type="MarginContainer" parent="ContentPanel/VBoxContainer" unique_id=2057792852]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="ContentPanel/VBoxContainer/Margin" unique_id=1069324837]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ContentPanel/VBoxContainer/Margin/VBox" unique_id=1289778005]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 1
+
+[node name="ChosenProfile" type="Button" parent="ContentPanel/VBoxContainer/Margin/VBox/AspectRatioContainer" unique_id=186755756]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 45
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tl8bf")
+disabled = true
+icon = ExtResource("6_tl8bf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/VBoxContainer/Margin/VBox" unique_id=1965423593]
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="IconsGrid" type="GridContainer" parent="ContentPanel/Margin/VBox/ScrollContainer" unique_id=1970872943]
+[node name="IconsGrid" type="GridContainer" parent="ContentPanel/VBoxContainer/Margin/VBox/ScrollContainer" unique_id=1970872943]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="SaveButton" type="Button" parent="ContentPanel/Margin/VBox" unique_id=277351235]
+[node name="SaveButton" type="Button" parent="ContentPanel/VBoxContainer/Margin/VBox" unique_id=1648569034]
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("3_pfic0")
+theme = ExtResource("7_t4vcc")
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.7254902)
+theme_override_constants/icon_max_width = 20
 disabled = true
 text = "SAVE_BUTTON"
+icon = ExtResource("8_56cwv")
 script = ExtResource("4_pfic0")
 hue = 0
-metadata/_custom_type_script = "uid://1fdacoak2q7y"
+metadata/_custom_type_script = "uid://dd0iu4mcd07mg"

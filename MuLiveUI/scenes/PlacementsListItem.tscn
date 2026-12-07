@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cggvnbyit7tqy"]
+
+[ext_resource type="Texture2D" uid="uid://ovimrk3nmtqy" path="res://assets/images/clear-icon.svg" id="1_cittk"]
+[ext_resource type="Script" uid="uid://c3kxgqyrm4w85" path="res://PlacementsListItem.gd" id="1_itg2e"]
+[ext_resource type="Theme" uid="uid://cpd4y5cjas3l4" path="res://themes/MainOptionButtonTheme.tres" id="1_saww6"]
+[ext_resource type="Texture2D" uid="uid://ceah2no2t78wd" path="res://assets/images/drag-handle.svg" id="3_srtq7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
+bg_color = Color(0.85490197, 0.64705884, 0.18431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+
+[node name="PlacementsListItem" type="PanelContainer" unique_id=1907104200]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ud1i")
+script = ExtResource("1_itg2e")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1026111837]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=870914950]
+layout_mode = 2
+theme = ExtResource("1_saww6")
+theme_override_constants/separation = 8
+
+[node name="DragHandle" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1679396164]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 13
+texture = ExtResource("3_srtq7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TypeOptionButton" type="OptionButton" parent="MarginContainer/HBoxContainer" unique_id=965998041]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SortOptionButton" type="OptionButton" parent="MarginContainer/HBoxContainer" unique_id=189000547]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RemoveButton" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=563275627]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("1_cittk")
+texture_pressed = ExtResource("1_cittk")
+texture_hover = ExtResource("1_cittk")
+texture_disabled = ExtResource("1_cittk")
+texture_focused = ExtResource("1_cittk")
+ignore_texture_size = true
+stretch_mode = 5
