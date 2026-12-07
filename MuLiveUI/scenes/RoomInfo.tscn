@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="5_koah1"]
 [ext_resource type="Texture2D" uid="uid://j2yivcq1ip47" path="res://assets/images/copy-icon-hovered.svg" id="6_jq3nt"]
 [ext_resource type="Texture2D" uid="uid://be31gmt5m06ip" path="res://assets/images/grabber_disabled.svg" id="6_msm78"]
+[ext_resource type="Theme" uid="uid://cpd4y5cjas3l4" path="res://themes/MainOptionButtonTheme.tres" id="9_jq3nt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm31b"]
 
@@ -30,42 +31,6 @@ border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_koah1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jjnu3"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koah1"]
-content_margin_left = 6.0
-content_margin_top = 6.0
-content_margin_right = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1r5k"]
-content_margin_left = 6.0
-content_margin_top = 6.0
-content_margin_right = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2y4yk"]
-content_margin_left = 6.0
-content_margin_top = 6.0
-content_margin_right = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.84705883, 0.84705883, 0.84705883, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 
 [node name="RoomInfo" type="Panel" unique_id=1833918102]
 anchors_preset = 15
@@ -194,6 +159,7 @@ text = "TOTAL_SCORE_LABEL"
 
 [node name="TotalScore" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=573376578]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_icons/grabber = ExtResource("4_e1r5k")
 theme_override_icons/grabber_highlight = ExtResource("4_e1r5k")
 theme_override_icons/grabber_disabled = ExtResource("6_msm78")
@@ -213,14 +179,7 @@ text = "TURN_TIME_LABEL"
 
 [node name="TimeOptions" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=604298599]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-theme_override_colors/font_focus_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-theme_override_colors/font_pressed_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-theme_override_colors/font_hover_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_koah1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_e1r5k")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2y4yk")
+theme = ExtResource("9_jq3nt")
 item_count = 7
 popup/item_0/text = "0:30"
 popup/item_0/id = 0

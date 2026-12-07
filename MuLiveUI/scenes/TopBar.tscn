@@ -2,17 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cflxw0owgud1i" path="res://TopBar.gd" id="1_7ilfs"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="1_i2wps"]
-[ext_resource type="Script" uid="uid://ckj8ax6i6654n" path="res://LoginRedirection.gd" id="1_nf15x"]
 [ext_resource type="Texture2D" uid="uid://bmdq8lj6s7iwe" path="res://assets/images/subtle-noise-no-bg.png" id="3_xslny"]
-[ext_resource type="Texture2D" uid="uid://dabkblyx3wpt1" path="res://assets/images/language.svg" id="4_6q1hj"]
-[ext_resource type="Script" uid="uid://chlapdfvl4ylp" path="res://LanguageDropDown.gd" id="4_f573w"]
 [ext_resource type="Texture2D" uid="uid://cwphjklugjlik" path="res://assets/images/Logo2.png" id="4_i2wps"]
-[ext_resource type="Script" uid="uid://jbns8goi7txj" path="res://LogoutRedirection.gd" id="4_wjcpy"]
+[ext_resource type="Theme" uid="uid://bjbqmb1d0bpbd" path="res://themes/SecondaryButtonTheme.tres" id="5_xslny"]
 [ext_resource type="Texture2D" uid="uid://ca4lafe626upe" path="res://assets/images/user-icon.png" id="6_44j3a"]
-[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="9_8onit"]
-[ext_resource type="Theme" uid="uid://dnip6lglpvn3c" path="res://themes/MainButtonTheme.tres" id="11_8onit"]
-[ext_resource type="Script" uid="uid://bly3c1743kq4u" path="res://UserOptionsPopup.gd" id="11_44j3a"]
-[ext_resource type="Texture2D" uid="uid://1dew80hfdhcj" path="res://assets/images/edit-profile-icon.svg" id="12_8onit"]
+[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="9_8onit"]
+[ext_resource type="PackedScene" uid="uid://bcdnhv638afft" path="res://scenes/UserOptionsPopup.tscn" id="10_43vi5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm0pq"]
 bg_color = Color(0.85490197, 0.64705884, 0.18431373, 1)
@@ -21,64 +16,28 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_offset = Vector2(0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0du0"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 1
-border_color = Color(0.21176471, 0.015686275, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-anti_aliasing_size = 0.7
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hkuug"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43vi5"]
 bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58m83"]
-bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ud1i"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6cc1s"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m32dw"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_743nf"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [node name="TopBar" type="Control" unique_id=852744569]
 z_index = 200
 layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 0.08
+grow_horizontal = 2
 theme = ExtResource("1_i2wps")
 script = ExtResource("1_7ilfs")
 
-[node name="Panel" type="Panel" parent="." unique_id=930028623]
+[node name="Panel" type="PanelContainer" parent="." unique_id=2097419216]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,176 +47,61 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cm0pq")
 
 [node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1143243575]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 texture = ExtResource("3_xslny")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1660353658]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1444852590]
 layout_mode = 2
 alignment = 2
 
 [node name="MurlanLogo" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer" unique_id=2131962840]
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 size_flags_horizontal = 2
 texture = ExtResource("4_i2wps")
 expand_mode = 3
+stretch_mode = 5
 
-[node name="LanguageDropDown" type="TextureButton" parent="Panel/MarginContainer/HBoxContainer" unique_id=981708786]
+[node name="LoginRedirection" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=940309282]
+layout_mode = 2
+theme = ExtResource("5_xslny")
+theme_override_font_sizes/font_size = 14
+text = "LOGIN_REGISTER_BUTTON"
+script = ExtResource("9_8onit")
+hue = 0
+metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=167253262]
 layout_mode = 2
 size_flags_vertical = 4
-texture_normal = ExtResource("4_6q1hj")
-script = ExtResource("4_f573w")
 
-[node name="LoginRedirection" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1022596152]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/MarginContainer/HBoxContainer/MarginContainer" unique_id=876982861]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.21176471, 0.015686275, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_r0du0")
-text = "LOGIN_REGISTER_BUTTON"
-script = ExtResource("1_nf15x")
 
-[node name="UserProfileButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=2044744570]
+[node name="UserProfileButton" type="Button" parent="Panel/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer" unique_id=1713746913]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_8ud1i")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8ud1i")
+theme_override_constants/icon_max_width = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_43vi5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_43vi5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_43vi5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_43vi5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_43vi5")
 icon = ExtResource("6_44j3a")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("9_8onit")
 hue = 7
 normal_shade = 1
+metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="UserOptionsPopup" type="Popup" parent="." unique_id=436642583 node_paths=PackedStringArray("user_profile_button")]
-oversampling_override = 1.0
-size = Vector2i(262, 315)
-visible = true
-unresizable = false
-always_on_top = true
-content_scale_aspect = 3
-script = ExtResource("11_44j3a")
-user_profile_button = NodePath("../Panel/MarginContainer/HBoxContainer/UserProfileButton")
-
-[node name="PanelContainer" type="PanelContainer" parent="UserOptionsPopup" unique_id=1647342832]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hkuug")
-
-[node name="MarginContainer" type="MarginContainer" parent="UserOptionsPopup/PanelContainer" unique_id=1199624334]
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer" unique_id=1253051641]
-layout_mode = 2
-theme = ExtResource("11_8onit")
-alignment = 1
-
-[node name="Panel" type="PanelContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1836834715]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel" unique_id=931978106]
-layout_mode = 2
-
-[node name="ChangeProfilePanel" type="PanelContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=175037464]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_58m83")
-
-[node name="MarginContainer" type="MarginContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/ChangeProfilePanel" unique_id=2029897054]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/ChangeProfilePanel/MarginContainer" unique_id=1469252475]
-layout_mode = 2
-stretch_mode = 0
-
-[node name="ChangeProfileButton" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/ChangeProfilePanel/MarginContainer/AspectRatioContainer" unique_id=1815064578]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-theme_override_icons/icon = ExtResource("12_8onit")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_8ud1i")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_6cc1s")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_m32dw")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_743nf")
-icon_alignment = 1
-expand_icon = true
-
-[node name="UserDetails" type="VBoxContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1532215637]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="UsernameLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1873167276]
-layout_mode = 2
-text = "Username: player_ 1 "
-
-[node name="RankLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=240870739]
-layout_mode = 2
-text = "Rank: Noobas"
-
-[node name="RatingLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=361101908]
-layout_mode = 2
-text = "Points: 420"
-
-[node name="TotalRoomsPlayedLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1460651691]
-layout_mode = 2
-text = "Rooms Played: 50 "
-
-[node name="WinRateLabel" type="Label" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/UserDetails" unique_id=1101086725]
-layout_mode = 2
-text = "Win Rate: 55%"
-
-[node name="Settings" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=592855561]
-layout_mode = 2
-text = "SETTINGS_SETTINGS"
-
-[node name="HowToPlaySettings" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=1525341589]
-layout_mode = 2
-text = "HOW_TO_PLAY_SETTINGS"
-
-[node name="HandLayoutConfigurationSettings" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=129298885]
-layout_mode = 2
-text = "HAND_LAYOUT_CONFIGURATION_SETTINGS"
-autowrap_mode = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=128182375]
-layout_mode = 2
-theme_override_constants/margin_top = 5
-
-[node name="LogoutRedirection" type="Button" parent="UserOptionsPopup/PanelContainer/MarginContainer/VBoxContainer" unique_id=221191016]
-layout_mode = 2
-text = "LOGOUT_BUTTON"
-script = ExtResource("4_wjcpy")
+[node name="UserOptionsPopup" parent="." unique_id=1722108158 node_paths=PackedStringArray("user_profile_top_bar_button") instance=ExtResource("10_43vi5")]
+user_profile_top_bar_button = NodePath("../Panel/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer/UserProfileButton")

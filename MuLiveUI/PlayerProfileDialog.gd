@@ -7,11 +7,10 @@ signal mute_button_pressed(player_id: int, is_muted: bool)
 signal block_button_pressed(player_id: int, is_blocked: bool)
 signal kick_button_pressed(player_id: int)
 
-@onready var username: Label = $TextureRect/Panel/VBoxContainer/TextureRect/Username
-@onready var rank: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/RankLabel
-@onready var rating_label: Label = $TextureRect/Panel/VBoxContainer/RankInfo/HBoxContainer2/RatingLabel
-@onready var date_label: Label = $TextureRect/Panel/VBoxContainer/JoinedInfo/HBoxContainer2/DateLabel
-@onready var win_rate_percentage_label: Label = $TextureRect/Panel/VBoxContainer/WinRateInfo/HBoxContainer2/PercentageLabel
+@onready var username: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/UsernameLabel
+@onready var rank: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/PanelContainer/RankLabel
+@onready var rating_label: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/RatingLabel
+@onready var win_rate_percentage_label: Label = $TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer/WinRateLabel
 @onready var mute_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/MuteButton
 @onready var block_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/BlockButton
 @onready var kick_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/KickButton
@@ -73,4 +72,4 @@ func set_player_profile_info(player_details: PlayerDetailsDto) -> void:
 	else:
 		rating_label.text = str(int(player_details.rating)) + " " + tr("PTS_TEXT")
 	win_rate_percentage_label.text = "%.1f" % MathUtils.percentage(player_details.total_wins, player_details.total_rooms_played) + "%"
-	date_label.text = TimeUtils.format_date(player_details.creation_date)
+	#date_label.text = TimeUtils.format_date(player_details.creation_date)

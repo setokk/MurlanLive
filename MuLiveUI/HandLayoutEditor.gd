@@ -3,28 +3,37 @@ class_name HandLayoutEditor
 
 ## Emitted when the player presses Save after passing validation.
 ## `original` is null when this editor was opened via open_for_create();
-## the caller is responsible for either adding `edited` as a new layout
-## (HandLayoutConfig.add_layout) or applying it onto `original`
-## (HandLayoutConfig.apply_edit).
+## the caller adds `edited` as a new layout (HandLayoutConfig.add_layout)
+## or applies it onto `original` (HandLayoutConfig.apply_edit).
 signal save_requested(original: HandLayoutDto, edited: HandLayoutDto)
+
+const PLACEMENTS_LIST_ITEM: PackedScene = preload("res://scenes/PlacementsListItem.tscn")
+const AUTOSCROLL_MARGIN: float = 36.0
+const AUTOSCROLL_SPEED: float = 420.0
 
 @onready var title_label: Label = $ContentPanel/Margin/VBox/Header/TitleLabel
 @onready var close_button: Button = $ContentPanel/Margin/VBox/Header/CloseButton
 @onready var name_input: LineEdit = $ContentPanel/Margin/VBox/NameRow/NameInput
 @onready var add_placement_button: Button = $ContentPanel/Margin/VBox/PlacementsHeaderRow/AddPlacementButton
+@onready var placements_scroll: ScrollContainer = $ContentPanel/Margin/VBox/PlacementsScrollContainer
 @onready var placements_list: VBoxContainer = $ContentPanel/Margin/VBox/PlacementsScrollContainer/PlacementsList
+@onready var missing_default_label: Label = $ContentPanel/Margin/VBox/PreviewSection/PreviewHeaderRow/MissingDefaultLabel
+@onready var preview_view: HandLayoutPreviewView = $ContentPanel/Margin/VBox/PreviewSection/PreviewPanel/PreviewScroll/PreviewMargin/PreviewView
 @onready var save_button: Button = $ContentPanel/Margin/VBox/SaveButton
 
 ## The layout being edited, or null when creating a brand new one.
 var original_layout: HandLayoutDto = null
 
-## One entry per row in `placements_list`: {row: HBoxContainer, type: OptionButton, sort: OptionButton}.
-var _placement_rows: Array[Dictionary] = []
+var _dragged_item: PlacementsListItem = null
+var _placeholder: Control = null
+var _grab_offset_y: float = 0.0
+var _drag_x: float = 0.0
 
 func _ready() -> void:
 	close_button.pressed.connect(func(): queue_free())
-	add_placement_button.pressed.connect(func(): _add_placement_row())
+	add_placement_button.pressed.connect(_on_add_placement_pressed)
 	save_button.pressed.connect(_on_save_pressed)
+	set_process(false)
 
 ## Opens the editor pre-filled for a brand new layout.
 func open_for_create() -> void:
@@ -32,66 +41,176 @@ func open_for_create() -> void:
 	title_label.text = tr("HAND_LAYOUT_EDITOR_CREATE_TITLE")
 	name_input.text = ""
 	_clear_rows()
-	_add_placement_row(HandLayoutDto.CardCombinationPlacementType.DEFAULT, HandLayoutDto.SortMode.ASC)
+	_add_placement_row(HandLayoutDto.CardCombinationPlacementType.DEFAULT, HandLayoutDto.SortMode.ASC, false)
+	_refresh_preview()
 
-## Opens the editor pre-filled with `layout`'s current data. Nothing here
-## touches `layout` itself - a new HandLayoutDto is only built (and handed
-## to whoever is listening for save_requested) once Save is pressed, so
-## closing this popup without saving is a clean cancel.
+## Opens the editor pre-filled with `layout`. Nothing here touches `layout` itself;
+## a new HandLayoutDto is only built once Save is pressed, so closing is a clean cancel.
 func open_for_edit(layout: HandLayoutDto) -> void:
 	original_layout = layout
 	title_label.text = tr("HAND_LAYOUT_EDITOR_EDIT_TITLE")
 	name_input.text = layout.name
 	_clear_rows()
 	for placement in layout.card_combination_placements:
-		_add_placement_row(placement.card_combination_placement_type, placement.sort_mode)
-	if _placement_rows.is_empty():
-		_add_placement_row(HandLayoutDto.CardCombinationPlacementType.DEFAULT, HandLayoutDto.SortMode.ASC)
+		_add_placement_row(placement.card_combination_placement_type, placement.sort_mode, false)
+	if _items().is_empty():
+		_add_placement_row(HandLayoutDto.CardCombinationPlacementType.DEFAULT, HandLayoutDto.SortMode.ASC, false)
+	_refresh_preview()
+
+# ---------- rows ----------
+
+func _items() -> Array[PlacementsListItem]:
+	var result: Array[PlacementsListItem] = []
+	for child in placements_list.get_children():
+		if child is PlacementsListItem:
+			result.append(child)
+	return result
 
 func _clear_rows() -> void:
 	for child in placements_list.get_children():
+		placements_list.remove_child(child)
 		child.queue_free()
-	_placement_rows.clear()
 
 func _add_placement_row(
-	type: HandLayoutDto.CardCombinationPlacementType = HandLayoutDto.CardCombinationPlacementType.DEFAULT,
-	sort_mode: HandLayoutDto.SortMode = HandLayoutDto.SortMode.ASC
-) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	type: int = HandLayoutDto.CardCombinationPlacementType.DEFAULT,
+	sort_mode: int = HandLayoutDto.SortMode.ASC,
+	refresh: bool = true
+) -> PlacementsListItem:
+	var item: PlacementsListItem = PLACEMENTS_LIST_ITEM.instantiate()
+	placements_list.add_child(item)
+	item.setup(type, sort_mode)
+	item.changed.connect(_refresh_preview)
+	item.remove_requested.connect(_on_remove_requested)
+	item.drag_requested.connect(_start_drag)
+	if refresh:
+		_refresh_preview()
+	return item
 
-	var type_option := OptionButton.new()
-	type_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for key in HandLayoutDto.CardCombinationPlacementType.keys():
-		# add_item() with no explicit id defaults the id to the item's
-		# index, which lines up with the enum's int value since we're
-		# iterating its keys in declaration order.
-		type_option.add_item(tr("PLACEMENT_TYPE_%s" % key))
-	type_option.select(type)
+func _on_add_placement_pressed() -> void:
+	if _is_full():
+		return
+	var item: PlacementsListItem = _add_placement_row()
+	await get_tree().process_frame
+	if is_instance_valid(item):
+		placements_scroll.ensure_control_visible(item)
 
-	var sort_option := OptionButton.new()
-	sort_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for key in HandLayoutDto.SortMode.keys():
-		sort_option.add_item(tr("SORT_MODE_%s" % key))
-	sort_option.select(sort_mode)
+func _on_remove_requested(item: PlacementsListItem) -> void:
+	placements_list.remove_child(item)
+	item.queue_free()
+	_refresh_preview()
 
-	var remove_button := Button.new()
-	remove_button.text = "x"
-	remove_button.tooltip_text = tr("REMOVE_PLACEMENT_TOOLTIP")
-	remove_button.custom_minimum_size = Vector2(28, 28)
+# ---------- drag and drop ----------
 
-	row.add_child(type_option)
-	row.add_child(sort_option)
-	row.add_child(remove_button)
-	placements_list.add_child(row)
+func _start_drag(item: PlacementsListItem) -> void:
+	if _dragged_item != null:
+		return
+	_dragged_item = item
+	var rect: Rect2 = item.get_global_rect()
+	_grab_offset_y = item.get_global_mouse_position().y - rect.position.y
+	_drag_x = rect.position.x
 
-	var row_data: Dictionary = {"row": row, "type": type_option, "sort": sort_option}
-	_placement_rows.append(row_data)
-	remove_button.pressed.connect(_on_remove_row_pressed.bind(row_data))
+	# a translucent slot keeps the list from collapsing and shows where the item will land
+	_placeholder = _make_placeholder(rect.size.y)
+	placements_list.add_child(_placeholder)
+	placements_list.move_child(_placeholder, item.get_index())
 
-func _on_remove_row_pressed(row_data: Dictionary) -> void:
-	_placement_rows.erase(row_data)
-	row_data["row"].queue_free()
+	item.top_level = true            # leaves the container layout and follows the mouse
+	item.size = rect.size
+	item.global_position = rect.position
+	item.set_dragging(true)
+	placements_list.move_child(item, -1)   # keep it out of the slot indices while dragging
+	set_process(true)
+
+func _input(event: InputEvent) -> void:
+	if _dragged_item == null:
+		return
+	if event is InputEventMouseMotion:
+		_update_drag()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_finish_drag()
+		get_viewport().set_input_as_handled()
+
+func _process(delta: float) -> void:
+	if _dragged_item == null:
+		set_process(false)
+		return
+	# scroll the list when the mouse is near its top or bottom edge
+	var scroll_rect: Rect2 = placements_scroll.get_global_rect()
+	var mouse_y: float = _dragged_item.get_global_mouse_position().y
+	if mouse_y < scroll_rect.position.y + AUTOSCROLL_MARGIN:
+		placements_scroll.scroll_vertical -= int(AUTOSCROLL_SPEED * delta)
+	elif mouse_y > scroll_rect.end.y - AUTOSCROLL_MARGIN:
+		placements_scroll.scroll_vertical += int(AUTOSCROLL_SPEED * delta)
+	_update_drag()
+
+func _update_drag() -> void:
+	if _dragged_item == null or _placeholder == null:
+		return
+	var mouse: Vector2 = _dragged_item.get_global_mouse_position()
+
+	# the dragged item follows the mouse vertically, inside the visible list area
+	var scroll_rect: Rect2 = placements_scroll.get_global_rect()
+	var half_height: float = _dragged_item.size.y * 0.5
+	var y: float = clampf(mouse.y - _grab_offset_y,
+		scroll_rect.position.y - half_height, scroll_rect.end.y - half_height)
+	_dragged_item.global_position = Vector2(_drag_x, y)
+
+	# the slot is the number of other items whose centre is above the mouse
+	var slot: int = 0
+	for item in _items():
+		if item != _dragged_item and mouse.y > item.get_global_rect().get_center().y:
+			slot += 1
+	if slot != _placeholder.get_index():
+		placements_list.move_child(_placeholder, slot)
+
+func _finish_drag() -> void:
+	var item: PlacementsListItem = _dragged_item
+	_dragged_item = null
+	set_process(false)
+	if item == null or _placeholder == null:
+		return
+
+	var slot_rect: Rect2 = _placeholder.get_rect()
+	placements_list.move_child(item, _placeholder.get_index())   # take the placeholder's slot
+	placements_list.remove_child(_placeholder)
+	_placeholder.queue_free()
+	_placeholder = null
+
+	item.top_level = false
+	item.position = slot_rect.position     # no one-frame jump before the container re-sorts
+	item.size = slot_rect.size
+	item.set_dragging(false)
+	_refresh_preview()
+
+func _make_placeholder(height: float) -> Control:
+	var panel := Panel.new()
+	panel.custom_minimum_size = Vector2(0, height)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.059, 0.063, 0.071, 0.18)
+	style.set_border_width_all(2)
+	style.border_color = Color(0.059, 0.063, 0.071, 0.5)
+	style.set_corner_radius_all(4)
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
+
+# ---------- layout and preview ----------
+
+## The layout exactly as the rows currently describe it (list order = placement order).
+func _build_layout(layout_name: String) -> HandLayoutDto:
+	var layout := HandLayoutDto.new()
+	layout.name = layout_name
+	for item in _items():
+		layout.card_combination_placements.append(
+			HandLayoutDto.CardCombinationPlacementDto.create(item.get_type(), item.get_sort_mode())
+		)
+	return layout
+
+func _refresh_preview() -> void:
+	var layout: HandLayoutDto = _build_layout(name_input.text)
+	missing_default_label.visible = not layout.has_default_placement()
+	preview_view.show_layout(layout)
+	_update_add_button()
 
 func _on_save_pressed() -> void:
 	var trimmed_name: String = name_input.text.strip_edges()
@@ -104,15 +223,8 @@ func _on_save_pressed() -> void:
 		PopupFactory.error(tr("HAND_LAYOUT_DUPLICATE_NAME_ERROR"), tr("INPUT_ERROR_TITLE"))
 		return
 
-	var edited := HandLayoutDto.new()
-	edited.name = trimmed_name
+	var edited: HandLayoutDto = _build_layout(trimmed_name)
 	edited.is_active = original_layout.is_active if original_layout != null else false
-	for row_data in _placement_rows:
-		var type: HandLayoutDto.CardCombinationPlacementType = row_data["type"].get_selected_id()
-		var sort_mode: HandLayoutDto.SortMode = row_data["sort"].get_selected_id()
-		edited.card_combination_placements.append(
-			HandLayoutDto.CardCombinationPlacementDto.create(type, sort_mode)
-		)
 
 	if not edited.has_default_placement():
 		PopupFactory.error(tr("HAND_LAYOUT_MISSING_DEFAULT_ERROR"), tr("INPUT_ERROR_TITLE"))
@@ -120,3 +232,10 @@ func _on_save_pressed() -> void:
 
 	save_requested.emit(original_layout, edited)
 	queue_free()
+	
+func _is_full() -> bool:
+	return _items().size() >= HandLayoutDto.CardCombinationPlacementType.keys().size()
+
+func _update_add_button() -> void:
+	# Disable the button if user has added enough items for all options
+	add_placement_button.disabled = _is_full()
