@@ -192,8 +192,9 @@ anchor_bottom = 1.0
 offset_top = 6.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_743nf")
 
-[node name="Rooms" parent="LobbyPanel/LobbyContent" unique_id=386906967 instance=ExtResource("11_h77bf")]
+[node name="Rooms" parent="LobbyPanel/LobbyContent" unique_id=386906967 node_paths=PackedStringArray("refresh_button") instance=ExtResource("11_h77bf")]
 layout_mode = 1
+refresh_button = NodePath("../../Panel/MarginContainer/HBoxContainer/RefreshRoomsButton")
 
 [node name="RoomHistory" parent="LobbyPanel/LobbyContent" unique_id=2123342332 instance=ExtResource("12_wuide")]
 visible = false

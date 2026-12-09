@@ -6,6 +6,7 @@ class_name ProfileIconPicker
 @export var icon_cell_size: Vector2 = Vector2(64, 64)
 @export var cell_corner_radius: int = 8
 @export var cell_content_margin: int = 4
+@export_range(0, 10000) var max_icon_id: int = 500
 
 signal save_requested(icon_id: int)
 
@@ -22,6 +23,7 @@ var _selected_cell_style: StyleBox
 var selected_icon_id: int = -1
 var selected_icon_path: String = ""
 
+
 func _ready() -> void:
 	chosen_profile.icon = ProfileIconUtils.load_image(PlayerSession.player.profile_icon_id)
 	_hover_cell_style = _make_cell_style(MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 4))
@@ -31,31 +33,38 @@ func _ready() -> void:
 	save_button.pressed.connect(_on_save_pressed)
 	save_button.disabled = true
 	close_button.pressed.connect(_on_close_pressed)
+
 	populate_icons()
+
 
 func populate_icons() -> void:
 	for child in icons_grid.get_children():
 		child.queue_free()
+
 	selected_icon_id = -1
 	selected_icon_path = ""
 	save_button.disabled = true
 
-	if not DirAccess.dir_exists_absolute(icons_directory):
-		return
-	var dir := DirAccess.open(icons_directory)
-	if dir == null:
-		return
+	for icon_id in range(max_icon_id + 1):
+		var icon_path := _get_icon_path(icon_id)
 
-	dir.list_dir_begin()
-	var file_name: String = dir.get_next()
-	while file_name != "":
-		if not dir.current_is_dir() and _is_image_file(file_name):
-			_add_icon_button(file_name)
-		file_name = dir.get_next()
-	dir.list_dir_end()
+		if icon_path.is_empty():
+			continue
 
-func _is_image_file(file_name: String) -> bool:
-	return file_name.ends_with(".png") or file_name.ends_with(".svg") or file_name.ends_with(".webp")
+		_add_icon_button(icon_id, icon_path)
+
+
+func _get_icon_path(icon_id: int) -> String:
+	var base_path: String = icons_directory.path_join(str(icon_id))
+
+	for extension in [".png", ".webp"]:
+		var path: String = base_path + extension
+
+		if ResourceLoader.exists(path):
+			return path
+
+	return ""
+
 
 func _make_cell_style(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -72,17 +81,12 @@ func _make_cell_style(color: Color) -> StyleBoxFlat:
 	#style.set_border_width_all(4)
 	return style
 
-## Parses the int id from a file name's stem (before the extension).
-## Files whose stem isn't a valid int are skipped, since id must always be an int.
-func _add_icon_button(file_name: String) -> void:
-	var stem: String = file_name.get_basename()
-	if not stem.is_valid_int():
-		return
-	var icon_id: int = stem.to_int()
-	var icon_path: String = icons_directory.path_join(file_name)
 
-	var texture: Texture2D = load(icon_path)
+func _add_icon_button(icon_id: int, icon_path: String) -> void:
+	var texture := load(icon_path) as Texture2D
+
 	if texture == null:
+		push_warning("Could not load profile icon: " + icon_path)
 		return
 
 	var cell := PanelContainer.new()
@@ -97,6 +101,7 @@ func _add_icon_button(file_name: String) -> void:
 	button.button_group = _button_group
 	button.set_meta("icon_id", icon_id)
 	button.set_meta("icon_path", icon_path)
+
 	button.mouse_entered.connect(_on_icon_mouse_entered.bind(cell, button))
 	button.mouse_exited.connect(_on_icon_mouse_exited.bind(cell, button))
 	button.toggled.connect(_on_icon_toggled.bind(button, cell))
@@ -104,27 +109,34 @@ func _add_icon_button(file_name: String) -> void:
 	cell.add_child(button)
 	icons_grid.add_child(cell)
 
+
 func _on_icon_mouse_entered(cell: PanelContainer, button: TextureButton) -> void:
 	if not button.button_pressed:
 		cell.add_theme_stylebox_override("panel", _hover_cell_style)
+
 
 func _on_icon_mouse_exited(cell: PanelContainer, button: TextureButton) -> void:
 	if not button.button_pressed:
 		cell.add_theme_stylebox_override("panel", _normal_cell_style)
 
+
 func _on_icon_toggled(pressed: bool, button: TextureButton, cell: PanelContainer) -> void:
 	cell.add_theme_stylebox_override("panel", _selected_cell_style if pressed else _normal_cell_style)
+
 	if pressed:
 		selected_icon_id = button.get_meta("icon_id")
 		selected_icon_path = button.get_meta("icon_path")
 		save_button.disabled = false
 		chosen_profile.icon = ProfileIconUtils.load_image(int(selected_icon_id))
 
+
 func _on_save_pressed() -> void:
 	if selected_icon_id == -1:
 		return
+
 	save_requested.emit(selected_icon_id)
 	queue_free()
+
 
 func _on_close_pressed() -> void:
 	queue_free()

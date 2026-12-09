@@ -2,24 +2,19 @@ class_name ProfileIconUtils
 extends RefCounted
 
 static func load_image(id: int) -> Texture2D:
-	var dir := DirAccess.open(GameConstants.ICONS_DIRECTORY)
-	if dir == null:
-		return null
+	var base_path: String = GameConstants.ICONS_DIRECTORY + str(id)
 
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
+	for extension in [".png", ".webp", ".jpg", ".jpeg", ".svg"]:
+		var path: String = base_path + extension
+		if ResourceLoader.exists(path):
+			return load(path) as Texture2D
 
-	while file_name != "":
-		if not dir.current_is_dir() and file_name.get_basename() == str(id):
-			dir.list_dir_end()
-
-			var image := Image.load_from_file(GameConstants.ICONS_DIRECTORY + file_name)
-			if image == null or image.is_empty():
-				return null
-
-			return ImageTexture.create_from_image(image)
-
-		file_name = dir.get_next()
-
-	dir.list_dir_end()
 	return null
+
+static func is_image_file(file_name: String) -> bool:
+	return file_name.ends_with(".png") or \
+	file_name.ends_with(".webp") or \
+	file_name.ends_with(".jpg") or \
+	file_name.ends_with(".jpeg") or \
+	 file_name.ends_with(".svg")
+	

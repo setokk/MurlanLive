@@ -7,3 +7,5 @@ protocol_list_delimiter: "_"
 protocol_um_server_host: ${MULIVE_PROTOCOL_UM_SERVER_HOST}
 mulive_gameserver_secret_header: ${MULIVE_GAMESERVER_SECRET_HEADER}
 mulive_gameserver_secret_header_val: ${MULIVE_GAMESERVER_SECRET_HEADER_VAL}
+mulive_nginx_proxy_read_timeout: ${MULIVE_NGINX_PROXY_READ_TIMEOUT}
+mulive_heartbeat_interval: ${MULIVE_HEARTBEAT_INTERVAL}

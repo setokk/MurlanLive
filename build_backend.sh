@@ -22,7 +22,7 @@ END
 )
 
 source logger.sh
-source build_backend.env.sh
+source env.sh
 
 MIGRATION_SQL_SCRIPTS="./MuLiveUM/src/main/resources/migration"
 IMPORT_TEST_DATA_SCRIPT="import-test-data.sql"
@@ -48,9 +48,7 @@ while [[ "$#" -gt 0 ]]; do
     echo "$MAN"
     exit 0
   else
-    error "Unknown argument: $1"
-    echo "$MAN"
-    exit 1
+    warn "Unknown argument: $1"
   fi
   shift
 done
@@ -113,7 +111,7 @@ fi
 if $BUILD_GAMESERVER; then
   SERVICES_TO_BUILD+=("gameserver")
 fi
-docker-compose up -d --build "${SERVICES_TO_BUILD[@]}"
+docker compose --profile backend up -d --build "${SERVICES_TO_BUILD[@]}"
 
 if $DROP_CREATE_DB; then
   if $BUILD_UMSERVER; then

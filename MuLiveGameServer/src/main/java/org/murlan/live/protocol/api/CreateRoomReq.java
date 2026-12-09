@@ -22,11 +22,15 @@ public final class CreateRoomReq implements Req {
 
     @Override
     public void postValidate() throws InvalidDataException {
-        if (totalScoreToWin < 3 || totalScoreToWin > GameConstants.MAX_TOTAL_SCORE_TO_WIN) {
+        if (totalScoreToWin < GameConstants.MIN_TOTAL_SCORE_TO_WIN || totalScoreToWin > GameConstants.MAX_TOTAL_SCORE_TO_WIN) {
             throw new InvalidDataException();
         }
 
         if (!GameConstants.TURN_DURATION_SECONDS_VALUES.contains(turnDurationInSeconds)) {
+            throw new InvalidDataException();
+        }
+
+        if (roomName.length() > GameConstants.MAX_ROOM_NAME_LENGTH) {
             throw new InvalidDataException();
         }
     }

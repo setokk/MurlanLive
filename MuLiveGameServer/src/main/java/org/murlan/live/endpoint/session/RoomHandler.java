@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class RoomHandler {
+    private final ConcurrentHashMap<String, PlayerSession> sessionIdToSession = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, PlayerSession> jwtToSessionMap = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<PlayerSession, UUID> sessionToRoomIdMap = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, List<PlayerSession>> roomIdToSessionMap = new ConcurrentHashMap<>(); // for efficient retrieval of players in a room
@@ -32,13 +33,12 @@ public class RoomHandler {
     private final ConcurrentHashMap<Player, DisconnectionTask> disconnectedPlayers = new ConcurrentHashMap<>();
 
     public void addSession(@NonNull PlayerSession playerSession) {
+        sessionIdToSession.putIfAbsent(playerSession.getSession().getId(), playerSession);
         jwtToSessionMap.putIfAbsent(playerSession.getPlayer().getJwt(), playerSession);
     }
 
     public Optional<PlayerSession> getSession(@NonNull Session session) {
-        return jwtToSessionMap.values().stream()
-                .filter(s -> s.getSession().getId().equals(session.getId()))
-                .findAny();
+        return Optional.ofNullable(sessionIdToSession.get(session.getId()));
     }
 
     public Optional<List<PlayerSession>> removeSession(
@@ -48,6 +48,7 @@ public class RoomHandler {
     ) {
         if (hasPlayerLostConnection) {
             jwtToSessionMap.remove(playerSession.getPlayer().getJwt());
+            sessionIdToSession.remove(playerSession.getSession().getId());
         }
 
         UUID roomId = sessionToRoomIdMap.remove(playerSession);
@@ -66,12 +67,15 @@ public class RoomHandler {
         }
     }
 
+    public List<PlayerSession> getAllSessions() {
+        return List.copyOf(jwtToSessionMap.values());
+    }
+
     /**
      * Handles an {@code @OnClose} (lost connection) event.
      * If the room's active game is PLAYING/GIVING_CARDS, the player's seat is kept and a reconnection grace
      * period is started (see {@link #reconnectPlayer}); otherwise this behaves like an immediate leave.
-     * @return the other player sessions in the room, to be informed of the lost connection (present whether
-     * or not a grace period was started).
+     * @return the other player sessions in the room, to be informed of the lost connection (present whether a grace period was started).
      */
     public Optional<List<PlayerSession>> handleDisconnection(
             @NonNull PlayerSession playerSession,
@@ -80,6 +84,7 @@ public class RoomHandler {
             BiConsumer<Player, Optional<List<PlayerSession>>> onPlayerFinallyRemoved
     ) {
         jwtToSessionMap.remove(playerSession.getPlayer().getJwt());
+        sessionIdToSession.remove(playerSession.getSession().getId());
 
         UUID roomId = sessionToRoomIdMap.get(playerSession);
         if (roomId == null) {

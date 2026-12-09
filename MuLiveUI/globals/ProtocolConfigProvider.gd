@@ -8,13 +8,13 @@ func get_config() -> ProtocolConfig:
 		load_config(self.path_to_config)
 	return self.config
 
-func load_config(path_to_config: String):
-	var result: YAMLResult = YAML.load_file(path_to_config)
+func load_config(path_to_config: String) -> void:
+	var result: ParsedYAML = MuLiveYAML.load_file(path_to_config)
 	if result.has_error():
 		push_error("Could not read protocol_config.yml. Error occured.")
 		return
 	
-	var data = result.get_data()
+	var data: YAMLData = result.get_data()
 	self.config = ProtocolConfig.new(
 		data.protocol_version,
 		data.protocol_name,
@@ -23,6 +23,6 @@ func load_config(path_to_config: String):
 		data.protocol_delimiter,
 		data.protocol_list_delimiter,
 		data.protocol_um_server_host,
-		data.get("protocol_use_tls", false)
+		data.get_val("protocol_use_tls", false)
 	)
 	
