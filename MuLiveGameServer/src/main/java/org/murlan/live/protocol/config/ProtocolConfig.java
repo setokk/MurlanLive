@@ -1,5 +1,6 @@
 package org.murlan.live.protocol.config;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,4 +22,8 @@ public class ProtocolConfig {
     private String protocol_um_server_host;
     private String mulive_gameserver_secret_header;
     private String mulive_gameserver_secret_header_val;
+    @JsonDeserialize(using = DurationMillisDeserializer.class)
+    private long mulive_nginx_proxy_read_timeout;
+    @JsonDeserialize(using = DurationMillisDeserializer.class)
+    private long mulive_heartbeat_interval;
 }

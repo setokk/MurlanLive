@@ -4,6 +4,7 @@ import jakarta.websocket.OnClose;
 import jakarta.websocket.OnError;
 import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
+import jakarta.websocket.PongMessage;
 import jakarta.websocket.Session;
 import jakarta.websocket.server.ServerEndpoint;
 import org.apache.logging.log4j.LogManager;
@@ -29,7 +30,9 @@ import org.murlan.live.endpoint.req.handler.UnBlockReqHandler;
 import org.murlan.live.endpoint.req.handler.UnMuteReqHandler;
 import org.murlan.live.endpoint.req.handler.UpdatePlayerInfoReqHandler;
 import org.murlan.live.endpoint.req.handler.UpdateRoomDetailsReqHandler;
+import org.murlan.live.endpoint.session.HeartbeatScheduler;
 import org.murlan.live.endpoint.session.PlayerSession;
+import org.murlan.live.endpoint.session.PlayerSessionProperty;
 import org.murlan.live.endpoint.session.RoomHandler;
 import org.murlan.live.game.logic.GameState;
 import org.murlan.live.game.logic.Room;
@@ -78,6 +81,7 @@ public class GameLobbyEndpoint {
     private static final PlayerRESTClient playerRESTClient = new PlayerRESTClient(config, objectMapper);
     private static final RoomRESTClient roomRESTClient = new RoomRESTClient(config, objectMapper);
     private static final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(Runtime.getRuntime().availableProcessors());
+    private static final HeartbeatScheduler heartbeatScheduler = new HeartbeatScheduler(config, roomHandler, endpointHelper);
 
     private static final ReqDispatcher reqDispatcher = new ReqDispatcher(List.of(
             new GameStateReqHandler(config),
@@ -136,10 +140,12 @@ public class GameLobbyEndpoint {
         Set<Player> mutedPlayers = ConcurrentHashMap.newKeySet();
         Set<Player> blockedPlayers = ConcurrentHashMap.newKeySet();
 
-        playerRESTClient.getBlockedPlayers(jwt)
-                .ifPresent(blockedPlayers::addAll);
+        playerRESTClient.getBlockedPlayers(jwt).ifPresent(blockedPlayers::addAll);
 
-        roomHandler.addSession(new PlayerSession(session, player, mutedPlayers, blockedPlayers));
+        PlayerSession playerSession = new PlayerSession(session, player, mutedPlayers, blockedPlayers);
+        playerSession.putProperty(PlayerSessionProperty.LAST_PONG, System.currentTimeMillis());
+
+        roomHandler.addSession(playerSession);
 
         log.info("Connection with sessionId: {} established! Player.id = {}, Player.username = {}", session.getId(), player.getId(), player.getUsername());
     }
@@ -163,6 +169,8 @@ public class GameLobbyEndpoint {
         }
 
         PlayerSession playerSession = optionalPlayerSession.get();
+        playerSession.putProperty(PlayerSessionProperty.LAST_PONG, System.currentTimeMillis());
+
         Player player = playerSession.getPlayer();
         Room room = roomHandler.getPlayerRoom(playerSession);
 
@@ -234,12 +242,23 @@ public class GameLobbyEndpoint {
         log.info("Connection with sessionId: {} closed", session.getId());
     }
 
+    @OnMessage
+    public void onPong(PongMessage pong, Session session) {
+        Optional<PlayerSession> optionalPlayerSession = roomHandler.getSession(session);
+        if (optionalPlayerSession.isEmpty()) {
+            return;
+        }
+        optionalPlayerSession.get().putProperty(PlayerSessionProperty.LAST_PONG, System.currentTimeMillis());
+    }
+
     @OnError
     public void onError(Session session, Throwable throwable) throws IOException {
         log.error("Error", throwable);
     }
 
     static {
+        heartbeatScheduler.start();
+
         // Save rooms if any shutdown happens to the game server, no matter the state they are in.
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             for (Room room : roomHandler.getAllRooms()) {

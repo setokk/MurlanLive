@@ -40,6 +40,11 @@ public enum MuliveCloseReason {
     MISSING_PROTOCOL_VERSION(
             CloseReason.CloseCodes.VIOLATED_POLICY,
             "Incompatible protocol version provided. Please update client or change gameserver host"
+    ),
+
+    PING_TIMEOUT(
+            CloseReason.CloseCodes.GOING_AWAY,
+            "Ping timeout"
     );
 
     private final CloseReason.CloseCode code;

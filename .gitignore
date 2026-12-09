@@ -3,5 +3,6 @@ MuLiveGameServer/wait-for-it.sh
 MuLiveUM/wait-for-it.sh
 MuLiveUI/**.tmp
 MuLiveUI/**/*.tmp
+MuLiveUI/web-export/**
 __pycache__/
 *.py[cod]

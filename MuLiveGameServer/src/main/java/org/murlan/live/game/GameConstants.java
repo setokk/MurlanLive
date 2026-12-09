@@ -6,7 +6,9 @@ import java.util.List;
 
 public final class GameConstants {
     public static final int MAX_PLAYERS = 4;
+    public static final short MIN_TOTAL_SCORE_TO_WIN = 3;
     public static final short MAX_TOTAL_SCORE_TO_WIN = 50;
+    public static final short MAX_ROOM_NAME_LENGTH = 30;
     public static final short SCORE_PENALTY_LEAVE_ROOM = -150;
     public static final short SCORE_PENALTY_LOST_CONNECTION = -5;
     public static final long RECONNECTION_GRACE_PERIOD_SECONDS = 120;

@@ -20,6 +20,14 @@ public class PlayerSession {
     private Set<Player> mutedPlayers;
     private Set<Player> blockedPlayers;
 
+    public synchronized <T> void putProperty(PlayerSessionProperty<T> property, T value) {
+        session.getUserProperties().put(property.value(), value);
+    }
+
+    public synchronized <T> T getProperty(PlayerSessionProperty<T> property) {
+        return property.type().cast(session.getUserProperties().get(property.value()));
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
