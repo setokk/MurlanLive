@@ -19,7 +19,7 @@ const other_button_normal_shade: int = 2
 @onready var room_list: VBoxContainer = $RoomScrollContainer/MarginContainer/RoomList
 @onready var loading_room_scroll_container: ScrollContainer = $LoadingRoomScrollContainer
 
-@onready var refresh_button: TextureButton = find_parent("Lobby").get_node("LobbyPanel/Panel/MarginContainer/HBoxContainer/RefreshRoomsButton")
+@export var refresh_button: TextureButton
 
 var is_first_time_loading: bool = true
 var all_rooms: Array = []
