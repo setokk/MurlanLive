@@ -11,9 +11,17 @@ func force_close_this_instance() -> void:
 	OS.kill(OS.get_process_id())
 
 func _ready() -> void:
+	if not is_test_instance():
+		return
 	await get_tree().process_frame
 	await setup_window()
 	automate_login_flow()
+
+func is_test_instance() -> bool:
+	for argument in OS.get_cmdline_args():
+		if argument.begins_with("--test-instance="):
+			return true
+	return false
 
 func setup_window() -> void:
 

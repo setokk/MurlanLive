@@ -53,7 +53,7 @@ movie_writer/fps=180
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/yaml/plugin.cfg")
+enabled=PackedStringArray()
 
 [importer_defaults]
 

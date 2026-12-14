@@ -36,5 +36,5 @@ if [[ "${MULIVE_ENV_PROFILE,,}" == "dev" ]]; then
 else
     export ACME_HOST="$MULIVE_DOMAIN"
     export MULIVE_HTTPS_METHOD="redirect"
-    export MULIVE_ALLOWED_CORS_ORIGINS="https://${MULIVE_DOMAIN}:${MULIVE_UI_PORT}"
+    export MULIVE_ALLOWED_CORS_ORIGINS="https://${MULIVE_DOMAIN}"
 fi
