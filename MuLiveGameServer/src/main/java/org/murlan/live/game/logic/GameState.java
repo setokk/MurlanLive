@@ -215,7 +215,7 @@ public class GameState {
         givenCards.add(player);
         if (haveBothPlayersGivenCards()) {
             this.state = State.PLAYING;
-            cancelTurnTimer();
+            startTurnTimer();
         }
 
         return true;
