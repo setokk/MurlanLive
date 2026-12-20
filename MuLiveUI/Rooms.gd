@@ -17,6 +17,7 @@ const other_button_normal_shade: int = 2
 @onready var room_options_panel: Panel = $RoomOptionsPanel
 @onready var room_scroll_container: ScrollContainer = $RoomScrollContainer
 @onready var room_list: VBoxContainer = $RoomScrollContainer/MarginContainer/RoomList
+@onready var no_rooms_label: Label = $RoomScrollContainer/MarginContainer/NoRoomsLabel
 @onready var loading_room_scroll_container: ScrollContainer = $LoadingRoomScrollContainer
 
 @export var refresh_button: TextureButton
@@ -36,6 +37,11 @@ func _ready() -> void:
 	
 	room_buttons_container.show_available_rooms_requested.emit()
 	show_available_rooms.set_pressed_no_signal(true)
+	start_refresh()
+
+## Shows the skeleton loader again for a refresh, without re-running _ready()
+## (which would re-connect every signal and stack duplicate handlers).
+func start_refresh() -> void:
 	room_scroll_container.hide()
 	loading_room_scroll_container.start_loading()
 
@@ -47,17 +53,42 @@ func _on_available_rooms_completed(resp: AvailableRoomsResp) -> void:
 		child.queue_free()
 
 	all_rooms = resp.available_rooms
-	
+
+	var new_items: Array[RoomItem] = []
 	for i in range(all_rooms.size()):
 		var room_item: RoomItem = (
 			ROOM_ITEM_SCENE.instantiate()
 		)
 		room_item.room = all_rooms[i]
+		room_item.modulate.a = 0.0
 		room_list.add_child(room_item)
 		update_room_visibility(room_item)
+		new_items.append(room_item)
+	update_no_rooms_label()
+	_reveal(new_items)
+
+## Fades the cards in one after another, like RoomHistory does.
+func _reveal(items: Array[RoomItem]) -> void:
+	for i in items.size():
+		if not items[i].visible:
+			continue
+		var tween: Tween = items[i].create_tween()
+		tween.tween_interval(i * 0.08)
+		tween.tween_property(items[i], "modulate:a", 1.0, 0.25)
 
 func update_room_visibility(room_item: RoomItem) -> void:
 	room_item.visible = not room_item.is_full() if (show_available_rooms.button_pressed) else true
+
+## Shows the "no rooms found" label whenever nothing is currently visible
+## in the room list (either the server returned none, or they're all
+## filtered out by the available/all toggle).
+func update_no_rooms_label() -> void:
+	var any_visible := false
+	for child in room_list.get_children():
+		if child is RoomItem and child.visible:
+			any_visible = true
+			break
+	no_rooms_label.visible = not any_visible
 
 func _on_show_all_rooms_requested() -> void:
 	format_pressed_button(show_all_rooms, show_available_rooms)
@@ -66,6 +97,8 @@ func _on_show_all_rooms_requested() -> void:
 			continue
 		var room: RoomItem = child
 		room.visible = true
+		room.modulate.a = 1.0   # in case it was filtered out before its fade-in played
+	update_no_rooms_label()
 	
 func _on_show_available_rooms_requested() -> void:
 	format_pressed_button(show_available_rooms, show_all_rooms)
@@ -74,6 +107,7 @@ func _on_show_available_rooms_requested() -> void:
 			continue
 		var room: RoomItem = child
 		room.visible = not room.is_full()
+	update_no_rooms_label()
 
 func _on_create_requested() -> void:
 	var room_name: String = tr("DEFAULT_ROOM_NAME") % PlayerSession.player.username

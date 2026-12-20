@@ -27,6 +27,6 @@ func _on_show_history_requested() -> void:
 	room_history.show()
 
 func _on_refresh_rooms_requested() -> void:
-	rooms._ready()
+	rooms.start_refresh()
 	refresh_rooms_button.start_refresh_animation()
 	WebSocketClient.send_message(AvailableRoomsReq.new())

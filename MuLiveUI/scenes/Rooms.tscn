@@ -192,6 +192,20 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 15
 
+[node name="NoRoomsLabel" type="Label" parent="RoomScrollContainer/MarginContainer" unique_id=1472583690]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "NO_ROOMS_FOUND_TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="LoadingRoomScrollContainer" type="ScrollContainer" parent="." unique_id=1816339622]
 visible = false
 layout_mode = 2
