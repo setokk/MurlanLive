@@ -11,8 +11,6 @@ import org.springframework.http.HttpStatus;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.murlan.um.model.dto.HandLayoutDto.*;
-
 @Getter
 public class UpdateHandLayoutConfigurationRequest implements IRequest {
     @NotNull(message = "[UpdateHandLayoutConfigurationRequest]: handLayouts field is mandatory")
@@ -38,10 +36,14 @@ public class UpdateHandLayoutConfigurationRequest implements IRequest {
     public void postValidate() throws BusinessLogicException {
         BusinessLogicException e = new BusinessLogicException(HttpStatus.BAD_REQUEST);
 
+        if (handLayouts.isEmpty()) {
+            e.addErrorMessage("zero hand layouts found");
+            throw e;
+        }
+
         boolean hasNoneActive = handLayouts.stream().noneMatch(HandLayoutDto::isActive);
         if (hasNoneActive) {
             e.addErrorMessage("no active hand layout found");
-            throw e;
         }
 
         boolean hasDuplicateActive = handLayouts.stream()
@@ -69,15 +71,15 @@ public class UpdateHandLayoutConfigurationRequest implements IRequest {
             e.addErrorMessage("hand layout with empty card combination placements found");
         }
 
-        boolean isInitialConfigurationMissing = handLayouts.stream()
-                .filter(hl -> hl.getCardCombinationPlacements().size() == 1)
-                .map(hl -> hl.getCardCombinationPlacements().getFirst())
-                .filter(placement -> CardCombinationPlacementType.DEFAULT.equals(placement.getCardCombinationPlacementType()))
-                .filter(placement -> List.of(SortMode.ASC, SortMode.DESC, SortMode.RANDOM).contains(placement.getSortMode()))
-                .toList()
-                .size() < 3;
-        if (isInitialConfigurationMissing) {
-            e.addErrorMessage("initial configuration is missing");
+        boolean doesNotHaveDefaultConfig = handLayouts.stream()
+                .noneMatch(hl -> {
+                    boolean nameMatches = "Default".equals(hl.getName());
+                    boolean hasOnlyDefaultPlacement = hl.getCardCombinationPlacements().size() == 1 &&
+                            HandLayoutDto.CardCombinationPlacementType.DEFAULT.equals(hl.getCardCombinationPlacements().getFirst().getCardCombinationPlacementType());
+                    return nameMatches && hasOnlyDefaultPlacement;
+                });
+        if (doesNotHaveDefaultConfig) {
+            e.addErrorMessage("no \"Default\" hand layout found");
         }
 
         if (e.hasErrorMessages()) throw e;

@@ -13,7 +13,7 @@ We also noticed that some alternatives already exist, although not many. The alt
 - SpringBoot Framework
 - WebSocket Protocol
 - PostgreSQL
-- Godot Game Engine
+- Godot Game Engine (4.7.2)
 
 # Build Requirements
 ### Backend (UM, DB, GameServer)
@@ -22,3 +22,12 @@ Steps to build the backend:
 - ```./build_backend.sh```.
 
 ### UI (Godot)
+Steps to build the UI:
+- Download Godot 4.7.2.
+- Define GODOT env variable and point it to your Godot executable.
+- ```./build_ui.sh```.
+
+### Whole Project (Godot, UM, DB, GameServer)
+Steps to build the whole project:
+- Install and download all the dependencies mentioned above.
+- ```./build_all.sh``` (the same flags defined in ./build_backend.sh apply here).

@@ -24,8 +24,7 @@ static func resolve_layout(cards: Array[_Card], layout: HandLayoutDto) -> Array[
 				continue
 
 			var sort_mode := placement.sort_mode
-			var k := pool.size()
-			while k >= 1:
+			for k in _candidate_sizes(placement_type, pool.size()):
 				var combos := _combinations(pool, k)
 				var detected := _detect_card_combinations(predicate, combos)
 				if not detected.is_empty():
@@ -46,7 +45,6 @@ static func resolve_layout(cards: Array[_Card], layout: HandLayoutDto) -> Array[
 					for card in detected_cards:
 						pool.erase(card)
 					break
-				k -= 1
 
 	var sorted_indices: Array = results_per_index.keys()
 	sorted_indices.sort()
@@ -65,6 +63,28 @@ static func _build_extraction_order() -> Array:
 		[HandLayoutDto.CardCombinationPlacementType.DOUBLE_CARDS, Callable(HandLayoutResolver, "_double_predicate")],
 		[HandLayoutDto.CardCombinationPlacementType.DEFAULT, Callable(HandLayoutResolver, "_default_predicate")],
 	]
+
+static func _candidate_sizes(placement_type: HandLayoutDto.CardCombinationPlacementType, pool_size: int) -> Array[int]:
+	var fixed_size := -1
+	match placement_type:
+		HandLayoutDto.CardCombinationPlacementType.BOMB:
+			fixed_size = 4
+		HandLayoutDto.CardCombinationPlacementType.TRIPLE_CARDS:
+			fixed_size = 3
+		HandLayoutDto.CardCombinationPlacementType.DOUBLE_CARDS:
+			fixed_size = 2
+
+	if fixed_size != -1:
+		if pool_size < fixed_size:
+			return []
+		return [fixed_size]
+
+	var sizes: Array[int] = []
+	var k := pool_size
+	while k >= 1:
+		sizes.append(k)
+		k -= 1
+	return sizes
 
 static func _bomb_kolor_predicate(combination: CardCombination) -> bool:
 	return _classifier_kolor_or_bomb_kolor.classify_card_combination(combination) \

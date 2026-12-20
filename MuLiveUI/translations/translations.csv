@@ -122,6 +122,7 @@ REMOVE_PLACEMENT_TOOLTIP,Remove,Hiq
 HAND_LAYOUT_NAME_EMPTY_ERROR,Hand layout name cannot be empty,Emri i renditjes nuk mund të jetë bosh
 HAND_LAYOUT_DUPLICATE_NAME_ERROR,A hand layout with this name already exists,Ekziston tashmë një renditje me këtë emër
 HAND_LAYOUT_MISSING_DEFAULT_ERROR,Every hand layout must have at least a DEFAULT card placement,Çdo renditje duhet të ketë të paktën një vendosje DEFAULT
+HAND_LAYOUT_DUPLICATE_PLACEMENT_TYPE_ERROR,Each card placement type can only be used once per hand layout,Çdo lloj vendosje letrash mund të përdoret vetëm një herë për renditje
 PLACEMENT_TYPE_DEFAULT,Default,Parazgjedhur
 PLACEMENT_TYPE_DOUBLE_CARDS,Double Cards,Dyshe letrash
 PLACEMENT_TYPE_TRIPLE_CARDS,Triple Cards,Treshe letrash

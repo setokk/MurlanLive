@@ -29,7 +29,10 @@ var _placeholder: Control = null
 var _grab_offset_y: float = 0.0
 var _drag_x: float = 0.0
 
+var _drag_original_centers: Dictionary = {}
+
 func _ready() -> void:
+	popup_window = false
 	close_button.pressed.connect(func(): queue_free())
 	add_placement_button.pressed.connect(_on_add_placement_pressed)
 	save_button.pressed.connect(_on_save_pressed)
@@ -108,17 +111,23 @@ func _start_drag(item: PlacementsListItem) -> void:
 	var rect: Rect2 = item.get_global_rect()
 	_grab_offset_y = item.get_global_mouse_position().y - rect.position.y
 	_drag_x = rect.position.x
+	var original_index: int = item.get_index()
+
+	_drag_original_centers.clear()
+	for sibling in _items():
+		if sibling != item:
+			_drag_original_centers[sibling] = sibling.position.y + sibling.size.y * 0.5
 
 	# a translucent slot keeps the list from collapsing and shows where the item will land
 	_placeholder = _make_placeholder(rect.size.y)
 	placements_list.add_child(_placeholder)
-	placements_list.move_child(_placeholder, item.get_index())
+	placements_list.move_child(_placeholder, original_index)
 
-	item.top_level = true            # leaves the container layout and follows the mouse
+	placements_list.remove_child(item)
+	add_child(item)
 	item.size = rect.size
 	item.global_position = rect.position
 	item.set_dragging(true)
-	placements_list.move_child(item, -1)   # keep it out of the slot indices while dragging
 	set_process(true)
 
 func _input(event: InputEvent) -> void:
@@ -155,10 +164,11 @@ func _update_drag() -> void:
 		scroll_rect.position.y - half_height, scroll_rect.end.y - half_height)
 	_dragged_item.global_position = Vector2(_drag_x, y)
 
-	# the slot is the number of other items whose centre is above the mouse
+	var dragged_center_y: float = y + half_height
+	var local_dragged_center_y: float = dragged_center_y - placements_list.get_global_rect().position.y
 	var slot: int = 0
 	for item in _items():
-		if item != _dragged_item and mouse.y > item.get_global_rect().get_center().y:
+		if local_dragged_center_y > _drag_original_centers.get(item, 0.0):
 			slot += 1
 	if slot != _placeholder.get_index():
 		placements_list.move_child(_placeholder, slot)
@@ -167,16 +177,20 @@ func _finish_drag() -> void:
 	var item: PlacementsListItem = _dragged_item
 	_dragged_item = null
 	set_process(false)
+	_drag_original_centers.clear()
 	if item == null or _placeholder == null:
 		return
 
 	var slot_rect: Rect2 = _placeholder.get_rect()
-	placements_list.move_child(item, _placeholder.get_index())   # take the placeholder's slot
+	var slot_index: int = _placeholder.get_index()
 	placements_list.remove_child(_placeholder)
 	_placeholder.queue_free()
 	_placeholder = null
 
-	item.top_level = false
+	remove_child(item)                            # pull it back out of the editor's own children
+	placements_list.add_child(item)
+	placements_list.move_child(item, slot_index)  # take the placeholder's slot
+
 	item.position = slot_rect.position     # no one-frame jump before the container re-sorts
 	item.size = slot_rect.size
 	item.set_dragging(false)
@@ -225,6 +239,13 @@ func _on_save_pressed() -> void:
 
 	var edited: HandLayoutDto = _build_layout(trimmed_name)
 	edited.is_active = original_layout.is_active if original_layout != null else false
+
+	var seen_types: Array = []
+	for placement in edited.card_combination_placements:
+		if seen_types.has(placement.card_combination_placement_type):
+			PopupFactory.error(tr("HAND_LAYOUT_DUPLICATE_PLACEMENT_TYPE_ERROR"), tr("INPUT_ERROR_TITLE"))
+			return
+		seen_types.append(placement.card_combination_placement_type)
 
 	if not edited.has_default_placement():
 		PopupFactory.error(tr("HAND_LAYOUT_MISSING_DEFAULT_ERROR"), tr("INPUT_ERROR_TITLE"))

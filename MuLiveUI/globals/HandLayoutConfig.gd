@@ -2,13 +2,8 @@ extends Node
 
 const HAND_LAYOUT_JSON_PATH: String = "res://config/hand_layout.json"
 
-## Layouts that ship with the game and act as a safety net (there must
-## always be at least one valid, biddable layout available) - they can
-## neither be edited nor deleted from the configuration screen.
 const PROTECTED_LAYOUT_NAMES: Array[String] = [
-	"Default (Random)",
-	"Default (Ascending)",
-	"Default (Descending)",
+	"Default",
 ]
 
 var layouts: Array[HandLayoutDto] = []
@@ -70,14 +65,26 @@ func add_layout(layout: HandLayoutDto) -> void:
 	layouts.append(layout)
 	_save_and_mark_dirty()
 
-## Replaces every field of `existing` with `edited`'s, in place, so other
-## references to `existing` (e.g. the list UI's HandLayoutItem) stay valid.
-## Refuses to touch a protected layout. Immediately persists to disk.
 func apply_edit(existing: HandLayoutDto, edited: HandLayoutDto) -> bool:
 	if is_protected(existing):
-		return false
+		return _apply_sort_mode_only_edit(existing, edited)
 	existing.name = edited.name
 	existing.card_combination_placements = edited.card_combination_placements
+	_save_and_mark_dirty()
+	return true
+
+func _apply_sort_mode_only_edit(existing: HandLayoutDto, edited: HandLayoutDto) -> bool:
+	if edited.name != existing.name:
+		return false
+	if edited.card_combination_placements.size() != existing.card_combination_placements.size():
+		return false
+	for i in existing.card_combination_placements.size():
+		if edited.card_combination_placements[i].card_combination_placement_type \
+				!= existing.card_combination_placements[i].card_combination_placement_type:
+			return false
+
+	for i in existing.card_combination_placements.size():
+		existing.card_combination_placements[i].sort_mode = edited.card_combination_placements[i].sort_mode
 	_save_and_mark_dirty()
 	return true
 
@@ -88,8 +95,7 @@ func remove_layout(layout: HandLayoutDto) -> bool:
 		return false
 	if not layouts.has(layout):
 		return false
-	# Array.erase() returns void, not whether anything was removed, so the
-	# has() check above is what actually guards this.
+
 	layouts.erase(layout)
 	_save_and_mark_dirty()
 	return true

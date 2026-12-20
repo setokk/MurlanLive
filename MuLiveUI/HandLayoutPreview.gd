@@ -105,26 +105,19 @@ static func _new_group(placement: HandLayoutDto.CardCombinationPlacementDto) -> 
 	group.type_key = HandLayoutDto.CardCombinationPlacementType.keys()[placement.card_combination_placement_type]
 	match placement.card_combination_placement_type:
 		HandLayoutDto.CardCombinationPlacementType.BOMB_KOLOR:
-			group.kind = KIND_RUN
-			group.same_suit = true
-			group.color = Color("C8402F")
+			group.color = MainPalette.get_color(MainPalette.Hue.BRAND_RED)
 		HandLayoutDto.CardCombinationPlacementType.KOLOR:
-			group.kind = KIND_RUN
-			group.color = Color("1F6FE5")
+			group.color = MainPalette.get_color(MainPalette.Hue.BLUE)
 		HandLayoutDto.CardCombinationPlacementType.BOMB:
-			group.kind = KIND_SET
-			group.size = 4
-			group.color = Color("F5921E")
+			group.color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 9)
 		HandLayoutDto.CardCombinationPlacementType.TRIPLE_CARDS:
-			group.kind = KIND_SET
-			group.size = 3
-			group.color = Color("2FBF4A")
+			group.color = MainPalette.get_color(MainPalette.Hue.GREEN)
 		HandLayoutDto.CardCombinationPlacementType.DOUBLE_CARDS:
-			group.kind = KIND_SET
-			group.size = 2
-			group.color = Color("DAA52F")
+			group.color = MainPalette.get_color(MainPalette.Hue.YELLOW)
 		_:
-			group.kind = KIND_DEFAULT
+			group.color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 1)
+
+
 	return group
 
 ## Sets have fixed sizes. Kolors start at 5, default takes what is left of TARGET_TOTAL,

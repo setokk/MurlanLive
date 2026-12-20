@@ -1,53 +1,7 @@
 [
   {
-    "name": "Default (Random)",
+    "name": "Default",
     "isActive": true,
-    "cardCombinationPlacements": [
-      {
-        "cardCombinationPlacementType": "DEFAULT",
-        "sortMode": "ASC"
-      }
-    ]
-  },
-  {
-    "name": "Bomb Kolor Mania",
-    "isActive": false,
-    "cardCombinationPlacements": [
-      {
-        "cardCombinationPlacementType": "BOMB_KOLOR",
-        "sortMode": "ASC"
-      },
-      {
-        "cardCombinationPlacementType": "TRIPLE_CARDS",
-        "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "DOUBLE_CARDS",
-        "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "DEFAULT",
-        "sortMode": "RANDOM"
-      },
-      {
-        "cardCombinationPlacementType": "KOLOR",
-        "sortMode": "ASC"
-      }
-    ]
-  },
-  {
-    "name": "Default (Ascending)",
-    "isActive": false,
-    "cardCombinationPlacements": [
-      {
-        "cardCombinationPlacementType": "DEFAULT",
-        "sortMode": "ASC"
-      }
-    ]
-  },
-  {
-    "name": "Default (Descending)",
-    "isActive": false,
     "cardCombinationPlacements": [
       {
         "cardCombinationPlacementType": "DEFAULT",
