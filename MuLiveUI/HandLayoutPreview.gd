@@ -63,18 +63,17 @@ static func build(layout: HandLayoutDto, nonce: int = 0) -> Array[Group]:
 		group.cards = arranged_cards(group, nonce)
 	return groups
 
-## Applies the placement's sort mode. Like HandLayoutResolver, the sort mode orders whole
-## combinations, so doubles, triples, bombs and a single kolor always show in one fixed order.
-## Only default (many single cards) visibly changes. Call again after the sort mode changes.
-## Applies the placement's sort mode to ANY group.
-## - default and kolor groups sort by rank (3 lowest ... 2 highest)
-## - double / triple / bomb are N cards of the same rank, so what changes is the suit order:
-##   ASC = hearts, diamonds, clubs, spades (CardEnum order), DESC = the reverse
-## - RANDOM shuffles the group (a new nonce re-rolls it)
 static func arranged_cards(group: Group, _nonce: int = 0, _avoid_current: bool = false) -> Array[_Card]:
 	var cards: Array[_Card] = []
 	for card in group.base_cards:
 		cards.append(card)
+
+	if group.kind != KIND_DEFAULT:
+		if group.kind == KIND_SET:
+			cards.sort_custom(func(a: _Card, b: _Card) -> bool: return a.ordinal() < b.ordinal())
+		else:
+			cards.sort_custom(func(a: _Card, b: _Card) -> bool: return a.compare_rank(b) < 0)
+		return cards
 
 	var mode: int = group.placement.sort_mode
 	if mode == HandLayoutDto.SortMode.RANDOM:
@@ -82,8 +81,6 @@ static func arranged_cards(group: Group, _nonce: int = 0, _avoid_current: bool =
 		return cards
 
 	var ascending := func(a: _Card, b: _Card) -> bool:
-		if group.kind == KIND_SET:
-			return a.ordinal() < b.ordinal()   # same-rank sets: the suit order changes
 		return a.compare_rank(b) < 0
 	if mode == HandLayoutDto.SortMode.DESC:
 		cards.sort_custom(func(a: _Card, b: _Card) -> bool: return ascending.call(b, a))
@@ -106,17 +103,29 @@ static func _new_group(placement: HandLayoutDto.CardCombinationPlacementDto) -> 
 	match placement.card_combination_placement_type:
 		HandLayoutDto.CardCombinationPlacementType.BOMB_KOLOR:
 			group.color = MainPalette.get_color(MainPalette.Hue.BRAND_RED)
+			group.kind = KIND_RUN
+			group.same_suit = true
+			group.size = RUN_BASE
 		HandLayoutDto.CardCombinationPlacementType.KOLOR:
 			group.color = MainPalette.get_color(MainPalette.Hue.BLUE)
+			group.kind = KIND_RUN
+			group.same_suit = false
+			group.size = RUN_BASE
 		HandLayoutDto.CardCombinationPlacementType.BOMB:
 			group.color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 9)
+			group.kind = KIND_SET
+			group.size = 4
 		HandLayoutDto.CardCombinationPlacementType.TRIPLE_CARDS:
 			group.color = MainPalette.get_color(MainPalette.Hue.GREEN)
+			group.kind = KIND_SET
+			group.size = 3
 		HandLayoutDto.CardCombinationPlacementType.DOUBLE_CARDS:
 			group.color = MainPalette.get_color(MainPalette.Hue.YELLOW)
+			group.kind = KIND_SET
+			group.size = 2
 		_:
 			group.color = MainPalette.get_color(MainPalette.Hue.NEUTRAL_GRAY, 1)
-
+			group.kind = KIND_DEFAULT
 
 	return group
 
