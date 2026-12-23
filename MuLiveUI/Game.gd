@@ -181,9 +181,14 @@ func _on_game_finish(resp: InformGameFinishResp) -> void:
 			
 			room_info.set_room_id(resp.game_finish["roomId"])
 			
+			var local_player_id: int = PlayerSession.player.id
 			PlayerSession.player.total_rooms_played += 1
-			if PlayerSession.player.id == int(resp.game_finish["finalWinner"]["id"]):
+			if local_player_id == int(resp.game_finish["finalWinner"]["id"]):
 				PlayerSession.player.total_wins += 1
+				
+			PlayerSession.player.display_rating = int(resp.game_finish["rankRatingsByPlayerId"][str(local_player_id)]["newRating"])
+			PlayerSession.player.rank_ordinal = int(resp.game_finish["rankRatingsByPlayerId"][str(local_player_id)]["newRank"])
+			# TODO: Visual update for ranks/points etc
 
 	else:
 		print("error bruh: ", resp)

@@ -12,8 +12,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public final class UMRankRatingDto {
-    private String previousRank;
-    private String newRank;
+    private short previousRank;
+    private short newRank;
     private int previousRating;
     private int newRating;
 }

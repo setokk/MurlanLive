@@ -112,6 +112,7 @@ public class CardCombination {
         if (!this.type.equals(other.getType())) {
             return false;
         }
+
         Card firstCard = this.getCards().getFirst();
         Card otherFirstCard = other.getCards().getFirst();
         if (this.type.equals(KOLOR) || this.type.equals(BOMB_KOLOR)) {

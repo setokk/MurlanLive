@@ -110,12 +110,15 @@ public class GameState {
         if (this.state != State.PLAYING) {
             return false;
         }
+
         if (isNotPlayerTurn(player)) {
             return false;
         }
+
         if (!this.currTurnPlayer.getHand().contains(cardCombination)) {
             return false;
         }
+
         if (!MovePipeline.validate(cardCombination)) {
             return false;
         }
@@ -124,7 +127,7 @@ public class GameState {
             return false;
         }
 
-        if (!this.isFirstMove && (this.currCardCombination.isEqualStrength(cardCombination) || this.currCardCombination.isStrongerThan(cardCombination))) {
+        if (!this.isFirstMove && (this.currCardCombination.isEqualStrength(cardCombination) || !this.currCardCombination.isWeakerThan(cardCombination))) {
             return false;
         }
 
