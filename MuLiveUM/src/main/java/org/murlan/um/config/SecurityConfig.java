@@ -56,8 +56,8 @@ public class SecurityConfig implements WebMvcConfigurer {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.cors(cors -> {})
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        http.cors(_ -> {})
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST,
@@ -70,10 +70,14 @@ public class SecurityConfig implements WebMvcConfigurer {
                         .permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/reset-password.html",
-                                "/verify-email.html",
-                                "/images/**",
-                                "/fonts/**"
+                                "/api/reset-password.html",
+                                "/api/verify-email.html",
+                                "/api/images/**",
+                                "/api/fonts/**",
+                                "/api/v3/api-docs/**",
+                                "/api/swagger-ui/**",
+                                "/api/swagger-ui.html",
+                                "/error"
                         ).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest()

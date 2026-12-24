@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.4</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <version>4.2.1</version>
+        <relativePath/>
     </parent>
+
     <groupId>org.murlan</groupId>
     <artifactId>um</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0</version>
     <name>MuLiveUM</name>
     <description>MuLiveUM</description>
+
     <properties>
-        <java.version>21</java.version>
-        <lombok.version>1.18.36</lombok.version>
+        <java.version>25</java.version>
+        <lombok.version>1.18.40</lombok.version>
+        <postgres.jdbc.version>42.7.15</postgres.jdbc.version>
+        <openapi.version>3.3.0</openapi.version>
     </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -25,27 +32,47 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
-            <version>3.2.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <version>42.7.2</version>
-            <scope>runtime</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
+        </dependency>
+
+        <!--- PostgreSQL JDBC Dependencies -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgres.jdbc.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Lombok Dependencies -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+        </dependency>
+
+        <!-- Mail Dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- OpenAPI/Swagger Dependencies -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${openapi.version}</version>
         </dependency>
 
         <!-- JWT Dependencies -->
@@ -65,26 +92,6 @@
             <artifactId>jjwt-jackson</artifactId>
             <version>0.12.3</version>
             <scope>runtime</scope>
-        </dependency>
-
-        <!-- Mail Dependencies -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-mail</artifactId>
-        </dependency>
-
-        <!-- Ranking System -->
-        <dependency>
-            <groupId>com.pocketcombats</groupId>
-            <artifactId>openskill</artifactId>
-            <version>1.1</version>
-            <scope>compile</scope>
-        </dependency>
-
-        <!-- Validation Dependencies -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
     </dependencies>
 
@@ -128,6 +135,60 @@
                     </excludes>
                     <mainClass>org.murlan.um.MuLiveUmApplication</mainClass>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>7.11.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/openapi/um-api.yml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <apiPackage>org.murlan.um.controller.api</apiPackage>
+                            <generateApis>true</generateApis>
+                            <generateModels>false</generateModels>
+                            <generateApiTests>false</generateApiTests>
+                            <generateApiDocumentation>false</generateApiDocumentation>
+                            <generateSupportingFiles>false</generateSupportingFiles>
+                            <typeMappings>OffsetDateTime=java.time.LocalDateTime</typeMappings>
+                            <importMappings>
+                                <importMapping>PlayerDto=org.murlan.um.model.dto.PlayerDto</importMapping>
+                                <importMapping>PlayerDetailsDto=org.murlan.um.model.dto.PlayerDetailsDto</importMapping>
+                                <importMapping>PlayerScoreDto=org.murlan.um.model.dto.PlayerScoreDto</importMapping>
+                                <importMapping>RoomDto=org.murlan.um.model.dto.RoomDto</importMapping>
+                                <importMapping>RoomItemDto=org.murlan.um.model.dto.RoomItemDto</importMapping>
+                                <importMapping>RankRatingDto=org.murlan.um.model.dto.RankRatingDto</importMapping>
+                                <importMapping>HandLayoutDto=org.murlan.um.model.dto.HandLayoutDto</importMapping>
+                                <importMapping>CardCombinationPlacementDto=org.murlan.um.model.dto.HandLayoutDto.CardCombinationPlacementDto</importMapping>
+                                <importMapping>CardCombinationPlacementType=org.murlan.um.model.dto.HandLayoutDto.CardCombinationPlacementType</importMapping>
+                                <importMapping>SortMode=org.murlan.um.model.dto.HandLayoutDto.SortMode</importMapping>
+                                <importMapping>LoginPlayerRequest=org.murlan.um.api.request.LoginPlayerRequest</importMapping>
+                                <importMapping>RegisterPlayerRequest=org.murlan.um.api.request.RegisterPlayerRequest</importMapping>
+                                <importMapping>BlockPlayerRequest=org.murlan.um.api.request.BlockPlayerRequest</importMapping>
+                                <importMapping>UnblockPlayerRequest=org.murlan.um.api.request.UnblockPlayerRequest</importMapping>
+                                <importMapping>ForgotPasswordRequest=org.murlan.um.api.request.ForgotPasswordRequest</importMapping>
+                                <importMapping>ResetPasswordRequest=org.murlan.um.api.request.ResetPasswordRequest</importMapping>
+                                <importMapping>VerifyEmailRequest=org.murlan.um.api.request.VerifyEmailRequest</importMapping>
+                                <importMapping>UpdatePlayerInfoRequest=org.murlan.um.api.request.UpdatePlayerInfoRequest</importMapping>
+                                <importMapping>CreateRoomRequest=org.murlan.um.api.request.CreateRoomRequest</importMapping>
+                                <importMapping>CheckHandLayoutConfigurationRequest=org.murlan.um.api.request.CheckHandLayoutConfigurationRequest</importMapping>
+                            </importMappings>
+                            <configOptions>
+                                <library>spring-boot</library>
+                                <interfaceOnly>true</interfaceOnly>
+                                <skipDefaultInterface>true</skipDefaultInterface>
+                                <useTags>true</useTags>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useBeanValidation>true</useBeanValidation>
+                                <dateLibrary>java8</dateLibrary>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

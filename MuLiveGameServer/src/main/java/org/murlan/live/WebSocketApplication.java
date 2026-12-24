@@ -11,7 +11,7 @@ import org.murlan.live.endpoint.GameLobbyEndpoint;
 public class WebSocketApplication {
     private static final Logger log = LogManager.getLogger(WebSocketApplication.class);
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         ProtocolConfig protocolConfig = ConfigProvider.getProtocolConfig();
 
         Server gameServer = new Server(protocolConfig.getProtocol_host(), protocolConfig.getProtocol_port(), "/", null, GameLobbyEndpoint.class);

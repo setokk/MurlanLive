@@ -1,5 +1,5 @@
 # Build stage
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+FROM maven:3.10-eclipse-temurin-25 AS build
 LABEL authors="setokk"
 
 COPY src /mulive-game-server/src
@@ -8,7 +8,7 @@ COPY pom.xml /mulive-game-server
 RUN mvn -f /mulive-game-server/pom.xml package -DskipTests
 
 # Package stage
-FROM eclipse-temurin:21
+FROM eclipse-temurin:25-noble
 COPY --from=build /mulive-game-server/target/live-1.0.jar mulive-game-server.jar
 
 EXPOSE 45600

@@ -1,0 +1,646 @@
+openapi: 3.0.3
+info:
+  title: MuLive UM REST API
+  description: User Management REST API for MurlanLive
+  version: "1.0"
+security:
+  - bearerAuth: []
+tags:
+  - name: players
+    description: Player Management, Authentication and Profile Operations
+  - name: rooms
+    description: Room Operations
+  - name: hand-layout-configuration
+    description: Hand Layout Configuration Operations
+paths:
+  /api/players/login:
+    post:
+      tags:
+        - players
+      operationId: loginPlayer
+      security: []
+      summary: Login a player and obtain a JWT
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginPlayerRequest'
+      responses:
+        '200':
+          description: JWT token for the authenticated player
+          content:
+            text/plain:
+              schema:
+                type: string
+        '400':
+          description: Validation or business error
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+  /api/players/register:
+    post:
+      tags:
+        - players
+      operationId: registerPlayer
+      security: []
+      summary: Register a new player and obtain a JWT
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterPlayerRequest'
+      responses:
+        '200':
+          description: JWT token for the newly registered player
+          content:
+            text/plain:
+              schema:
+                type: string
+        '400':
+          description: Validation or business error
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+  /api/players/validate-jwt:
+    get:
+      tags:
+        - players
+      operationId: validateJwt
+      summary: Validate the JWT of the current player
+      responses:
+        '200':
+          description: JWT is valid
+  /api/players/get-player-details:
+    get:
+      tags:
+        - players
+      operationId: getPlayerDetails
+      summary: Get the details of the current authenticated player
+      responses:
+        '200':
+          description: The details of the current player
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerDetailsDto'
+  /api/players/get-player-details/{id}:
+    get:
+      tags:
+        - players
+      operationId: getPlayerDetailsById
+      summary: Get the details of the player with the given id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The id of the player
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: The details of the requested player
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerDetailsDto'
+        '404':
+          description: Player with the given id was not found
+  /api/players/block-player:
+    post:
+      tags:
+        - players
+      operationId: blockPlayer
+      summary: Block a player
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockPlayerRequest'
+      responses:
+        '200':
+          description: The blocked player
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerDto'
+        '400':
+          description: Validation or business error
+  /api/players/unblock-player:
+    post:
+      tags:
+        - players
+      operationId: unblockPlayer
+      summary: Unblock a player
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnblockPlayerRequest'
+      responses:
+        '200':
+          description: The unblocked player
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerDto'
+        '400':
+          description: Validation or business error
+  /api/players/get-blocked-players:
+    get:
+      tags:
+        - players
+      operationId: getBlockedPlayers
+      summary: Get all players blocked by the current player
+      responses:
+        '200':
+          description: List of blocked players
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerDto'
+  /api/players/forgot-password:
+    post:
+      tags:
+        - players
+      operationId: forgotPassword
+      security: []
+      summary: Request a password reset for the given username or email
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+      responses:
+        '200':
+          description: Password reset requested
+        '400':
+          description: Validation or business error
+  /api/players/reset-password:
+    post:
+      tags:
+        - players
+      operationId: resetPassword
+      security: []
+      summary: Reset the password using a reset token
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '200':
+          description: Password reset successfully
+        '400':
+          description: Validation or business error
+  /api/players/verify-email:
+    post:
+      tags:
+        - players
+      operationId: verifyEmail
+      security: []
+      summary: Verify a player's email using a token
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+      responses:
+        '200':
+          description: Email verified
+        '400':
+          description: Validation or business error
+  /api/players/update-player-info:
+    post:
+      tags:
+        - players
+      operationId: updatePlayerInfo
+      summary: Update the current player's info
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePlayerInfoRequest'
+      responses:
+        '200':
+          description: Player info updated
+        '400':
+          description: Validation or business error
+  /api/rooms/create:
+    post:
+      tags:
+        - rooms
+      operationId: createRoom
+      security: []
+      summary: Create a new room
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoomRequest'
+      responses:
+        '200':
+          description: The created room
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomDto'
+        '400':
+          description: Validation or business error
+  /api/rooms/get-rooms:
+    get:
+      tags:
+        - rooms
+      operationId: getRooms
+      summary: Get a page of rooms for a player
+      parameters:
+        - name: pageNumber
+          in: query
+          required: true
+          description: The page number, starting at zero
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+        - name: playerId
+          in: query
+          required: true
+          description: The id of the player
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+      responses:
+        '200':
+          description: A page of rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomItemDto'
+        '400':
+          description: Validation or business error
+  /api/hand-layout-configuration/update:
+    post:
+      tags:
+        - hand-layout-configuration
+      operationId: updateHandLayoutConfiguration
+      summary: Update the current player's hand layout configuration
+      requestBody:
+        required: true
+        x-codegen-request-body-name: handLayouts
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/HandLayoutDto'
+      responses:
+        '200':
+          description: Hand layout configuration updated
+        '400':
+          description: Validation or business error
+  /api/hand-layout-configuration/check:
+    post:
+      tags:
+        - hand-layout-configuration
+      operationId: checkHandLayoutConfiguration
+      summary: Check whether the current player's hand layout configuration matches the given sha
+      requestBody:
+        required: true
+        x-codegen-request-body-name: request
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckHandLayoutConfigurationRequest'
+      responses:
+        '200':
+          description: The player's hand layouts, when the provided sha does not match the stored configuration
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HandLayoutDto'
+        '204':
+          description: The provided sha matches the stored configuration
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginPlayerRequest:
+      type: object
+      required:
+        - usernameOrEmail
+        - password
+      properties:
+        usernameOrEmail:
+          type: string
+        password:
+          type: string
+    RegisterPlayerRequest:
+      type: object
+      required:
+        - username
+        - password
+        - email
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+    BlockPlayerRequest:
+      type: object
+      required:
+        - playerToBlockId
+      properties:
+        playerToBlockId:
+          type: integer
+          format: int64
+    UnblockPlayerRequest:
+      type: object
+      required:
+        - playerToUnblockId
+      properties:
+        playerToUnblockId:
+          type: integer
+          format: int64
+    ForgotPasswordRequest:
+      type: object
+      required:
+        - usernameOrEmail
+      properties:
+        usernameOrEmail:
+          type: string
+    ResetPasswordRequest:
+      type: object
+      required:
+        - token
+        - newPassword
+      properties:
+        token:
+          type: string
+        newPassword:
+          type: string
+    VerifyEmailRequest:
+      type: object
+      required:
+        - token
+      properties:
+        token:
+          type: string
+    UpdatePlayerInfoRequest:
+      type: object
+      required:
+        - profileIconId
+      properties:
+        profileIconId:
+          type: integer
+          format: int64
+    CreateRoomRequest:
+      type: object
+      required:
+        - id
+        - name
+        - isPublic
+        - creationDate
+        - totalScoreToWin
+        - turnDurationInSeconds
+        - roundsPlayed
+        - totalScores
+        - ownerId
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        isPublic:
+          type: boolean
+        creationDate:
+          type: string
+          format: date-time
+        totalScoreToWin:
+          type: integer
+          format: int32
+        turnDurationInSeconds:
+          type: integer
+          format: int32
+        roundsPlayed:
+          type: integer
+          format: int32
+        totalScores:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int32
+        ownerId:
+          type: integer
+          format: int64
+    CheckHandLayoutConfigurationRequest:
+      type: object
+      required:
+        - sha
+      properties:
+        sha:
+          type: string
+    PlayerDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        creationDate:
+          type: string
+          format: date-time
+        email:
+          type: string
+          nullable: true
+        profileIconId:
+          type: integer
+          format: int64
+        rankOrdinal:
+          type: integer
+          format: int32
+        displayRating:
+          type: integer
+          format: int32
+          nullable: true
+    PlayerDetailsDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        creationDate:
+          type: string
+          format: date-time
+        email:
+          type: string
+        profileIconId:
+          type: integer
+          format: int64
+        rank:
+          type: integer
+          format: int32
+        rating:
+          type: integer
+          format: int32
+        totalRoomsPlayed:
+          type: integer
+          format: int64
+        totalWins:
+          type: integer
+          format: int64
+    PlayerScoreDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        profileIconId:
+          type: integer
+          format: int64
+        score:
+          type: integer
+          format: int32
+    RoomDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        creationDate:
+          type: string
+          format: date-time
+        finishedDate:
+          type: string
+          format: date-time
+        rankRatingsByPlayerId:
+          type: object
+          nullable: true
+          additionalProperties:
+            $ref: '#/components/schemas/RankRatingDto'
+    RankRatingDto:
+      type: object
+      properties:
+        previousRank:
+          type: integer
+          format: int32
+        newRank:
+          type: integer
+          format: int32
+        previousRating:
+          type: integer
+          format: int32
+        newRating:
+          type: integer
+          format: int32
+    RoomItemDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        creationDate:
+          type: string
+          format: date-time
+        finishedDate:
+          type: string
+          format: date-time
+        totalScoreToWin:
+          type: integer
+          format: int32
+        turnDurationInSeconds:
+          type: integer
+          format: int32
+        roundsPlayed:
+          type: integer
+          format: int32
+        playerScores:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerScoreDto'
+        ownerId:
+          type: integer
+          format: int64
+    HandLayoutDto:
+      type: object
+      required:
+        - name
+        - isActive
+        - cardCombinationPlacements
+      properties:
+        name:
+          type: string
+        isActive:
+          type: boolean
+        cardCombinationPlacements:
+          type: array
+          items:
+            $ref: '#/components/schemas/CardCombinationPlacementDto'
+    CardCombinationPlacementDto:
+      type: object
+      properties:
+        cardCombinationPlacementType:
+          $ref: '#/components/schemas/CardCombinationPlacementType'
+        sortMode:
+          $ref: '#/components/schemas/SortMode'
+    CardCombinationPlacementType:
+      type: string
+      enum:
+        - DEFAULT
+        - DOUBLE_CARDS
+        - TRIPLE_CARDS
+        - KOLOR
+        - BOMB
+        - BOMB_KOLOR
+    SortMode:
+      type: string
+      enum:
+        - ASC
+        - DESC
+        - RANDOM

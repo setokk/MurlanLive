@@ -2,6 +2,7 @@ package org.murlan.um.service;
 
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.murlan.um.core.ranking.Rank;
 import org.murlan.um.core.ranking.Rating;
 import org.murlan.um.error.BusinessLogicException;
@@ -34,8 +35,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PlayerService {
@@ -55,7 +56,7 @@ public class PlayerService {
     private final EmailTemplateService emailTemplateService;
     private final EmailService emailService;
 
-    private static final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
+    private final ExecutorService executor;
 
     @Transactional
     public PlayerDto loginPlayer(LoginPlayerParam param) {
@@ -95,7 +96,7 @@ public class PlayerService {
 
             String verifyEmailLink = ServletUriComponentsBuilder
                     .fromCurrentContextPath()
-                    .path("/verify-email.html")
+                    .path("/api/verify-email.html")
                     .queryParam("token", emailVerification.getToken())
                     .build()
                     .toUriString();
@@ -195,34 +196,36 @@ public class PlayerService {
         );
         PlayerResetPasswordEntity savedResetPassword = resetPasswordRepository.save(resetPassword);
 
-        try {
-            String resetPasswordLink = ServletUriComponentsBuilder
-                    .fromCurrentContextPath()
-                    .path("/reset-password.html")
-                    .queryParam("token", savedResetPassword.getToken())
-                    .build()
-                    .toUriString();
+        String resetPasswordLink = ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/api/reset-password.html")
+                .queryParam("token", savedResetPassword.getToken())
+                .build()
+                .toUriString();
 
-            String renderedHtml = emailTemplateService.render(
-                    EmailTemplateService.FORGOT_PASSWORD, Map.of(
-                            "username", player.getUsername(),
-                            "email", player.getEmail(),
-                            "reset-password-link", resetPasswordLink
-                    ));
+        String renderedHtml = emailTemplateService.render(
+                EmailTemplateService.FORGOT_PASSWORD, Map.of(
+                        "username", player.getUsername(),
+                        "email", player.getEmail(),
+                        "reset-password-link", resetPasswordLink
+                ));
 
-            emailService.sendMail(
-                    player.getEmail(),
-                    "MuLive: Request for Password Reset",
-                    renderedHtml,
-                    (helper) -> helper.addInline(
-                            "logo",
-                            new ClassPathResource("static/images/logo.png"),
-                            "image/png"
-                    )
-            );
-        } catch (MessagingException e) {
-            throw new BusinessLogicException(HttpStatus.INTERNAL_SERVER_ERROR, "There was an error with the email service. Please try again later");
-        }
+        String email = player.getEmail();
+        executor.execute(() -> {
+            try {
+                emailService.sendMail(email,
+                        "MuLive: Request for Password Reset",
+                        renderedHtml,
+                        (helper) -> helper.addInline(
+                                "logo",
+                                new ClassPathResource("static/api/images/logo.png"),
+                                "image/png"
+                        )
+                );
+            } catch (MessagingException e) {
+                log.error("Failed to send password reset email to {}", email, e);
+            }
+        });
     }
 
     @Transactional
@@ -235,7 +238,7 @@ public class PlayerService {
         }
 
         PlayerEntity player = resetPassword.getPlayer();
-        player.setPassword(passwordEncoder.encode(newPassword));
+        player.setPassword(encode(newPassword));
         playerRepository.save(player);
 
         resetPasswordRepository.delete(resetPassword);
@@ -278,27 +281,29 @@ public class PlayerService {
     }
 
     private void sendAsyncEmailVerificationEmail(String verifyEmailLink, PlayerEntity player) {
+        String email = player.getEmail();
+        String username = player.getUsername();
         executor.execute(() -> {
             try {
                 String renderedHtml = emailTemplateService.render(
                         EmailTemplateService.EMAIL_VERIFICATION, Map.of(
-                                "username", player.getUsername(),
-                                "email", player.getEmail(),
+                                "username", username,
+                                "email", email,
                                 "verify-email-link", verifyEmailLink
                         ));
 
                 emailService.sendMail(
-                        player.getEmail(),
+                        email,
                         "MuLive: Verify your Email",
                         renderedHtml,
                         (helper) -> helper.addInline(
                                 "logo",
-                                new ClassPathResource("static/images/logo.png"),
+                                new ClassPathResource("static/api/images/logo.png"),
                                 "image/png"
                         )
                 );
             } catch (MessagingException e) {
-                e.printStackTrace();
+                log.error("Failed to send email verification email to {}", email, e);
             }
         });
     }

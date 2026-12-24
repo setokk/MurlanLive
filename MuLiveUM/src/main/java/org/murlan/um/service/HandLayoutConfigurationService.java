@@ -1,7 +1,5 @@
 package org.murlan.um.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.murlan.um.model.HandLayoutConfigurationEntity;
 import org.murlan.um.model.dto.HandLayoutDto;
@@ -11,6 +9,7 @@ import org.murlan.um.service.mapper.HandLayoutConfigurationMapper;
 import org.murlan.um.service.param.UpdateHandLayoutConfigurationParam;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.ObjectMapper;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -27,7 +26,7 @@ public class HandLayoutConfigurationService {
     private final ObjectMapper objectMapper;
 
     @Transactional
-    public void update(UpdateHandLayoutConfigurationParam param) throws NoSuchAlgorithmException, JsonProcessingException {
+    public void update(UpdateHandLayoutConfigurationParam param) throws NoSuchAlgorithmException {
         byte[] jsonBytes = objectMapper.writeValueAsBytes(param.handLayouts());
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         String sha = HexFormat.of().formatHex(digest.digest(jsonBytes));
