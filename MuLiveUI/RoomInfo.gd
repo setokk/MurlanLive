@@ -2,8 +2,8 @@ extends Panel
 
 const checkmark_icon: CompressedTexture2D = preload("res://assets/images/checkmark-icon.svg")
 const copy_icon: CompressedTexture2D = preload("res://assets/images/copy-icon.svg")
-@onready var time_options : OptionButton = $MarginContainer/VBoxContainer/TimeOptions
-@onready var slider: HSlider = $MarginContainer/VBoxContainer/TotalScore
+@onready var time_options: OptionButton = $MarginContainer/VBoxContainer/TimeOptions
+@onready var total_score_options: OptionButton = $MarginContainer/VBoxContainer/TotalScoreOptions
 @onready var value_label: Label = $MarginContainer/VBoxContainer/TotalScoreLabel
 @onready var room_name: LineEdit = $Panel/MarginContainer2/HBoxContainer/RoomName
 @onready var edit_room_name_button: TextureButton = $Panel/MarginContainer2/HBoxContainer/EditRoomNameButton
@@ -19,18 +19,19 @@ func _ready() -> void:
 	WebSocketClient.leave_room_resp.connect(_on_leave_completed)
 	
 	room_name.editable = false
-	edit_room_name_button.pressed.connect(_on_edit_requested)
+	edit_room_name_button.pressed.connect(_on_edit_room_name_requested)
 	room_name.text_submitted.connect(_on_room_name_submitted)
-	
-	slider.value_changed.connect(_on_slider_value_changed)
-	_on_slider_value_changed(slider.value)
-	
 	copy_room_id_button.pressed.connect(_on_copy_room_id_requested)
+	total_score_options.item_selected.connect(_on_room_details_changed)
+	time_options.item_selected.connect(_on_room_details_changed)
+	
+func _init_total_score_values() -> void:
+	var id: int = 0
+	for option in GameConstants.TOTAL_SCORE_VALUES:
+		total_score_options.add_item(str(option), id)
+		id = id + 1
 
-func _on_slider_value_changed(value: float) -> void:
-	value_label.text = tr("TOTAL_SCORE_LABEL") + ": " + str(int(value))
-
-func _on_edit_requested() -> void:
+func _on_edit_room_name_requested() -> void:
 	room_name.editable = true
 	room_name.grab_focus()
 	room_name.select_all()  # optional: highlights existing text for quick replace
@@ -51,11 +52,16 @@ func set_room_id(id: String) -> void:
 func get_room_id() -> String:
 	return room_id.text
 	
-func set_slider_value(value: int) -> void:
-	slider.value = value
+func set_total_score_option(value: int) -> void:
+	var idx: int = 0
+	for option in GameConstants.TOTAL_SCORE_VALUES:
+		if option == value:
+			break
+		idx = idx + 1
+	total_score_options.select(idx)
 	
-func get_slider_value() -> int:
-	return int(slider.value)
+func get_total_score_option() -> int:
+	return GameConstants.TOTAL_SCORE_VALUES[total_score_options.get_selected_id()]
 	
 func set_time_option(turn_duration_in_seconds: int) -> void:
 	var duration_id: int = GameConstants.TURN_DURATION_SECONDS.find_key(turn_duration_in_seconds)
@@ -67,7 +73,7 @@ func get_time_option_in_seconds() -> int:
 	
 func set_room_info_editable(is_editable: bool) -> void:
 		edit_room_name_button.disabled = not is_editable
-		slider.editable = is_editable
+		total_score_options.disabled = not is_editable
 		time_options.disabled = not is_editable
 		
 func _on_copy_room_id_requested() -> void:
@@ -79,6 +85,11 @@ func _on_copy_room_id_requested() -> void:
 	copy_room_id_button.texture_normal = copy_icon
 	copy_room_id_button.tooltip_text = ""
 	copy_room_id_button.disabled = false
+	
+func _on_room_details_changed(_index: int) -> void:
+	WebSocketClient.send_message(UpdateRoomDetailsReq.new(room_name.text, 
+														  get_total_score_option(), 
+														  get_time_option_in_seconds()))
 	
 func _on_leave_requested() -> void:
 	# TODO: Check if case  where the game has ended is handled

@@ -19,6 +19,7 @@ shadow_offset = Vector2(1, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3sa5x"]
 
 [resource]
+Button/colors/icon_disabled_color = Color(1, 1, 1, 1)
 MarginContainer/constants/margin_bottom = 5
 MarginContainer/constants/margin_left = 5
 MarginContainer/constants/margin_right = 5

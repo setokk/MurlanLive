@@ -48,7 +48,8 @@ func _ready() -> void:
 	room_info.game = self
 	room_info.set_room_id(room["id"])
 	room_info.set_room_name(room["name"])
-	room_info.set_slider_value(int(room["totalScoreToWin"]))
+	room_info._init_total_score_values()
+	room_info.set_total_score_option(int(room["totalScoreToWin"]))
 	room_info.set_time_option(int(room["turnDurationInSeconds"]))
 	turn_time = float(room["turnDurationInSeconds"])
 	room_info.set_room_info_editable(false)
@@ -280,7 +281,7 @@ func _on_pass_completed(resp: PassResp) -> void:
 func _on_ready_requested() -> void:
 	if is_owner(PlayerSession.player):
 		var room_name: String = room_info.get_room_name()
-		var total_score_to_win: int = room_info.get_slider_value()
+		var total_score_to_win: int = room_info.get_total_score_option()
 		var turn_duration_in_seconds: int = room_info.get_time_option_in_seconds()
 		
 		if room_name.is_empty():
@@ -565,7 +566,7 @@ func update_room_details(room_details: Dictionary) -> void:
 	room["turnDurationInSeconds"] = room_details["turnDurationInSeconds"]
 		
 	room_info.set_room_name(room["name"])
-	room_info.set_slider_value(int(room["totalScoreToWin"]))
+	room_info.set_total_score_option(int(room["totalScoreToWin"]))
 	room_info.set_time_option(int(room["turnDurationInSeconds"]))
 
 func remove_player(player_id: int) -> void:

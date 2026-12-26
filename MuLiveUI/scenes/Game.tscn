@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://ck56fk7o04w8t" path="res://assets/images/circle-bg.png" id="13_ocgqw"]
 [ext_resource type="Texture2D" uid="uid://bvex6hofx3bhv" path="res://assets/images/seat-icon-greyscale-no-bg.png" id="14_bneo8"]
 [ext_resource type="PackedScene" uid="uid://3maglnyvccuy" path="res://scenes/Chat.tscn" id="14_y5y3l"]
+[ext_resource type="Script" uid="uid://dse0bo4j6dv56" path="res://SeatButton.gd" id="15_jbgew"]
 [ext_resource type="Texture2D" uid="uid://fm1quphn3o62" path="res://assets/images/crown-icon.png" id="15_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://dwt6nxswd70te" path="res://scenes/OpponentOptionsPopup.tscn" id="24_ocgqw"]
 
@@ -267,7 +268,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_jjnu3")
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat1/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=766051349]
 layout_mode = 2
 
-[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat1/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=683483302]
+[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat1/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=1124280720]
 layout_mode = 2
 theme_override_constants/icon_max_width = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_attvq")
@@ -278,9 +279,10 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_attvq")
 icon = ExtResource("14_bneo8")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("9_sv1m6")
+script = ExtResource("15_jbgew")
 hue = 7
 normal_shade = 1
+metadata/_custom_type_script = "uid://dse0bo4j6dv56"
 
 [node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat1/Panel" unique_id=2053159819]
 layout_mode = 1
@@ -309,14 +311,14 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Seat2" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=1498478003]
+[node name="Seat2" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=1968683447]
 custom_minimum_size = Vector2(100, 100)
 anchors_preset = 0
 offset_right = 100.0
 offset_bottom = 100.0
 script = ExtResource("8_2rd6h")
 
-[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2" unique_id=134206456]
+[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2" unique_id=1511742228]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -325,7 +327,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ql5b0")
 
-[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=1030452692]
+[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=977522902]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -343,7 +345,7 @@ text = "Username"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=1395326325]
+[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=731319097]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -351,11 +353,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer" unique_id=890801285]
+[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer" unique_id=686470673]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 
-[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=629106131]
+[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=1220698372]
 custom_minimum_size = Vector2(80, 80)
 custom_maximum_size = Vector2(80, 80)
 layout_mode = 2
@@ -371,30 +373,30 @@ texture_under = ExtResource("13_ocgqw")
 texture_progress = ExtResource("13_ocgqw")
 tint_progress = Color(0.972549, 0.6627451, 0.3019608, 1)
 
-[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=1133830435]
+[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=116448269]
 visible = false
 layout_mode = 2
 texture = ExtResource("13_ocgqw")
 expand_mode = 3
 
-[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=309113497]
+[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=534900472]
 one_shot = true
 
-[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=614404177]
+[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual" unique_id=1912927845]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=1947589651]
+[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=1597598477]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jjnu3")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=1499865901]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=279859487]
 layout_mode = 2
 
-[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=1212584372]
+[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=1069098925]
 layout_mode = 2
 theme_override_constants/icon_max_width = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_attvq")
@@ -405,11 +407,12 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_attvq")
 icon = ExtResource("14_bneo8")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("9_sv1m6")
+script = ExtResource("15_jbgew")
 hue = 7
 normal_shade = 1
+metadata/_custom_type_script = "uid://dse0bo4j6dv56"
 
-[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=308051628]
+[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=1510056570]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -420,7 +423,7 @@ grow_vertical = 2
 texture = ExtResource("15_ocgqw")
 expand_mode = 1
 
-[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=47282097]
+[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat2/Panel" unique_id=618609211]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
@@ -436,14 +439,14 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Seat3" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=217285343]
+[node name="Seat3" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=1258708912]
 custom_minimum_size = Vector2(100, 100)
 anchors_preset = 0
 offset_right = 100.0
 offset_bottom = 100.0
 script = ExtResource("8_2rd6h")
 
-[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3" unique_id=1762517187]
+[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3" unique_id=1946532493]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -452,7 +455,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ql5b0")
 
-[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1021383535]
+[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1144969995]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -470,7 +473,7 @@ text = "Username"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=443888752]
+[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1980709030]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -478,11 +481,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer" unique_id=1626324893]
+[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer" unique_id=844298629]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 
-[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=2017079296]
+[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=1628026418]
 custom_minimum_size = Vector2(80, 80)
 custom_maximum_size = Vector2(80, 80)
 layout_mode = 2
@@ -498,30 +501,30 @@ texture_under = ExtResource("13_ocgqw")
 texture_progress = ExtResource("13_ocgqw")
 tint_progress = Color(0.972549, 0.6627451, 0.3019608, 1)
 
-[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=697951364]
+[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=1357156386]
 visible = false
 layout_mode = 2
 texture = ExtResource("13_ocgqw")
 expand_mode = 3
 
-[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=545980558]
+[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=518396403]
 one_shot = true
 
-[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=1776156721]
+[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual" unique_id=1216210097]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=904614397]
+[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=721631236]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jjnu3")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=1888012878]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=54834223]
 layout_mode = 2
 
-[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=2096052124]
+[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=305260663]
 layout_mode = 2
 theme_override_constants/icon_max_width = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_attvq")
@@ -532,11 +535,12 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_attvq")
 icon = ExtResource("14_bneo8")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("9_sv1m6")
+script = ExtResource("15_jbgew")
 hue = 7
 normal_shade = 1
+metadata/_custom_type_script = "uid://dse0bo4j6dv56"
 
-[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1862313256]
+[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1799333159]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -547,7 +551,7 @@ grow_vertical = 2
 texture = ExtResource("15_ocgqw")
 expand_mode = 1
 
-[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1727824677]
+[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat3/Panel" unique_id=1739828042]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
@@ -563,14 +567,14 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Seat4" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=454804407]
+[node name="Seat4" type="Control" parent="TopArea/HBoxContainer/TableArea/TableLayout" unique_id=858693158]
 custom_minimum_size = Vector2(100, 100)
 anchors_preset = 0
 offset_right = 100.0
 offset_bottom = 100.0
 script = ExtResource("8_2rd6h")
 
-[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4" unique_id=1694094737]
+[node name="Panel" type="Panel" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4" unique_id=39045021]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -579,7 +583,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ql5b0")
 
-[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=2094832029]
+[node name="Username" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=169781158]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -597,7 +601,7 @@ text = "Username"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=627677170]
+[node name="CenterContainer" type="CenterContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=2070651301]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -605,11 +609,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer" unique_id=543320468]
+[node name="SeatVisual" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer" unique_id=928620723]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 
-[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1736681035]
+[node name="TurnTimerBar" type="TextureProgressBar" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1222983138]
 custom_minimum_size = Vector2(80, 80)
 custom_maximum_size = Vector2(80, 80)
 layout_mode = 2
@@ -625,30 +629,30 @@ texture_under = ExtResource("13_ocgqw")
 texture_progress = ExtResource("13_ocgqw")
 tint_progress = Color(0.972549, 0.6627451, 0.3019608, 1)
 
-[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1813648083]
+[node name="IsReadyVisual" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1214561174]
 visible = false
 layout_mode = 2
 texture = ExtResource("13_ocgqw")
 expand_mode = 3
 
-[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1491135140]
+[node name="TurnTimer" type="Timer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1333023097]
 one_shot = true
 
-[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=547573869]
+[node name="MarginContainer" type="MarginContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual" unique_id=1820733262]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=1155705930]
+[node name="PanelContainer" type="PanelContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer" unique_id=264173054]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jjnu3")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=220776375]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer" unique_id=1406536556]
 layout_mode = 2
 
-[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=383770202]
+[node name="SeatIcon" type="Button" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel/CenterContainer/SeatVisual/MarginContainer/PanelContainer/AspectRatioContainer" unique_id=335094344]
 layout_mode = 2
 theme_override_constants/icon_max_width = 45
 theme_override_styles/normal = SubResource("StyleBoxFlat_attvq")
@@ -659,11 +663,12 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_attvq")
 icon = ExtResource("14_bneo8")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("9_sv1m6")
+script = ExtResource("15_jbgew")
 hue = 7
 normal_shade = 1
+metadata/_custom_type_script = "uid://dse0bo4j6dv56"
 
-[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=568044756]
+[node name="IsOwnerCrown" type="TextureRect" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=1062869346]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -674,14 +679,12 @@ grow_vertical = 2
 texture = ExtResource("15_ocgqw")
 expand_mode = 1
 
-[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=1251911662]
+[node name="Score" type="Label" parent="TopArea/HBoxContainer/TableArea/TableLayout/Seat4/Panel" unique_id=360503029]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -8.0
-offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)

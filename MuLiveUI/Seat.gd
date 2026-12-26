@@ -29,6 +29,7 @@ var player: Dictionary
 var player_id: int = -1
 
 func _ready() -> void:
+	seat_icon.disabled = true
 	username.visible = false
 	is_ready_visual.visible = false
 	is_owner_crown.visible = false
@@ -70,11 +71,13 @@ func set_player(player: Dictionary, is_owner: bool) -> void:
 	username.visible = true
 	username.text = player["username"]
 	if is_owner:
+		seat_icon.disabled = true
 		is_owner_crown.visible = true
 		username.set_anchor_and_offset(SIDE_BOTTOM, anchor_bottom, -15)
 		turn_timer_bar.radial_initial_angle = 25.0
 		turn_timer_bar.radial_fill_degrees = 310.0
 	else:
+		seat_icon.disabled = false
 		is_owner_crown.visible = false
 		username.set_anchor_and_offset(SIDE_BOTTOM, anchor_bottom, 0)
 	is_ready_visual.visible = true
@@ -89,6 +92,7 @@ func get_player() -> Dictionary:
 
 func remove_player() -> void:
 	seat_icon.icon = SEAT_ICON
+	seat_icon.disabled = true
 	username.visible = false
 	is_owner = false
 	is_owner_crown.visible = false

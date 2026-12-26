@@ -17,6 +17,10 @@ enum GameStateEnum {
 
 const ICONS_DIRECTORY: String = "res://assets/images/profile_icons/"
 
+# -- Total score values options --
+# The array index is set as the id
+const TOTAL_SCORE_VALUES: Array[int] = [3,4,5,10,15,20,30,40]
+
 # --- Turn duration options ---
 # The enum values ARE the option IDs your OptionButton uses
 # (0, 1, 2... in declaration order), and the names make call sites readable.
