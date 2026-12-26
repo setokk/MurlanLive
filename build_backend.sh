@@ -14,6 +14,10 @@ List of available options:
                             Default is false.
     --skip-db               Skips the build process of the database.
                             Default is false.
+    --skip-prometheus       Skip the build of prometheus
+                            Default is false.
+    --skip-grafana          Skips the build of grafana.
+                            Default is false.
     --drop-create           Drops and recreates all database entities.
                             Default is false.
     --test-data or -t       Imports test data to the DB. Also sets --drop-create to true. Can be used only in dev.
@@ -30,6 +34,8 @@ IMPORT_TEST_DATA_SCRIPT_PATH="./helpfulScripts/dev/${IMPORT_TEST_DATA_SCRIPT}"
 BUILD_GAMESERVER=true
 BUILD_UMSERVER=true
 BUILD_DB=true
+BUILD_PROMETHEUS=true
+BUILD_GRAFANA=true
 DROP_CREATE_DB=false
 IMPORT_TEST_DATA=false
 while [[ "$#" -gt 0 ]]; do
@@ -39,6 +45,10 @@ while [[ "$#" -gt 0 ]]; do
     BUILD_UMSERVER=false
   elif [[ "$1" == "--skip-db" ]]; then
     BUILD_DB=false
+  elif [[ "$1" == "--skip-prometheus" ]]; then
+    BUILD_PROMETHEUS=false
+  elif [[ "$1" == "--skip-grafana" ]]; then
+    BUILD_GRAFANA=false
   elif [[ "$1" == "--drop-create" ]]; then
     DROP_CREATE_DB=true
   elif [[ "$1" == "--test-data" || "$1" == "-t" ]]; then
@@ -111,6 +121,13 @@ fi
 if $BUILD_GAMESERVER; then
   SERVICES_TO_BUILD+=("gameserver")
 fi
+if $BUILD_PROMETHEUS; then
+    SERVICES_TO_BUILD+=("prometheus")
+fi
+if $BUILD_GRAFANA; then
+    SERVICES_TO_BUILD+=("grafana")
+fi
+
 docker compose --profile backend up -d --build "${SERVICES_TO_BUILD[@]}"
 
 if $DROP_CREATE_DB; then

@@ -77,6 +77,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                                 "/api/v3/api-docs/**",
                                 "/api/swagger-ui/**",
                                 "/api/swagger-ui.html",
+                                "/actuator/prometheus",
                                 "/error"
                         ).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()

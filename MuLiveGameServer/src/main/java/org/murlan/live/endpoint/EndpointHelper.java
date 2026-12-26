@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.murlan.live.endpoint.session.PlayerSession;
 import org.murlan.live.game.deck.CardCombination;
+import org.murlan.live.metrics.GameServerMetrics;
 import org.murlan.live.protocol.api.InformGameFinishResp;
 import org.murlan.live.protocol.api.InformGameStartResp;
 import org.murlan.live.protocol.api.InformGiveCardResp;
@@ -18,6 +19,7 @@ import org.murlan.live.protocol.util.Generator;
 import org.murlan.live.protocol.util.Parser;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +32,8 @@ public class EndpointHelper {
     private final Parser parser;
     private final Generator generator;
     private final ProtocolConfig config;
+
+    private static final GameServerMetrics metrics = GameServerMetrics.INSTANCE;
 
     private static final ThreadLocal<Boolean> capturing = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<List<DelayedInform>> delayedQueue = new ThreadLocal<>();
@@ -50,6 +54,8 @@ public class EndpointHelper {
         );
 
         playerSession.getSession().getBasicRemote().sendText(message);
+
+        metrics.messageSent(message.getBytes(StandardCharsets.UTF_8).length, resp);
     }
 
     public void closeWithErrorMessage(Session session, MuliveCloseReason closeReason) throws IOException {

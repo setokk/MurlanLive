@@ -65,6 +65,7 @@ services:
       MULIVE_GAMESERVER_SECRET_HEADER_VAL: "${MULIVE_GAMESERVER_SECRET_HEADER_VAL}"
       MULIVE_UM_EMAIL_APP_PASSWORD: "${MULIVE_UM_EMAIL_APP_PASSWORD}"
       MULIVE_ALLOWED_CORS_ORIGINS: "${MULIVE_ALLOWED_CORS_ORIGINS}"
+      MULIVE_UM_ACTUATOR_PORT: ${MULIVE_UM_ACTUATOR_PORT}
 
       # TLS related
       HTTPS_METHOD: "${MULIVE_HTTPS_METHOD:-noredirect}"
@@ -74,6 +75,7 @@ services:
       ACME_HOST: "${ACME_HOST:-}"
     networks:
       - proxy_network
+      - monitoring_network
       - database_network
 
   gameserver:
@@ -94,6 +96,7 @@ services:
       MULIVE_GAMESERVER_SECRET_HEADER_VAL: "${MULIVE_GAMESERVER_SECRET_HEADER_VAL}"
       MULIVE_NGINX_PROXY_READ_TIMEOUT: "${MULIVE_NGINX_PROXY_READ_TIMEOUT}"
       MULIVE_HEARTBEAT_INTERVAL: "${MULIVE_HEARTBEAT_INTERVAL}"
+      MULIVE_GAMESERVER_METRICS_PORT: ${MULIVE_GAMESERVER_METRICS_PORT}
 
       # TLS related
       HTTPS_METHOD: "${MULIVE_HTTPS_METHOD:-noredirect}"
@@ -103,6 +106,7 @@ services:
       ACME_HOST: "${ACME_HOST:-}"
     networks:
       - proxy_network
+      - monitoring_network
 
   ui:
     image: nginx:1.30.8-alpine3.24
@@ -123,12 +127,55 @@ services:
     networks:
       - proxy_network
 
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    container_name: mulive-prometheus
+    profiles: [backend]
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    volumes:
+      - prometheus_data:/prometheus
+    configs:
+      - source: prometheus-config
+        target: /etc/prometheus/prometheus.yml
+    ports:
+      - "127.0.0.1:${MULIVE_PROMETHEUS_PORT:-9090}:9090"
+    networks:
+      - monitoring_network
+      - prometheus_host_network
+
+  grafana:
+    image: grafana/grafana:13.0.16-slim
+    container_name: mulive-grafana
+    profiles: [backend]
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${MULIVE_GRAFANA_PASSWORD}"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:${MULIVE_GRAFANA_PORT:-3000}:3000"
+    networks:
+      - monitoring_network
+      - prometheus_host_network
+
 volumes:
   pg_um_data:
     name: pg_um_data
   nginx_certs:
   nginx_html:
   acme_data:
+  prometheus_data:
+    name: prometheus_data
+  grafana_data:
+    name: mulive-grafana-data
 
 networks:
   proxy_network:
@@ -139,6 +186,15 @@ networks:
     name: mulive-database
     driver: bridge
     internal: true
+
+  monitoring_network:
+    name: mulive-monitoring
+    driver: bridge
+    internal: true
+
+  prometheus_host_network:
+    name: mulive-prometheus-host
+    driver: bridge
 
 configs:
   gameserver-ws-location:
@@ -193,3 +249,22 @@ configs:
               try_files $$uri $$uri/ =404;
           }
       }
+
+  prometheus-config:
+    content: |
+      global:
+        scrape_interval: 15s
+        evaluation_interval: 15s
+      
+      scrape_configs:
+        - job_name: "umserver"
+          metrics_path: "/actuator/prometheus"
+          static_configs:
+            - targets:
+                - "umserver:${MULIVE_UM_ACTUATOR_PORT:-8081}"
+      
+        - job_name: "gameserver"
+          metrics_path: "/metrics"
+          static_configs:
+            - targets:
+                - "gameserver:${MULIVE_GAMESERVER_METRICS_PORT:-45601}"

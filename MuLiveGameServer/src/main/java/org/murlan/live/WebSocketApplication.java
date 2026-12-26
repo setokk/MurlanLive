@@ -4,15 +4,20 @@ import jakarta.websocket.DeploymentException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.glassfish.tyrus.server.Server;
+import org.murlan.live.metrics.GameServerMetrics;
 import org.murlan.live.protocol.config.ConfigProvider;
 import org.murlan.live.protocol.config.ProtocolConfig;
 import org.murlan.live.endpoint.GameLobbyEndpoint;
+
+import java.io.IOException;
 
 public class WebSocketApplication {
     private static final Logger log = LogManager.getLogger(WebSocketApplication.class);
 
     static void main(String[] args) {
         ProtocolConfig protocolConfig = ConfigProvider.getProtocolConfig();
+
+        GameServerMetrics metrics = GameServerMetrics.INSTANCE;
 
         Server gameServer = new Server(protocolConfig.getProtocol_host(), protocolConfig.getProtocol_port(), "/", null, GameLobbyEndpoint.class);
         try {
@@ -39,14 +44,23 @@ public class WebSocketApplication {
             log.info("* Protocol Version -> {} V{}", protocolConfig.getProtocol_name(), protocolConfig.getProtocol_version());
             log.info("* UM Host -> {}\n", protocolConfig.getProtocol_um_server_host());
 
+            metrics.startHttpServer(
+                    "0.0.0.0",
+                    Integer.parseInt(System.getenv().getOrDefault("MULIVE_GAMESERVER_METRICS_PORT", "45601"))
+            );
+
             gameServer.start();
             log.info("WebSocket server started at ws://{}:{}/ws/game-lobby", protocolConfig.getProtocol_host(), protocolConfig.getProtocol_port());
 
             Thread.currentThread().join();
-        } catch (DeploymentException|InterruptedException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.info("Game server interrupted.");
+        } catch (DeploymentException | IOException e) {
             log.error(e);
         } finally {
             gameServer.stop();
+            metrics.close();
         }
     }
 }

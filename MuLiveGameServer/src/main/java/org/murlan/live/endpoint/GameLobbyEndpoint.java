@@ -36,6 +36,7 @@ import org.murlan.live.endpoint.session.PlayerSessionProperty;
 import org.murlan.live.endpoint.session.RoomHandler;
 import org.murlan.live.game.logic.GameState;
 import org.murlan.live.game.logic.Room;
+import org.murlan.live.metrics.GameServerMetrics;
 import org.murlan.live.protocol.ResponseStatus;
 import org.murlan.live.protocol.api.InformPlayerLeaveRoomResp;
 import org.murlan.live.protocol.api.InformPlayerLostConnectionResp;
@@ -83,6 +84,8 @@ public class GameLobbyEndpoint {
     private static final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(Runtime.getRuntime().availableProcessors());
     private static final HeartbeatScheduler heartbeatScheduler = new HeartbeatScheduler(config, roomHandler, endpointHelper);
 
+    private static final GameServerMetrics metrics = GameServerMetrics.INSTANCE;
+
     private static final ReqDispatcher reqDispatcher = new ReqDispatcher(List.of(
             new GameStateReqHandler(config),
             new PlayHandReqHandler(),
@@ -107,6 +110,8 @@ public class GameLobbyEndpoint {
     @OnOpen
     public void onOpen(Session session) throws IOException, InterruptedException {
         log.info("Incoming connection request with sessionId: {}", session.getId());
+
+        metrics.connectionOpened();
 
         var queryParams = endpointHelper.getQueryParams(session.getQueryString()).orElse(Collections.emptyMap());
         if (queryParams.isEmpty()) {
@@ -153,6 +158,8 @@ public class GameLobbyEndpoint {
     @OnMessage
     public void onMessage(String message, Session session) throws IOException, InterruptedException {
         log.info("From {{}}, received message: {}", session.getId(), message);
+
+        metrics.messageReceived();
 
         Req req;
         try {
@@ -210,6 +217,8 @@ public class GameLobbyEndpoint {
 
     @OnClose
     public void onClose(Session session) throws IOException {
+        metrics.connectionClosed();
+
         Optional<PlayerSession> optionalPlayerSession = roomHandler.getSession(session);
         if (optionalPlayerSession.isEmpty()) {
             return;
