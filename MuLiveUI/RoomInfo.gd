@@ -11,6 +11,7 @@ const copy_icon: CompressedTexture2D = preload("res://assets/images/copy-icon.sv
 @onready var copy_room_id_button: TextureButton = $MarginContainer/VBoxContainer/HBoxContainer2/CopyRoomIdButton
 @onready var leave_room_button: MainButton = $MarginContainer/VBoxContainer/VBoxContainer2/LeaveButton
 
+
 var game: Game
 
 func _ready() -> void:
@@ -34,12 +35,12 @@ func _on_edit_requested() -> void:
 	room_name.grab_focus()
 	room_name.select_all()  # optional: highlights existing text for quick replace
 
-func _on_room_name_submitted(new_text: String) -> void:
+func _on_room_name_submitted(_new_text: String) -> void:
 	room_name.editable = false
 	room_name.release_focus()
 
-func set_room_name(name: String) -> void:
-	room_name.text = name.strip_edges()
+func set_room_name(room_name_text: String) -> void:
+	room_name.text = room_name_text.strip_edges()
 	
 func get_room_name() -> String:
 	return room_name.text

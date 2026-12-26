@@ -2,15 +2,22 @@
 
 [ext_resource type="Script" uid="uid://cdw047wnr2aht" path="res://PlayerProfileDialog.gd" id="1_d5fp6"]
 [ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="1_lxtx0"]
+[ext_resource type="Texture2D" uid="uid://ckq2laot3qq0f" path="res://assets/images/polka-dots-no-bg.png" id="3_2thqw"]
 [ext_resource type="Texture2D" uid="uid://d3bqlnt8vijtk" path="res://assets/images/mute-icon.svg" id="3_d5fp6"]
-[ext_resource type="Texture2D" uid="uid://ckhwxpxie4i44" path="res://assets/images/dialog-box.png" id="3_qiqdt"]
 [ext_resource type="Texture2D" uid="uid://cxablw423tqgt" path="res://assets/images/kick-icon.svg" id="3_xpmhs"]
 [ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="4_oy48w"]
 [ext_resource type="Texture2D" uid="uid://cvqnhic3xboyy" path="res://assets/images/block-icon.svg" id="5_aei2r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm31b"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ud1i"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
+bg_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
+shadow_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cc1s"]
 content_margin_left = 5.0
@@ -71,55 +78,40 @@ border_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
 
 [node name="PlayerProfileDialog" type="PopupPanel" unique_id=911066526]
 oversampling_override = 1.0
-size = Vector2i(200, 200)
+size = Vector2i(150, 177)
 visible = true
 theme = ExtResource("1_lxtx0")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bm31b")
 script = ExtResource("1_d5fp6")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1948426974]
-custom_minimum_size = Vector2(200, 200)
+[node name="Panel" type="PanelContainer" parent="." unique_id=1538856627]
+custom_minimum_size = Vector2(150, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("3_qiqdt")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ud1i")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1217590060]
+layout_mode = 2
+texture = ExtResource("3_2thqw")
 expand_mode = 1
+stretch_mode = 6
 
-[node name="Panel" type="Panel" parent="TextureRect" unique_id=1222329818]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22
-anchor_top = 0.12
-anchor_right = 0.78
-anchor_bottom = 0.88
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_8ud1i")
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1401007685]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/Panel" unique_id=1232171334]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1232171334]
+layout_mode = 2
 theme_override_constants/separation = 5
 alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="TextureRect/Panel/VBoxContainer" unique_id=99487251]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6cc1s")
-
-[node name="UserDetails" type="VBoxContainer" parent="TextureRect/Panel/VBoxContainer/PanelContainer" unique_id=1510711500]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="UsernameLabel" type="Label" parent="TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails" unique_id=144405428]
+[node name="UsernameLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=144405428]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -129,15 +121,24 @@ text = "player_ 1 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails" unique_id=341180275]
+[node name="PanelContainer" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=99487251]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cc1s")
+
+[node name="UserDetails" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/PanelContainer" unique_id=1510711500]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails" unique_id=341180275]
 layout_mode = 2
 alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer" unique_id=1520755563]
+[node name="PanelContainer" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails/HBoxContainer" unique_id=1520755563]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mk4bu")
 
-[node name="RankLabel" type="Label" parent="TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/PanelContainer" unique_id=939953182]
+[node name="RankLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/PanelContainer" unique_id=939953182]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -145,7 +146,7 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 10
 text = "Noobas"
 
-[node name="RatingLabel" type="Label" parent="TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer" unique_id=243221174]
+[node name="RatingLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails/HBoxContainer" unique_id=243221174]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -155,28 +156,28 @@ text = "420 pts"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="TextureRect/Panel/VBoxContainer" unique_id=820230679]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=820230679]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2" unique_id=1968537523]
+[node name="PanelContainer" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1968537523]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_qs8b0")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer" unique_id=1758681450]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer" unique_id=1758681450]
 layout_mode = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer/VBoxContainer" unique_id=2099886005]
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/VBoxContainer" unique_id=2099886005]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Games"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TotalRoomsPlayedLabel" type="Label" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer/VBoxContainer" unique_id=2011029771]
+[node name="TotalRoomsPlayedLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/VBoxContainer" unique_id=2011029771]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.18431373, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -186,24 +187,24 @@ text = "50 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer2" type="PanelContainer" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2" unique_id=2007629232]
+[node name="PanelContainer2" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2007629232]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_qs8b0")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer2" unique_id=767061085]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2" unique_id=767061085]
 layout_mode = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer" unique_id=750355751]
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer" unique_id=750355751]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Win Rate"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WinRateLabel" type="Label" parent="TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer" unique_id=76086864]
+[node name="WinRateLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer" unique_id=76086864]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.18431373, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.0627451, 0.07058824, 1)
@@ -213,12 +214,16 @@ text = "55%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/Panel/VBoxContainer" unique_id=1968391996]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1358008998]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1968391996]
 layout_mode = 2
 size_flags_vertical = 10
 alignment = 2
 
-[node name="KickButton" type="Button" parent="TextureRect/Panel/VBoxContainer/HBoxContainer" unique_id=773094572]
+[node name="KickButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=773094572]
 layout_mode = 2
 tooltip_text = "Kick
 "
@@ -234,7 +239,7 @@ hue = 7
 normal_shade = 3
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="MuteButton" type="Button" parent="TextureRect/Panel/VBoxContainer/HBoxContainer" unique_id=542883601]
+[node name="MuteButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=542883601]
 layout_mode = 2
 tooltip_text = "Mute"
 theme_override_styles/normal = SubResource("StyleBoxFlat_q4plt")
@@ -249,7 +254,7 @@ hue = 2
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="BlockButton" type="Button" parent="TextureRect/Panel/VBoxContainer/HBoxContainer" unique_id=483400705]
+[node name="BlockButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=483400705]
 layout_mode = 2
 tooltip_text = "Block
 "

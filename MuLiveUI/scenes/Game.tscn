@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bvex6hofx3bhv" path="res://assets/images/seat-icon-greyscale-no-bg.png" id="14_bneo8"]
 [ext_resource type="PackedScene" uid="uid://3maglnyvccuy" path="res://scenes/Chat.tscn" id="14_y5y3l"]
 [ext_resource type="Texture2D" uid="uid://fm1quphn3o62" path="res://assets/images/crown-icon.png" id="15_ocgqw"]
-[ext_resource type="PackedScene" uid="uid://3r3eio1sgqdi" path="res://scenes/PlayerProfileDialog.tscn" id="24_ocgqw"]
+[ext_resource type="PackedScene" uid="uid://dwt6nxswd70te" path="res://scenes/OpponentOptionsPopup.tscn" id="24_ocgqw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ud1i"]
 bg_color = Color(0.3019608, 0.09803922, 0.07058824, 1)
@@ -801,5 +801,6 @@ text = "GIVE_CARD_BUTTON"
 script = ExtResource("9_sv1m6")
 hue = 0
 
-[node name="PlayerProfileDialog" parent="." unique_id=911066526 instance=ExtResource("24_ocgqw")]
+[node name="OpponentOptionsPopup" parent="." unique_id=1995941864 instance=ExtResource("24_ocgqw")]
 visible = false
+layout_mode = 0

@@ -203,6 +203,12 @@ theme = ExtResource("4_msm78")
 theme_override_constants/separation = 10
 alignment = 2
 
+[node name="PlayAgainLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=802675828]
+visible = false
+layout_mode = 2
+text = "Play again?"
+horizontal_alignment = 1
+
 [node name="ReadyButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1840462824]
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 2

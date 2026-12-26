@@ -7,13 +7,13 @@ signal mute_button_pressed(player_id: int, is_muted: bool)
 signal block_button_pressed(player_id: int, is_blocked: bool)
 signal kick_button_pressed(player_id: int)
 
-@onready var username: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/UsernameLabel
-@onready var rank: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/PanelContainer/RankLabel
-@onready var rating_label: Label = $TextureRect/Panel/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/RatingLabel
-@onready var win_rate_percentage_label: Label = $TextureRect/Panel/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer/WinRateLabel
-@onready var mute_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/MuteButton
-@onready var block_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/BlockButton
-@onready var kick_button: Button = $TextureRect/Panel/VBoxContainer/HBoxContainer/KickButton
+@onready var username: Label = $Panel/MarginContainer/VBoxContainer/UsernameLabel
+@onready var rank: Label = $Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/PanelContainer/RankLabel
+@onready var rating_label: Label = $Panel/MarginContainer/VBoxContainer/PanelContainer/UserDetails/HBoxContainer/RatingLabel
+@onready var win_rate_percentage_label: Label = $Panel/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/VBoxContainer/WinRateLabel
+@onready var mute_button: Button = $Panel/MarginContainer/VBoxContainer/HBoxContainer/MuteButton
+@onready var block_button: Button = $Panel/MarginContainer/VBoxContainer/HBoxContainer/BlockButton
+@onready var kick_button: Button = $Panel/MarginContainer/VBoxContainer/HBoxContainer/KickButton
 
 var is_muted: bool = false
 var is_blocked: bool = false

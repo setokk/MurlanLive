@@ -8,5 +8,35 @@
         "sortMode": "RANDOM"
       }
     ]
+  },
+  {
+    "name": "My HandJob",
+    "isActive": false,
+    "cardCombinationPlacements": [
+      {
+        "cardCombinationPlacementType": "DEFAULT",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "TRIPLE_CARDS",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "BOMB",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "DOUBLE_CARDS",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "BOMB_KOLOR",
+        "sortMode": "ASC"
+      },
+      {
+        "cardCombinationPlacementType": "KOLOR",
+        "sortMode": "ASC"
+      }
+    ]
   }
 ]

@@ -28,7 +28,7 @@ var turn_time : float
 @onready var is_ready_button: Button = $TopArea/HBoxContainer/LeftArea/TextureRect/RoomInfo/MarginContainer/VBoxContainer/VBoxContainer2/ReadyButton
 @onready var give_card_button: Button = $BottomArea/ButtonsContainer/GiveCardButton
 @onready var room_info : Panel = $TopArea/HBoxContainer/LeftArea/TextureRect/RoomInfo
-@onready var player_profile_dialog: PlayerProfileDialog = $PlayerProfileDialog
+@onready var opponent_options_popup: OpponentOptionsPopup = $OpponentOptionsPopup
 @onready var chat: Chat = $TopArea/HBoxContainer/RightArea/Chat
 
 @onready var seats: Array[Seat] = [
@@ -54,7 +54,7 @@ func _ready() -> void:
 	room_info.set_room_info_editable(false)
 	
 	for i in seats.size() - 1:
-		seats[i+1].on_taken_seat_pressed.connect(_on_player_context_menu_requested)
+		seats[i+1].on_taken_seat_pressed.connect(_on_opponent_options_popup_requested)
 
 	WebSocketClient.inform_player_join_room_resp.connect(_on_opponent_joined)
 	WebSocketClient.inform_game_start_resp.connect(_on_game_start)
@@ -85,9 +85,9 @@ func _ready() -> void:
 	WebSocketClient.inform_player_reconnected_resp.connect(_on_opponent_reconnected)
 	WebSocketClient.inform_update_player_info_resp.connect(_on_opponent_update_player_info)
 	WebSocketClient.update_player_info_resp.connect(_on_update_player_info_completed)
-	player_profile_dialog.mute_button_pressed.connect(_on_mute_requested)
-	player_profile_dialog.block_button_pressed.connect(_on_block_requested)
-	player_profile_dialog.kick_button_pressed.connect(_on_kick_requested)
+	opponent_options_popup.mute_button_pressed.connect(_on_mute_requested)
+	opponent_options_popup.block_button_pressed.connect(_on_block_requested)
+	opponent_options_popup.kick_button_pressed.connect(_on_kick_requested)
 	WebSocketClient.send_message(GameStateReq.new())
 	
 func init_active_game(game_state: Dictionary) -> void:
@@ -227,7 +227,7 @@ func _on_game_state(resp: GameStateResp) -> void:
 			assign_and_display_players(game_state)
 			if is_owner(PlayerSession.player):
 				room_info.set_room_info_editable(true)
-				player_profile_dialog.kick_button.visible = true
+				opponent_options_popup.kick_button.visible = true
 		GameConstants.GameStateEnum.GIVING_CARDS:
 			pass
 		GameConstants.GameStateEnum.PLAYING:
@@ -541,7 +541,7 @@ func handle_player_not_in_room(
 		if has_left_room and (was_not_owner && became_owner_now):
 			WebSocketClient.send_message(UpdateRoomDetailsReq.new(tr("DEFAULT_ROOM_NAME") % PlayerSession.player.username, -1, -1))
 			room_info.set_room_info_editable(true)
-			player_profile_dialog.kick_button.visible = true
+			opponent_options_popup.kick_button.visible = true
 			chat.add_system_message("CHAT_YOU_ARE_OWNER")
 	else:
 		print("Error")
@@ -552,12 +552,12 @@ func is_owner(player: Player) -> bool:
 	else:
 		return players[0].id == player.id
 
-func _on_player_context_menu_requested(seat: Seat) -> void:
+func _on_opponent_options_popup_requested(seat: Seat) -> void:
 	PlayerRESTClient.get_player_details(PlayerSession.jwt, seat.get_player().get("id", -1))
-	var player_details_res: ApiResponse = await PlayerRESTClient.get_player_details_completed
+	var _player_details_res: ApiResponse = await PlayerRESTClient.get_player_details_completed
 	
-	player_profile_dialog.set_player_profile_info(PlayerDetailsDto.from_dict(player_details_res.data))
-	player_profile_dialog.open_for_seat(seat)
+	#player_profile_dialog.set_player_profile_info(PlayerDetailsDto.from_dict(player_details_res.data))
+	opponent_options_popup.open_for_seat(seat)
 
 func update_room_details(room_details: Dictionary) -> void:
 	room["name"] = room_details["roomName"]

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cwphjklugjlik" path="res://assets/images/Logo2.png" id="4_i2wps"]
 [ext_resource type="Theme" uid="uid://bjbqmb1d0bpbd" path="res://themes/SecondaryButtonTheme.tres" id="5_xslny"]
 [ext_resource type="Texture2D" uid="uid://ca4lafe626upe" path="res://assets/images/user-icon.png" id="6_44j3a"]
-[ext_resource type="Script" uid="uid://1fdacoak2q7y" path="res://MainButton.gd" id="9_8onit"]
+[ext_resource type="Script" uid="uid://dd0iu4mcd07mg" path="res://MainButton.gd" id="9_8onit"]
 [ext_resource type="PackedScene" uid="uid://bcdnhv638afft" path="res://scenes/UserOptionsPopup.tscn" id="10_43vi5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm0pq"]
@@ -102,4 +102,5 @@ hue = 7
 normal_shade = 1
 
 [node name="UserOptionsPopup" parent="." unique_id=1722108158 node_paths=PackedStringArray("user_profile_top_bar_button") instance=ExtResource("10_43vi5")]
+visible = false
 user_profile_top_bar_button = NodePath("../Panel/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer/UserProfileButton")

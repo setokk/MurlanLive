@@ -304,7 +304,7 @@ theme_override_constants/icon_max_width = 25
 text = "HOW_TO_PLAY_SETTINGS"
 icon = ExtResource("10_mbytu")
 script = ExtResource("5_7y1cv")
-hue = 5
+hue = 4
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
@@ -316,7 +316,7 @@ text = "HAND_LAYOUT_CONFIGURATION_SETTINGS"
 icon = ExtResource("11_mbytu")
 autowrap_mode = 3
 script = ExtResource("5_7y1cv")
-hue = 5
+hue = 2
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 

@@ -1,5 +1,7 @@
 extends Popup
 
+class_name UserOptionsPopup
+
 const PROFILE_ICON_PICKER_SCENE: PackedScene = preload("res://scenes/ProfileIconPicker.tscn")
 
 @export var user_profile_top_bar_button: MainButton
