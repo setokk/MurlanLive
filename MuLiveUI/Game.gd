@@ -27,7 +27,7 @@ var turn_time : float
 @onready var played_cards: Panel = $TopArea/HBoxContainer/TableArea/TableLayout/PlayedCards
 @onready var is_ready_button: Button = $TopArea/HBoxContainer/LeftArea/TextureRect/RoomInfo/MarginContainer/VBoxContainer/VBoxContainer2/ReadyButton
 @onready var give_card_button: Button = $BottomArea/ButtonsContainer/GiveCardButton
-@onready var room_info : Panel = $TopArea/HBoxContainer/LeftArea/TextureRect/RoomInfo
+@onready var room_info: Panel = $TopArea/HBoxContainer/LeftArea/TextureRect/RoomInfo
 @onready var opponent_options_popup: OpponentOptionsPopup = $OpponentOptionsPopup
 @onready var chat: Chat = $TopArea/HBoxContainer/RightArea/Chat
 

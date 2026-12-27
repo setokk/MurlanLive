@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dwt6nxswd70te"]
 
-[ext_resource type="Theme" uid="uid://ds8a0br1b0g6w" path="res://themes/FontTheme.tres" id="1_7ktow"]
 [ext_resource type="Texture2D" uid="uid://ckhwxpxie4i44" path="res://assets/images/dialog-box.png" id="2_qbfmv"]
 [ext_resource type="Script" uid="uid://ofi1c4sh0b5s" path="res://OpponentOptionsPopup.gd" id="2_yi3xs"]
 [ext_resource type="Theme" uid="uid://bjbqmb1d0bpbd" path="res://themes/SecondaryButtonTheme.tres" id="3_yi3xs"]
@@ -10,17 +9,25 @@
 [ext_resource type="Texture2D" uid="uid://cvqnhic3xboyy" path="res://assets/images/block-icon.svg" id="7_qio5g"]
 [ext_resource type="Texture2D" uid="uid://cxablw423tqgt" path="res://assets/images/kick-icon.svg" id="8_mdicv"]
 
-[node name="OpponentOptionsPopup" type="Container" unique_id=2009839623]
-theme = ExtResource("1_7ktow")
+[node name="OpponentOptionsPopup" type="CanvasLayer" unique_id=1594338853]
+layer = 10
 script = ExtResource("2_yi3xs")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1217590060]
+[node name="Backdrop" type="Control" parent="." unique_id=1184705298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Backdrop" unique_id=571791946]
 custom_minimum_size = Vector2(200, 166)
-layout_mode = 2
+layout_mode = 0
 texture = ExtResource("2_qbfmv")
 expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=122013397]
+[node name="VBoxContainer" type="VBoxContainer" parent="Backdrop/TextureRect" unique_id=160175026]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.22
@@ -30,7 +37,7 @@ anchor_bottom = 0.88
 theme = ExtResource("3_yi3xs")
 alignment = 1
 
-[node name="ViewProfileButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=222617022]
+[node name="ViewProfileButton" type="Button" parent="Backdrop/TextureRect/VBoxContainer" unique_id=279651196]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "PROFILE"
@@ -41,7 +48,7 @@ hue = 4
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="MuteButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=542883601]
+[node name="MuteButton" type="Button" parent="Backdrop/TextureRect/VBoxContainer" unique_id=972247414]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "MUTE"
@@ -51,7 +58,7 @@ hue = 2
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="BlockButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=483400705]
+[node name="BlockButton" type="Button" parent="Backdrop/TextureRect/VBoxContainer" unique_id=1565905610]
 layout_mode = 2
 tooltip_text = "
 "
@@ -63,7 +70,7 @@ hue = 3
 normal_shade = 4
 metadata/_custom_type_script = "uid://dd0iu4mcd07mg"
 
-[node name="KickButton" type="Button" parent="TextureRect/VBoxContainer" unique_id=773094572]
+[node name="KickButton" type="Button" parent="Backdrop/TextureRect/VBoxContainer" unique_id=1079067524]
 layout_mode = 2
 tooltip_text = "
 "

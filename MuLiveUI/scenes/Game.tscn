@@ -804,6 +804,5 @@ text = "GIVE_CARD_BUTTON"
 script = ExtResource("9_sv1m6")
 hue = 0
 
-[node name="OpponentOptionsPopup" parent="." unique_id=1995941864 instance=ExtResource("24_ocgqw")]
+[node name="OpponentOptionsPopup" parent="." unique_id=1594338853 instance=ExtResource("24_ocgqw")]
 visible = false
-layout_mode = 0

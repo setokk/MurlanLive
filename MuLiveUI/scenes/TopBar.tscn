@@ -101,6 +101,6 @@ script = ExtResource("9_8onit")
 hue = 7
 normal_shade = 1
 
-[node name="UserOptionsPopup" parent="." unique_id=1722108158 node_paths=PackedStringArray("user_profile_top_bar_button") instance=ExtResource("10_43vi5")]
+[node name="UserOptionsPopup" parent="." unique_id=1321778601 node_paths=PackedStringArray("user_profile_top_bar_button") instance=ExtResource("10_43vi5")]
 visible = false
 user_profile_top_bar_button = NodePath("../Panel/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer/UserProfileButton")
